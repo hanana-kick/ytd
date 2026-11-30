@@ -29,3 +29,17 @@ Use a fixed set of permission-cleared videos when evaluating window sizes (e.g. 
 - `blocked`: source access/rights or required capabilities prevent meaningful processing.
 
 Use `validation.md` to report status, scope, settings, source methods, coverage metrics, conflicts, known gaps, and independently verified or unknown source recall. Never claim complete source reconstruction merely from processing all chunks.
+
+## v0.2 accuracy gates
+
+- Check all seven categories in canonical 60 s coverage cells independently of overlapping root windows. Report cells collected by mode (continuous, sampled, caption_track, ask_only, unavailable); do not equate Ask success or sampled frames with continuous source access. Report sampled instants and gaps.
+- Verify that each accepted atom links to independent evidence of the right modality and source video, not just a plausible timestamp. Match visible objects/text to frame evidence; actions to sequence; non-speech audio to audio; reported statements to caption/audio. Verify caption wording and attribution separately. Count unsupported atoms kept out of confirmed prose and direct observations missed by Ask but added through source inspection.
+- Require a documented reason for unresolved/rejected claims and explicit gaps. Cross-check input prompt vs posted prompt and matched response. Compare requested target vs actual player clock. Never rely on Ask's self-reported capabilities.
+- Keep `unverified.md` and the verification fields in the canonical timeline; compare every supported record and caption against the prose, and check that unverified/rejected records were not asserted as facts. Run the optional Node structural gate or manually apply the same rules. Do not treat structural success as semantic success.
+- Distinguish candidate precision (verified complete candidates / candidates checked), atom-level supported/rejected/unknown counts, admitted-fact precision on independently checked output, source recall against independent ground truth, and document retention of accepted facts. Report both yield and unknowns; excluding unknowns is not a recall improvement. Do not compare metrics using different denominators.
+
+## Regression protocol
+
+For a controlled comparison, fix video, time interval, modality, item cap (test only), language and independent reference. Start separate clean sessions if possible; note previous context, submitted prompt integrity, dates and tool access. Compare both original and changed prompts, and distinguish raw answers from the post-verification timeline. For action claims use actual temporal evidence rather than stills. Annotate whole-answer rows and atomic facts separately. Check multiple videos and repeat trials before claiming a general improvement.
+
+An optional structural regression suite uses synthetic inputs (no copyrighted source reproduction): `node scripts/audit.test.mjs`. It checks that plausible-but-unverified visual claims, wrong-modality evidence, source mismatch, out-of-range timestamps, unsupported speaker attribution, invalid caption use, confirmed-map leakage, missing cells and valid evidence are classified consistently. It does not measure the accuracy of any external model. See repository `CHANGELOG.md` for changes and limitations.

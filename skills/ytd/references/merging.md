@@ -11,3 +11,9 @@ Keep raw evidence and per-window records immutable. Create a distinct canonical 
 7. Track each input record as merged, retained, superseded by verified correction, or unresolved; attach reason and canonical IDs. No supported information is discarded without an audit trail. Store merge mapping separately in `merge-map.jsonl`.
 
 Example: two windows both identify the same 08:18 battery label, one reading 5000 mAh and one adding 3.85 V. If evidence supports both, retain both values in one event or linked records. If an identical label reappears at 16:20 after a scene transition, keep it as a separate occurrence. If 5000 and 5500 mAh conflict at the same occurrence, record and investigate both readings; do not choose by plausibility alone.
+
+## Claim-level acceptance
+
+Only merge observations after assigning claim-level verification status. Do not combine a verified visual fact with an unverified action or interpretation into one confirmed record. Match by actual verified occurrence, not Ask's possibly incorrect time. Separate uncertain portions and preserve provenance. Multiple overlapping Ask answers are the same model/source family and cannot elevate status. If suitable direct evidence contradicts a candidate, keep the candidate as contradicted and link a verified correction where available. If it only fails to establish the claim, retain it as unverified. Never discard a direct observation merely because Ask omits it. Preserve actual repeated events at distinct times.
+
+Keep `merge-map.jsonl` accounting for every raw candidate atom, with status and canonical record IDs. Keep Ask-only, inferred, conflicting, contradicted and unavailable records out of the confirmed narrative; retain them in `unverified.md` and `validation.md` with affected time ranges.

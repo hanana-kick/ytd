@@ -9,3 +9,9 @@ Every supported timeline record and caption must map to one or more document sec
 For large inputs, write chronological sections to disk one at a time. Use the merged timeline as the source of truth, not prior generated prose. Retain adjoining context to ensure smooth boundaries without repeating merged overlap records. Do not delete genuine repetitions or details merely to fit a context or output limit.
 
 Use `assets/document-template.md` as a scaffold. The prose document is not a list of Ask questions, a transcript dump, a summary, or an unverified reconstruction. Keep source provenance accessible via stable IDs and the accompanying evidence/validation files.
+
+## Evidence admission gate
+
+Only records with status directly_verified or caption_supported may appear as confirmed information in the main document. Caption-supported reported events remain explicitly attributed to the speaker/caption, and automatic captions are identified as such. Do not turn Ask reports, inferred roles, guessed movement, unsupported numbers or unresolved conflicts into fluent factual prose. Write the verified portions of mixed claims and preserve the other atoms with reasons in `unverified.md`. Indicate affected ranges/modalities in the main text instead of inventing continuity. A partial document still contains every supported record, in original chronological order.
+
+In `document-map.jsonl`, each timeline ID has one mapping with `section_anchors` (array of stable strings), `caption_ids` and `presentation` (confirmed/uncertainty/excluded). Confirmed records must map to at least one actual document section; other records can map to uncertainty notes or be excluded from the main narrative and retained in the audit ledger. No unverified record may be mapped as confirmed. Check that all supported details are actually present; a mapping alone does not prove that.

@@ -5,7 +5,9 @@
 - Duration: [HH:MM:SS]
 - Source: [URL]
 - Description: [authorized original description or explicit unavailable field]
-- Evidence scope: [caption tracks, Ask, independently observed video/audio, limitations]
+- Evidence scope: [caption tracks, Ask candidates, independent visual/audio methods, inspected intervals, limitations]
+- Verification status: [verified-within-scope / partial / blocked]
+- Unverified candidate ledger: [unverified.md]
 
 ## [00:00–00:00] [Chronological scene/topic title]
 
@@ -19,4 +21,4 @@
 
 ---
 
-Evidence and verification: see `timeline.jsonl`, `document-map.jsonl`, and `validation.md`.
+Evidence and verification: see `timeline.jsonl`, `document-map.jsonl`, `coverage.jsonl`, `unverified.md`, and `validation.md`.
