@@ -1,45 +1,51 @@
 # Validation and completion
 
-Validate the pipeline, not just the final prose. Record both numerator and denominator and the definition of each metric. Unknown denominators are `unknown`, not zero or 100%.
+Validate collection, evidence, merging and prose separately. Report numerators, denominators, units and scope. Use `unknown` when a denominator is unavailable; a zero-item set does not justify 100% recall.
 
-## Collection
+## Collection and observation coverage
 
-- Confirm planned half-open intervals cover `[0,D)` without gaps. Report planned coverage separately from successfully queried coverage and evidence-confirmed coverage. Union intervals per category; never sum overlapping windows as if they were disjoint.
-- Each planned window/category must have a status and evidence or an explicit limitation. Check truncated answers, inaccessible modalities, unknown time ranges and unsupported details. Queries are not evidence that each frame/audio instant was inspected.
-- Check original captions by stable ID, source text, timestamps and language. Distinguish caption-track availability, track coverage, and coverage of actual audible speech. Caption segments alone do not prove all spoken words were captured.
-- Check merged provenance and accounting: every input record is mapped or explicitly unresolved. Conflicts remain visible until verified. Check duplicate matches versus genuinely repeated events.
+| Measure | Definition | What it establishes |
+| --- | --- | --- |
+| Planned range coverage | Union of planned intervals / video duration | Work was scheduled |
+| Query range coverage | Union of submitted request intervals / duration | Requests were sent, including unsuccessful ones |
+| Original-source review coverage | Union of intervals actually inspected, separately for video and audio / duration | The stated source modality was reviewed over those ranges |
+| Frame sampling | Count and actual timestamps of inspected frames | Point observations only; no continuous interval coverage |
+| Caption track coverage | Available source segments and gaps for the selected track | Track availability, not all audible speech |
+| Collected-information preservation | Faithfully rendered supported records / all supported records | Known evidence survived document writing |
+| Source recall | Correctly recovered reference units / independently annotated source units | Extraction completeness against that reference only |
 
-## Document
+Clip intervals to the video bounds and use their union; never sum overlaps. Keep point samples separate from interval measures. Do not fill the intervals between screenshots or inherit a parent query's scope as observed coverage. An accessible player, a valid timestamp link and a model's claim of visual access are not observed coverage.
 
-- Count supported canonical timeline records represented in the document / supported canonical timeline records. Target 100%. Verify details, not just ID links. Report unresolved record counts separately.
-- Count supported caption IDs represented faithfully / supported caption IDs. Target 100%. For authorized full reproductions, retain original speech wording and order (or a faithful translation with original evidence retained). Do not treat a broad summary as a match.
-- Check chronological sequence, simultaneity, speaker attribution, numbers, qualifiers, translations, missing sections and fabricated additions. Target zero introduced errors and zero duplicates caused by overlap.
-- Re-read sections against timeline evidence and repair defects. Revalidate the affected sections. Keep any unavailable/conflicting items in `validation.md` and relevant document sections.
+If corrupt input no longer contains a verifiable requested range, report actual submitted-range coverage as unknown for that attempt. Keep its intended range separate and count the submission in the attempt budget. Do not silently substitute the planned range for the actual sent question.
 
-## Source recall (research)
+Check every requested category in every planned leaf window and all seven categories in every disjoint coverage cell. In `plan.json`, separate `query_status` from `observation_status`; in `coverage.jsonl`, check collection `status`, observation `mode` and the separately recorded `query_status`. Record evidence IDs and keep known gaps even when another category succeeded. A completed refusal has no extracted observations. A truncated answer is partial until its missing range is collected. An answer to an input-corrupted prompt is an invalid trial.
 
-Actual source-to-document recall requires independently annotated ground truth from the authorized source. Define the reference information units before comparing methods. Measure correctly recovered units / reference units; report false positives, timestamp error and category-specific recall. Count visual/audio access limitations. If no independent reference exists, report actual source recall as unknown; self-review by the same Ask model or agent is not independent ground truth.
+## Evidence and chronology
 
-Use a fixed set of permission-cleared videos when evaluating window sizes (e.g. 1, 3, 5, 10 minutes) and overlap ratios (10%, 20%, 30%). Compare per-category recall and precision, boundary errors, time and query counts. Do not optimize for compression or final document length.
+- Check unique IDs, resolved references, record types, time bounds, source kinds and schema versions. Keep Ask origin independent of verification status. Verification IDs must point to original evidence applicable to the claim and its time span.
+- Check static appearance against frames and actions against observed intervals. Verify text/numbers individually, including OCR uncertainty. Audio claims require actual audio inspection. An audio-unavailable range is not silence.
+- Keep automatic-caption accuracy and speaker identity uncertain unless independently checked. A caption-supported quote means the caption track contains it; it does not certify every audible word.
+- Track every pre-merge record and canonical record through a merge/document disposition. Preserve genuine repetitions. Distinguish discussion of past events from events directly shown.
+- For contradicted claims, retain the refuting original evidence and reject the assertion from narrative. For conflicts, retain both claims and the resolving evidence or an unresolved flag. Same-model self-correction, another model's agreement, and a fresh Ask session alone cannot resolve a source conflict.
 
-## Status
+## Document checks
 
-- `verified-within-scope`: all supported evidence faithfully represented, all requested categories assessed against an adequate source, no unresolved known gaps; specify what was independently verified. This does not imply sensory equivalence or exhaustive source recall.
-- `partial`: some intervals/categories unavailable, some evidence unresolved, or supported records not fully rendered. List affected ranges and the reason.
-- `blocked`: source access/rights or required capabilities prevent meaningful processing.
+Compare each supported information unit to the actual prose: meaning, wording/translation, attribution, qualifications, units, sequence and simultaneity. A section link alone is not a match. Require all supported records and captions to be represented faithfully. Route Ask-only, inferred and conflicting items to explicit uncertainty locations; never count these as confirmed narrative facts.
 
-Use `validation.md` to report status, scope, settings, source methods, coverage metrics, conflicts, known gaps, and independently verified or unknown source recall. Never claim complete source reconstruction merely from processing all chunks.
+Check that every gap is visible in the relevant section and the report. Repair missing collected information without inventing uncollected information. Keep the user's original full-conversion scope; do not silently redefine success to captions or sampled frames.
 
-## v0.2 accuracy gates
+The optional `scripts/audit.mjs <run-directory>` combines record checks with video identity/duration, document mappings, caption preservation and the disjoint coverage ledger. It uses the new `evidence.jsonl` registry. The smaller `scripts/check-timeline.mjs` helper checks the declared record structure and source-reference rules only. It does not open media, assess prose or certify semantic truth. A zero exit code may describe a valid but partial run. Without Node.js, perform the same checks manually.
 
-- Check all seven categories in canonical 60 s coverage cells independently of overlapping root windows. Report cells collected by mode (continuous, sampled, caption_track, ask_only, unavailable); do not equate Ask success or sampled frames with continuous source access. Report sampled instants and gaps.
-- Verify that each accepted atom links to independent evidence of the right modality and source video, not just a plausible timestamp. Match visible objects/text to frame evidence; actions to sequence; non-speech audio to audio; reported statements to caption/audio. Verify caption wording and attribution separately. Count unsupported atoms kept out of confirmed prose and direct observations missed by Ask but added through source inspection.
-- Require a documented reason for unresolved/rejected claims and explicit gaps. Cross-check input prompt vs posted prompt and matched response. Compare requested target vs actual player clock. Never rely on Ask's self-reported capabilities.
-- Keep `unverified.md` and the verification fields in the canonical timeline; compare every supported record and caption against the prose, and check that unverified/rejected records were not asserted as facts. Run the optional Node structural gate or manually apply the same rules. Do not treat structural success as semantic success.
-- Distinguish candidate precision (verified complete candidates / candidates checked), atom-level supported/rejected/unknown counts, admitted-fact precision on independently checked output, source recall against independent ground truth, and document retention of accepted facts. Report both yield and unknowns; excluding unknowns is not a recall improvement. Do not compare metrics using different denominators.
+## Status and report
 
-## Regression protocol
+Write `validation.md` with video identity, settings, caption track/language, observed capabilities, query outcomes, coverage measures above, supported-record preservation, outstanding records, conflicts and gaps. Include a range/category/reason table and `source_recall: unknown` unless an independent reference exists.
 
-For a controlled comparison, fix video, time interval, modality, item cap (test only), language and independent reference. Start separate clean sessions if possible; note previous context, submitted prompt integrity, dates and tool access. Compare both original and changed prompts, and distinguish raw answers from the post-verification timeline. For action claims use actual temporal evidence rather than stills. Annotate whole-answer rows and atomic facts separately. Check multiple videos and repeat trials before claiming a general improvement.
+- `verified-within-scope`: all requested modalities/ranges have actually been reviewed at an explicitly stated granularity, all supported evidence is faithfully rendered, no known unresolved conflicts or coverage gaps remain, and the report states what was independently checked. This is not a claim of perfect sensory equivalence or a measured 100% source recall.
+- `partial`: any requested range or modality remains unavailable, sparsely sampled, unresolved or unrendered. This includes caption-only runs for a full-video request. Report separately if collected-information preservation reached 100%.
+- `blocked`: access, source rights or capabilities prevent meaningful collection. Preserve any completed work and give the concrete blocker.
 
-An optional structural regression suite uses synthetic inputs (no copyrighted source reproduction): `node scripts/audit.test.mjs`. It checks that plausible-but-unverified visual claims, wrong-modality evidence, source mismatch, out-of-range timestamps, unsupported speaker attribution, invalid caption use, confirmed-map leakage, missing cells and valid evidence are classified consistently. It does not measure the accuracy of any external model. See repository `CHANGELOG.md` for changes and limitations.
+## Research and repeatability
+
+Define reference information units before evaluating precision or recall. Record the video, range, category, exact submitted prompt, session, response, comparison evidence and adjudication. Mark invalid inputs and exclude them from quality scores. Separate response receipt, syntactic time-range compliance, successful seek, claim accuracy and recall; they have different denominators.
+
+Use independently annotated source material for accuracy/recall. Compare fresh sessions for reproducibility and record whether history was reset; they are not independent ground truth. Fixed-count probes can measure particular checks but cannot evaluate exhaustive extraction. Do not claim that a 10-minute refusal proves shorter windows are optimal, or generalize one video's result to all videos.

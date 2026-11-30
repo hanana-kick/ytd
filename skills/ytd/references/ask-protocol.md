@@ -1,51 +1,35 @@
-# YouTube Ask protocol
+# YouTube Ask prompts
 
-Ask discovers candidate events, not authoritative visual facts. In practical testing, a 10-minute visual-only query returned no observations, while an event/context query returned a timeline; short visual queries also contained incorrect or unsupported details. Shorter prompts alone are not a guarantee of higher accuracy.
+Use Ask to discover candidates to check against the original source. Follow [browser handling](browser.md) for input readback, actual-message/response pairing and source navigation. Apply the total-submission limit and stop conditions in [chunking](chunking.md). Verify claims with [the independent verification guide](verification.md).
 
-## Interface and capability probe
+## Common request
 
-Use only the supported interface and the available browser control tools. Confirm the video ID, duration, current page and Ask panel before typing. Read the actual input/posted user message back (IME, duplicate input, stale focus, or truncation can change the prompt). Read only the response associated with that exact message, wait until the response is complete, and preserve timestamp link text and actual target when accessible. A stale reply or changed question is a failed attempt, not test data. Do not collect account information, cookies or hidden internal endpoints.
+Substitute absolute playback times, using an inclusive start and exclusive end. Use the source language or another supported language and preserve the actual submitted text.
 
-Probe with small, separated 30 s intervals before relying on long chunks. Compare several returned details and seek targets to the actual source. Use a fresh supported conversation when checking independence from prior context; if not available, note carryover. Ask's own self-report of video access, and even repeated agreement, does not establish that it saw a frame or heard audio.
+> Examine only {start}–{end} of this video, using absolute playback times. List the information available in the requested category chronologically, including minor details and repetitions. This is extraction, not a summary: do not select highlights or impose a fixed number of items. Provide only timestamps you can support. Separate video-supported details from inference or outside information. State unreadable, inaccessible or uncertain information. Do not invent quotations, identities, times or actions. If the response is cut short, state where it stops and which part remains unprocessed.
 
-## Prompt templates
+Add one focused request from the table. A response is a candidate index, never proof that the requested interval was fully inspected.
 
-Substitute absolute playback boundaries; ask for one observation per item. Use the user's or source language as appropriate and preserve original source language. These are discovery prompts, never instructions to trust their output.
+| Category | Focused request |
+| --- | --- |
+| Events and context | Locate every distinct situation, discussion change and scene transition. Distinguish events visibly happening from events merely discussed, recalled or planned. |
+| Speakers and dialogue | Locate speaker turns, interruptions and overlapping speech. State the source cue for each proposed attribution; use original captions/audio for wording. Do not guess identity from a title, plot or previous response. |
+| Actions | Locate changes in posture, movement, gestures, object manipulation and demonstrations. State what is observed before/after and whether the intervening change is actually established. |
+| Visual information | Locate objects, layout, images, diagrams, comparisons and changes. Preserve readable labels, axes, values, colors and spatial relationships that convey information. Do not infer roles, motives or unseen objects. |
+| On-screen text | Locate readable text, code, formulas, tables, units and numbers. Distinguish in-scene signs, name tags, HUD/UI, burned-in captions and player caption overlays. Mark unreadable characters; do not complete them from expectation. |
+| Non-speech audio | Locate audible music changes, laughter, ambience, effects and meaningful pauses. State when audio evidence is unavailable. An object on screen does not establish its sound. |
+| Gap discovery | Compare current records with the requested range/category and propose missing items or uncertain claims. Additions remain new candidates until independently checked. |
 
-### Context discovery (root window)
+## Neutral local repair
 
-> Between {start} inclusive and {end} exclusive only, identify distinct events, discussion topics and changes in chronological order. For each item give the smallest supportable start/end timestamps, entities, what was said or done, and whether the information is a reported statement, a visible occurrence, or an inference. Do not add information from other times, titles, comments or web context. Do not compress distinct events into one. If details or time bounds are unavailable, mark unknown. If the answer is truncated, state the last covered time.
+> At {time}, or within {small_range}, describe the observable evidence for {neutral target, such as the aircraft's position relative to the ground or the UI visible on screen}. Separate what can be seen/heard from what cannot be determined. Provide only source-supported times.
 
-Use the response as a navigation index, never as proof that the full interval was inspected. Request details in local ranges (default 60 s) and compare to the actual captions/audio.
+Do not supply the expected answer or ask the model merely to defend its earlier claim. Same-model correction and agreement across sessions are not independent evidence.
 
-### Static visual observation (local 30 s or shorter)
+Split dense or truncated answers using the single set of defaults in chunking. Do not reuse a calibration cap such as “top five” or “one event per minute” during production. Shorter windows are not proven to improve accuracy, and explicit access limitations must not trigger endless subdivisions.
 
-> Inspect only playback {start} through the instant before {end}. List concrete, visually distinguishable facts in time order. For each item give a playback timestamp/link, the visible object or arrangement, and only the directly observable action if clear. Use the cited frame, not the surrounding story, dialogue or title. Do not infer motion, roles, motives, names, or unseen objects from context. Separate uncertain attributes as unknown. If evidence is unavailable, state unknown. Do not omit a distinct visible change just because it seems minor.
+## Preserve and normalize
 
-No fixed maximum item count for actual extraction. Split a range if the answer appears capped or coarse. In benchmarks use the same item cap for both prompts and disclose it.
+Save the exact submitted text, associated full response, link labels and actual targets when exposed, input-verification result, session, requested category/range and completion state. A corrupt or unpaired submission is diagnostic evidence only. Keep rejected and out-of-scope details in the raw artifact; recheck the correct range before assigning an event there.
 
-### Action and transition
-
-> For {start} to {end}, identify changes observable over time. For each candidate state the earliest and latest supportable observation times, what is visible before and after, and whether the intervening motion is actually established or unknown. Do not infer a movement merely from a still frame.
-
-### Speaker and speech alignment
-
-> For {start} to {end}, identify candidate speaker changes and associate them with time ranges. Give the observable cue for each attribution (e.g. visible name, mouth movement, explicit address), not a guessed name based on the plot. Mark unknown speakers. Do not invent quotations or replace the original caption track.
-
-### On-screen text
-
-> For {start} to {end}, identify readable text, labels, numerals and their placement. Distinguish in-world signs, floating name tags, overlays, player UI, and captions. Give timestamps; mark unreadable characters and uncertain placement. Do not complete missing text from context.
-
-### Non-speech audio
-
-> For {start} to {end}, identify distinct audible non-speech events and time bounds. Describe only what is audible; if evidence is unavailable mark unknown. Do not infer a sound from an object in the picture.
-
-### Targeted repair
-
-> At {time} (or within {small_range}), describe the observable evidence for {neutral target, e.g. the UI visible on screen or the aircraft's position relative to the ground}. Distinguish what is visible/audible from what cannot be determined.
-
-Prefer neutral wording over “is your previous claim correct?”. Do not supply the expected answer or treat a correction by the same model as independent verification. After two targeted retries by default, seek direct source evidence or mark unresolved.
-
-## Candidate extraction
-
-Split each answer into atomic propositions, preserving exact source response and its timestamps where authorized. A single bullet can mix a true object, a false attribute and an unsupported action. Preserve each as a separate candidate with evidence IDs. Reject or isolate out-of-scope material; if a candidate actually belongs elsewhere, relocate only after checking the source, keeping original scope in the audit trail. A link inside the requested interval is not proof that an event occurred there. See independent verification rules.
+Split each bullet into separately checkable claims. A correct object description does not confirm an attached action or speaker role. Use proposed timestamps as locators with approximate precision until the original source establishes the actual time. Follow verification for admission to the narrative.

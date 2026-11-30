@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { audit } from "./audit.mjs";
+import { audit } from "./audit-v0.2.mjs";
 
 function fixture(){
  const frame={id:"f",kind:"frame",video_id:"synthetic",observed_at_ms:3000};

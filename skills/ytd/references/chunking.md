@@ -1,6 +1,8 @@
 # Temporal chunking
 
-Use milliseconds for machine-readable timestamps. Display `HH:MM:SS.mmm` as appropriate. `D` is video duration, `C` window duration, `O` overlap. All are positive integer milliseconds except `O` may be zero. Require `D > 0` and `0 <= O < C`.
+## Plan the original timeline
+
+Use integer milliseconds for machine-readable times and display the source's supported precision. Let `D` be video duration, `C` window duration and `O` overlap. Require `D > 0`, `C > 0` and `0 <= O < C`.
 
 ```text
 start = 0
@@ -11,32 +13,54 @@ while start < D:
     start = start + C - O
 ```
 
-For 600 s windows and 120 s overlap: `[00:00,10:00)`, `[08:00,18:00)`, `[16:00,26:00)`. A 27-minute video ends with `[24:00,27:00)`. Do not add a one-second offset: it reduces overlap. If the video is shorter than the window, generate just one window. For an ongoing livestream, obtain a bounded duration/snapshot first or request an end time.
+The defaults are 600 seconds with 120 seconds overlap: `[00:00,10:00)`, `[08:00,18:00)`, `[16:00,26:00)`. A 27-minute video finishes with `[24:00,27:00)`; a video no longer than one window produces one window. Do not add a one-second offset or emit another window after reaching `D`. For a live source, first establish a bounded snapshot/end time.
 
-Store window IDs (`c0001`, ...), absolute start/end, child windows if any, per-category collection status and evidence paths in `plan.json`. Accept `pending`, `collected`, `partial`, `unavailable`, and `failed`. Do not mark `collected` based solely on a successful response when its content is inadequate. An explicitly empty observation requires evidence that the modality was checked.
+Create all parent windows in `plan.json` before collection, with stable IDs, absolute bounds, category coverage, source/session settings and checkpoint state. A window is a collection scope, not an event duration. Retain the original caption/event times across boundaries.
 
-Assign each caption to all windows it intersects. Preserve the original start/end, source ID and original string; never clip the text or double-count it. For captions with only starts, keep the end unknown unless the source explicitly supplies it; use the next caption's start only as an estimated analysis bound, not an observed end. Caption lines spanning boundaries remain one underlying source record.
+## Disjoint coverage ledger
 
-A window is a collection scope, not an event duration. Events and sentences are recorded using the finest defensible timestamps. A long event may cross windows. Retain its original event ID and bounds after matching. If an answer exceeds the window, do not silently clip or assign false precision; re-query or mark out-of-scope/uncertain.
+Create `coverage.jsonl` with separate, nonoverlapping cells `[0,60000)`, `[60000,120000)`, continuing to `D`. The last cell ends at `D`. Set `metadata.coverage_cell_ms` to 60000 unless overridden. These cells account for work across the whole source; they are not extra Ask requests and do not replace overlapping collection windows.
 
-If the response is incomplete, split the affected window into smaller overlapping subwindows, preserving the parent window ID. Retry until available evidence is sufficiently granular or repeated attempts show the method cannot provide further detail. Mark remaining gaps. Do not alter already collected source timestamps.
+For each cell, include all seven categories: `captions`, `events`, `speakers`, `actions`, `visual`, `on_screen_text`, `non_speech_audio`. Every row contains `start_ms`, `end_ms`, `category`, `status`, `mode`, `source_ids`, and nonempty `notes`. Keep `query_status` separately; use `not_used` for direct collection.
 
-## Two-level collection plan (v0.2)
+- `status`: `pending`, `collected`, `partial`, `unavailable`, or `failed`; this describes collection/observation progress, not receipt of an Ask response.
+- `mode`: `none`, `ask_only`, `caption_track`, `sampled`, or `continuous`; preserve how information was obtained.
+- Link actual source observations and limitations. The cell's planned bounds do not extend any linked frame or interval. A frame sample is a point; a collected Ask answer is not a fully observed cell.
 
-Root windows (600 s / 120 s overlap) are retained for context, chronology and merging. They are not the resolution at which visual completeness is judged.
+Independently inspect each cell using the relevant available original source, including times not proposed by Ask. Add newly discovered information to the timeline. Mark unavailable or unresolved categories explicitly, even if the other categories succeeded. Caption gaps do not prove speech absence; distinguish a fully read track with no cue from an incompletely obtained track. Keep actual observed intervals/points in the plan and source registry.
 
-Create canonical nonoverlapping cells anchored at video time zero: [0,60 s), [60 s,120 s), ... with the last clipped to duration. They exist independently of root-window overlaps. Track all seven categories for every cell: captions, events, speakers, actions, visual, on_screen_text, non_speech_audio. A root window may overlap several cells. Reuse independently observed evidence instead of re-querying an already verified occurrence. Never mark a cell complete merely because a root answer mentions its topic.
+## Refine where detail is missing
 
-| Use | Default window | Overlap |
-| --- | ---: | ---: |
-| Context discovery and narrative alignment | 600 s | 120 s |
-| Detailed events/speakers | 60 s | 10 s |
-| Visual/action/text Ask follow-up | 30 s | 5 s |
-| Dense changes or unresolved visual claims | 15 s | 3 s |
-| Targeted boundary or detail | 5 s | 1 s |
+Use these provisional settings; they are workflow defaults, not measured optimal values. User-supplied settings take precedence.
 
-These are starting parameters, not measured optima. Prefer independently observed source playback over excessive Ask calls. For an authorized source, inspect each cell using actual playback or sampled frames, refine around detected changes, and record the method, inspected intervals/instants and gaps. A static screenshot only establishes its visible instant. Use consecutive frames or playback for motion; use audio for sound. When only frame sampling is possible, default to at most 2 s between samples and tighten to 1 s or individual frames around transitions when supported; no finite sampling interval proves exhaustive visual coverage.
+| Level | Window / overlap | Purpose |
+|---|---|---|
+| Parent | 600 s / 120 s | Organize caption collection and context/candidate discovery. |
+| Detail | 60 s / 12 s | Resolve dense material, incomplete answers or category-specific gaps. |
+| Fine | 30 s / 6 s | Inspect a remaining local ambiguity, transition, short action or text display. |
 
-Escalate if a category is inaccessible, any candidate is unsupported, timestamps are missing/out of range, an answer is too coarse, or coverage has unexplained gaps. Re-query narrower ranges with a different, non-leading question; use fresh UI conversation when available and appropriate, otherwise record context carryover. A repeated claim from Ask remains one model source. Default to at most two targeted Ask retries per unresolved local range/category, then retain the gap or switch to authorized direct evidence. Do not evade service limits.
+Apply the same half-open algorithm within the affected parent's bounds, adding the parent's start offset. Each child stores its parent ID. Refine only unresolved ranges/categories; reuse already checked evidence. Preserve the union of the parent range with no gaps. Do not assume one detail per minute or sample frames as a substitute for observing an interval.
 
-Coverage is stored separately in `coverage.jsonl`. For each canonical cell/category record `start_ms`, `end_ms`, `category`, `status` (pending/collected/partial/unavailable/failed), `mode` (none/ask_only/caption_track/sampled/continuous), `source_ids`, and `notes`. `collected` denotes completion of the stated collection method, not true recall. For sampled mode record actual sample timestamps in evidence files; for continuous mode document observed playback/audio ranges and any skipped periods. Ask-only cannot establish verified visual/audio coverage. All unknown and uninspected periods remain explicit.
+Default refinement stops after the fine level. Inspect a shorter event directly when needed and technically supported, recording the exact source range. Do not create unbounded recursive Ask requests. If the finest attempt cannot recover the missing information, record the gap and continue with other ranges.
+
+## Bound requests and failures
+
+- Allow at most two submitted Ask attempts per identical interval/category, including invalid-input submissions. Retry only to resolve a specific defect; save both attempts and their relationship.
+- If an answer is cut short, request the unprocessed remainder at a smaller scope, retaining the stopping point. If it is vague, narrow the question/category or refine one level. A generic overview does not finish the window.
+- If the tool explicitly lacks the requested modality, do not subdivide every parent just to ask the same unavailable question. After a second valid probe confirms no access, suspend that Ask category for this video/session. Mark remaining scopes unassessed with the limitation; this is not evidence that those scopes contain nothing.
+- On an account/access/quota block, stop the affected tool route rather than probing around it. Continue available evidence routes within the task's existing authorization. Resume only when the capability or source changes.
+- Checkpoint after each attempt and child window. Resume only when video ID, duration, track, settings and evidence provenance still match; otherwise create a new run or explicitly reconcile the change.
+
+## Track queries separately from observations
+
+For each window/category, record query status, observation status, attempts, evidence IDs, observed points/intervals and unresolved ranges/reasons. Suggested query states are `pending`, `responded`, `truncated`, `no_access`, `invalid_input`, `error`, `not_used`. Suggested observation states are `unassessed`, `partial`, `checked`, `unavailable`.
+
+`responded` means a response was received; it does not mean source information was recovered. `checked` means the stated source/category/range was actually inspected, with evidence and limitations recorded; it does not certify that every possible information unit was noticed. Record an empty observation only after checking the relevant source modality.
+
+Union observed intervals separately for each category, avoiding double-counting overlap. Retain frame captures as points: eight checked frames do not cover eight intervals or the time between frames. Caption-track coverage is separate from audio coverage. A parent's completion depends on its unresolved children, not on its own response status.
+
+## Preserve boundary information
+
+Assign caption segments to every intersecting window using one stable original caption ID. Preserve the complete source string and original times; do not clip words or duplicate the eventual utterance. When a caption has only a start, keep its end unknown; the next start may be an estimated analysis bound, never an observed end.
+
+Keep continuing actions, simultaneous events and distinct repetitions. Match overlapping observations during merging rather than deleting similar text during collection. If an answer includes out-of-range information, retain its original provenance as out of scope and recheck the correct range; never move or clip its event time merely to fit the query.

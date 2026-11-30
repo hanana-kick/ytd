@@ -1,17 +1,33 @@
 # Document writing
 
-Write for a reader who needs the video's information without watching it. Preserve chronology, evidence, all confirmed claims, details and distinct repetitions, not the original medium's formatting. No highlight selection or importance filtering. Use the user's requested language; preserve original spelling of names/notation where relevant.
+Write from the canonical timeline in source order. Preserve all supported information, qualifications, negations, examples, numbers, units, technical notation and genuine repetition. Do not compress to highlights or reorder events into an essay by topic. Use headings for actual scene/topic boundaries and fine-grained timestamps where needed.
 
-Use sections based on real topic or scene boundaries. Include time ranges. For each section, weave the dialogue and simultaneous visual/audio events into readable prose. Keep exact authorized speech as quotation only when verified. Otherwise identify it as a paraphrase or uncertain transcription. Do not rewrite attributed speculation as fact. Preserve qualifications, units, uncertainty, negation, distinctions, numbers, comparisons and arguments. Use tables for actual tabular information and code blocks for actual code, not as a way to abridge it. Describe meaningful layouts and diagrams verbally without claiming to reproduce their full visual appearance.
+## What enters the narrative
 
-Every supported timeline record and caption must map to one or more document sections. Use stable section anchors and `document-map.jsonl` entries containing `timeline_id`, `caption_ids` (if present), and section anchors. Where a record is unresolved or a range unavailable, mark the limitation in the relevant section and validation report. Never insert fabricated connecting events, psychological motives, timestamps or causal relationships.
+| Record | Treatment |
+| --- | --- |
+| Independently verified claim | Render every supported detail with source-linked timing |
+| Caption-supported dialogue | Preserve the track text or faithful translation; identify automatic/uncertain transcription and unknown speakers |
+| Ask-only claim or inference | Keep in a separate “Unverified observations” section with its origin and proposed time; do not state it as an event that happened |
+| Conflict | Present the unresolved discrepancy where needed and in the uncertainty section; do not choose a plausible answer |
+| Unavailable category/range | Add a local gap notice and retain the affected range in validation |
+| Contradicted claim | Keep in `unverified.md` as rejected, with the original and refuting evidence; it is not an alternative narrative fact |
+| Superseded error | Render the verified correction; retain the original claim and correction mapping in the audit files |
 
-For large inputs, write chronological sections to disk one at a time. Use the merged timeline as the source of truth, not prior generated prose. Retain adjoining context to ensure smooth boundaries without repeating merged overlap records. Do not delete genuine repetitions or details merely to fit a context or output limit.
+Use `verification_status: verified` only for the specific claim actually checked. A verified room description does not establish a speaker's identity, leadership role, motive or emotion. Record a person's reported explanation as their explanation. Do not equate a character in a game, a narrator and the streamer unless source evidence establishes the relationship.
 
-Use `assets/document-template.md` as a scaffold. The prose document is not a list of Ask questions, a transcript dump, a summary, or an unverified reconstruction. Keep source provenance accessible via stable IDs and the accompanying evidence/validation files.
+## Dialogue and audiovisual details
 
-## Evidence admission gate
+Use quotation marks for exact source wording, with an automatic-caption or uncertain-transcription label when appropriate. An Ask paraphrase is never a verbatim quotation. Translations preserve uncertainty and the original evidence; preserve names in the source script when their reading is uncertain. Correct a caption only from applicable source evidence and keep its original text.
 
-Only records with status directly_verified or caption_supported may appear as confirmed information in the main document. Caption-supported reported events remain explicitly attributed to the speaker/caption, and automatic captions are identified as such. Do not turn Ask reports, inferred roles, guessed movement, unsupported numbers or unresolved conflicts into fluent factual prose. Write the verified portions of mixed claims and preserve the other atoms with reasons in `unverified.md`. Indicate affected ranges/modalities in the main text instead of inventing continuity. A partial document still contains every supported record, in original chronological order.
+Interleave simultaneous visible actions, displayed text and speech. Use tables for actual tables and code blocks for observed code without omitting rows or lines. Mark unreadable characters rather than completing them from domain knowledge. Describe visual relationships in words. Do not infer motion from one frame, identify a melody from silent frames, or report absence of sound when audio was unavailable.
 
-In `document-map.jsonl`, each timeline ID has one mapping with `section_anchors` (array of stable strings), `caption_ids` and `presentation` (confirmed/uncertainty/excluded). Confirmed records must map to at least one actual document section; other records can map to uncertainty notes or be excluded from the main narrative and retained in the audit ledger. No unverified record may be mapped as confirmed. Check that all supported details are actually present; a mapping alone does not prove that.
+Write the actual time of a past-event discussion, and attribute that account to the speaker. Do not transform what a character says happened elsewhere into a newly observed scene at the discussion timestamp.
+
+## Mapping and long outputs
+
+Write `document-map.jsonl` entries with `timeline_id`, `caption_ids`, `section_anchors`, and `disposition` (`rendered`, `uncertainty`, `gap`, `superseded`). Map every canonical record, including unresolved and contradicted records. Link uncertainty entries to `unverified.md` anchors. Include a reason and correction reference for a superseded item. Verify the prose itself, not just ID presence. Every supported caption must be faithfully represented, either as source wording or requested translation.
+
+Write sections to disk incrementally using the timeline, not an earlier generated summary. Retain adjoining context to join sections while removing only overlap-generated duplicates. When a response limit interrupts writing, checkpoint the last completed record and continue. Never shorten the remaining video to fit.
+
+Use [the template](../assets/document-template.md). State the scope and gaps at the beginning; keep detailed evidence accounting in the accompanying files. A readable narrative must not conceal unprocessed ranges or imply the entire video was independently observed.
