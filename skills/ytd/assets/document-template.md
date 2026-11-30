@@ -1,24 +1,31 @@
 # [Video title]
 
-- Channel: [name or unknown]
-- Publication date: [date or unknown]
+- Channel: [source name or unknown]
+- Publication date: [source date and precision, or unknown]
 - Duration: [HH:MM:SS]
-- Source: [URL]
+- Source: [canonical URL]
 - Description: [authorized original description or explicit unavailable field]
-- Evidence scope: [caption tracks, Ask candidates, independent visual/audio methods, inspected intervals, limitations]
-- Verification status: [verified-within-scope / partial / blocked]
-- Unverified candidate ledger: [unverified.md]
+- Caption track: [language, automatic/manual, translation/dubbing distinctions]
+- Observation scope: [actual video/audio review ranges and point sampling]
+- Status: [verified-within-scope / partial / blocked]
+- Known gaps: [affected time ranges and categories; do not hide them in an appendix]
 
 ## [00:00–00:00] [Chronological scene/topic title]
 
-[Faithful chronological prose interleaving events, dialogue, visual details, displayed text, and non-speech audio. Quote verified authorized speech with speaker attribution. Preserve technical details, repeated events, and uncertainty. Use fine-grained timestamps where needed. Do not add a summary.]
+[Write all supported information in source order, interleaving dialogue and simultaneous audiovisual observations. Preserve repetition and detail. Label caption-only wording or uncertain translation. Do not convert Ask suggestions into observed facts.]
 
-[If a range cannot be observed, explicitly identify the range and affected information categories.]
+[At an unobserved range, identify its timestamps and missing modalities. Do not describe the range as empty or replace it with a summary.]
 
 ## [Next time range] [Next scene/topic]
 
-[Continue through the end.]
+[Continue through the end, writing additional sections when necessary.]
+
+## Unverified observations and unresolved discrepancies
+
+[List candidate record IDs, proposed time or known window, Ask/inference origin, unresolved detail and needed source check. Keep these distinct from verified narrative. If none, say so only after checking.]
 
 ---
 
-Evidence and verification: see `timeline.jsonl`, `document-map.jsonl`, `coverage.jsonl`, `unverified.md`, and `validation.md`.
+Full uncertainty/rejection ledger: `unverified.md`.
+
+Evidence and verification: `coverage.jsonl`, `evidence.jsonl`, `timeline.jsonl`, `merge-map.jsonl`, `document-map.jsonl`, and `validation.md`.

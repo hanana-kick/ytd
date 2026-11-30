@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YTD 0.3 evidence registry entry (one object per JSONL line)",
+  "$comment": "artifact identifies the preserved raw source or an observation log with retrievable source anchors. Ask times are requested scope, never observed coverage. video_interval/audio_interval require actual interval inspection; a sampled frame collection is not an interval observation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "artifact",
+    "start_ms",
+    "end_ms"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "caption",
+        "ask_response",
+        "video_frame",
+        "video_interval",
+        "audio_interval",
+        "metadata",
+        "inference"
+      ]
+    },
+    "artifact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "end_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "captured_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_verified": {
+      "type": "boolean"
+    },
+    "result": {
+      "enum": [
+        "response",
+        "no_access",
+        "truncated",
+        "error"
+      ]
+    },
+    "video_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "ask_response"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "session_id",
+          "prompt",
+          "input_verified",
+          "result"
+        ],
+        "properties": {
+          "start_ms": {
+            "type": "integer"
+          },
+          "end_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "video_frame",
+              "video_interval",
+              "audio_interval",
+              "caption"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "start_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "video_frame",
+              "video_interval",
+              "audio_interval"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "end_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}

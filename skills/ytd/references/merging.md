@@ -1,19 +1,31 @@
 # Timeline merge
 
-Keep raw evidence and per-window records immutable. Create a distinct canonical timeline with stable IDs and references to all contributing evidence and source records. Changes can be replayed from inputs.
+Preserve raw evidence and per-window inputs. Write a separate canonical timeline and `merge-map.jsonl` so every input record has a disposition and can be traced back to its sources.
 
-1. Normalize time units and speaker/entity identifiers without changing original text or evidence. An uncertain speaker identity remains uncertain. Match caption records by original source ID.
-2. In overlap regions, compare event category, entities, meaning, temporal intersection, sequence and source anchors. Do not merge records merely because the text is similar or their windows overlap. Only merge observations of the same actual occurrence.
-3. For duplicates, retain the union of supported details and provenance. Preserve source-specific claims that disagree and mark them as conflicts. Keep genuinely separate repeated actions and statements at different times. A continuing action across windows may be one record only when continuity is supported.
-4. Prefer direct audiovisual evidence for audiovisual claims, and original verified caption/transcription for speech wording. Ask responses may suggest evidence but do not outrank directly observed facts. If timestamps differ, retain the original ranges and record the narrowest defensible range or uncertainty. Re-query disputed intervals using available independent evidence; otherwise leave conflict unresolved.
-5. Rejoin utterances split by caption segmentation without omitting words or changing the speaker, and keep all original caption IDs. Mark gaps and overlaps between speakers. Do not paraphrase a caption as a quote.
-6. Sort known events by absolute start time. Retain simultaneous events as separate records with shared time; avoid inventing an order. Records with unknown times stay associated with their known scope and are described as such, not assigned fabricated times.
-7. Track each input record as merged, retained, superseded by verified correction, or unresolved; attach reason and canonical IDs. No supported information is discarded without an audit trail. Store merge mapping separately in `merge-map.jsonl`.
+## Identity, time and chronology
 
-Example: two windows both identify the same 08:18 battery label, one reading 5000 mAh and one adding 3.85 V. If evidence supports both, retain both values in one event or linked records. If an identical label reappears at 16:20 after a scene transition, keep it as a separate occurrence. If 5000 and 5500 mAh conflict at the same occurrence, record and investigate both readings; do not choose by plausibility alone.
+1. Normalize time units and entity labels without altering source text. Keep unknown speaker identity unknown. Reuse stable caption segment IDs across windows.
+2. Match duplicate occurrences using source anchors, temporal intersection, type, entities and event sequence. Similar text, nearby timestamps or overlapping windows alone do not prove a duplicate. Keep actual repeated speech/actions at different times.
+3. Rejoin caption segmentation while retaining every original segment ID and word. Do not clip a sentence at a window boundary. Preserve overlapping speakers and uncertain transcription.
+4. Sort known events by absolute video time. Preserve simultaneous observations without fabricating order. Put records with unknown times under their known window with an explicit timing limitation.
+5. A narrated past event is a statement at the narration time, not an on-screen event at that time. Keep the speaker's account and any directly depicted event separate.
 
-## Claim-level acceptance
+## Claim-level support
 
-Only merge observations after assigning claim-level verification status. Do not combine a verified visual fact with an unverified action or interpretation into one confirmed record. Match by actual verified occurrence, not Ask's possibly incorrect time. Separate uncertain portions and preserve provenance. Multiple overlapping Ask answers are the same model/source family and cannot elevate status. If suitable direct evidence contradicts a candidate, keep the candidate as contradicted and link a verified correction where available. If it only fails to establish the claim, retain it as unverified. Never discard a direct observation merely because Ask omits it. Preserve actual repeated events at distinct times.
+6. Split observations containing independently checkable facts. “A helicopter is visible” and “the helicopter is landing” require different evidence. A frame confirming the first must not upgrade the second.
+7. Preserve the union of compatible, independently supported details. Keep their `source_ids`, `caption_ids` and `window_ids`. Do not import extra details from an unverified duplicate merely because part of it matches.
+8. Keep how a claim was found in `origin`. An Ask-discovered claim may become `verified` only when `verification_evidence_ids` point to applicable original source observations. Retain the Ask response in provenance; do not rewrite its origin as `direct`.
+9. The verification status of a merged record cannot exceed the support for its weakest retained factual detail. Prefer splitting verified and unverified details to one ambiguous composite record.
+10. Preserve competing readings and timestamps as `conflict` until an original source resolves them. Use `contradicted` only after applicable original evidence refutes the claim; absence of visible evidence alone is normally unknown. Store the correction as a new record, link the superseded record and explain the decision. Repetition across Ask sessions and AI confidence are not resolution criteria.
 
-Keep `merge-map.jsonl` accounting for every raw candidate atom, with status and canonical record IDs. Keep Ask-only, inferred, conflicting, contradicted and unavailable records out of the confirmed narrative; retain them in `unverified.md` and `validation.md` with affected time ranges.
+## Timing evidence
+
+An Ask link and its successful playback jump establish a proposed location. They do not establish that the described event occurs there. Preserve this distinction in raw evidence. Switch a record to `temporal_basis: source` only after observing the claim at a defensible source timestamp.
+
+Use point timestamps (`start_ms == end_ms`) for a single observed frame. Do not extend a frame observation to the whole query window. Action, duration and sound claims need appropriate interval evidence. Unknown bounds stay null; never use the query start/end as fabricated event bounds.
+
+## Accounting
+
+Each merge-map entry contains `input_record_id`, `canonical_ids`, `disposition` (`retained`, `merged`, `superseded`, `unresolved`) and `reason`. A superseded item points to the verified correction; an unresolved item remains available for the uncertainty report. No source observation disappears without a disposition.
+
+For two windows showing the same battery label, merge the shared occurrence only after matching the scene and time. Keep a disputed digit as a conflict. If the label appears again later, keep that second occurrence. “Mentioned in two answers” is not a verification method.

@@ -1,45 +1,59 @@
 # Independent claim verification
 
-## Source and claim model
+## Evidence and provenance
 
-Record evidence in `evidence/<id>.json` (and optional referenced local captures) with stable `id`, `kind` (ask, frame, sequence, audio, caption, metadata, external), `video_id`, requested scope where relevant, actual observed timestamps or interval when known, retrieval time, and source/payload references. For Ask also store the actual submitted prompt, associated response, and original link targets. For frames, record actual player clock after seek, frame path and clock precision; for sequence/audio, record observed start/end and the evidence path or reproducible source location. Do not fabricate an observation or treat buffering, an unrelated tab, a playback UI or an Ask timestamp as a captured frame. Captions in `captions.jsonl` use unique `id`, original text, track/language, source and timestamp fields. Refer to those IDs for caption evidence. External context cannot establish what occurred in the video.
+Use the v0.3 timeline and evidence schemas linked from `SKILL.md`. Both JSONL formats require `schema_version: "0.3.0"`. Preserve raw artifacts under `evidence/` and index them in `evidence.jsonl`; `artifact` identifies a saved capture, raw response, source text or observation log with retrievable source anchors. Never invent captures or payloads.
 
-Normalize each record using the timeline schema. `assertion_kind` identifies what needs proving. Split appearance, motion, text, reported statement, speaker identity and interpretation into separate atoms; a partially true statement must not be accepted wholesale. `verification` contains `method` (none/frame/sequence/audio/caption/metadata), independent `evidence_ids` and reason `notes`. All verification IDs must also be linked in `source_ids` or `caption_ids`. Do not use an Ask response or another model's agreement as an independent verification ID.
+A registry entry has `id`, `kind`, `artifact`, nullable `start_ms`/`end_ms`, and `video_id` for whole-run auditing. Kinds are `caption`, `ask_response`, `video_frame`, `video_interval`, `audio_interval`, `metadata`, and `inference`. Include retrieval/source details and limitations when known. The original video's identity and duration belong in `metadata.json`.
 
-| Claim | Minimum suitable source |
+- A frame is a point: start equals end. Video/audio intervals describe continuous observations actually made, not the space between sampled frames.
+- An Ask entry's times identify the requested scope. Preserve actual prompt, associated response, session, input readback and result. An invalid-input response can be stored for diagnosis but cannot support a non-gap claim.
+- Caption entries use the original caption IDs and timing. Each timeline `caption_id` must also be present in `source_ids`.
+- `verification_evidence_ids` must be a subset of `source_ids`. Ask, external context, model agreement and metadata cannot independently verify a timed audiovisual claim.
+
+## Claim kinds
+
+Split appearance, motion, text, speech, identity and interpretation into independent claims. Keep `type` as the timeline category and use `assertion_kind` to specify what is being established. The canonical values are below. Verified dialogue requires `caption_text`, `spoken_words` or `reported_event`.
+
+| assertion_kind | Suitable confirming evidence and treatment |
 | --- | --- |
-| Visible object, color, position, arrangement | Correct-time frame or observed sequence |
-| Text, numbers, label placement | Legible correct-time frame or observed sequence |
-| Motion, action, state transition, duration | Observed sequence covering the change; a still alone is insufficient |
-| Non-speech sound | Actual audio/AV playback covering the sound |
-| Speaker identity | Direct sequence/audio evidence with identifying cue; distinguish attribution from certainty |
-| Verbatim original caption | Actual original caption track and timing; this supports the caption wording, not necessarily perfectly transcribed speech |
-| Verified spoken words | Actual audio, aligned to caption if available |
-| Event stated in dialogue | Original caption or audio, expressed as an attributed statement, not an independently observed event |
-| Video metadata | Actual watch page/source metadata |
-| Inference | Remains inference, never a directly verified observation |
+| `caption_text` | Original `caption`; confirms the track wording, not audible words or speaker identity |
+| `spoken_words` | `audio_interval`; actual audio inspected and words aligned |
+| `reported_event` | `caption` or `audio_interval`; write an attributed statement, never claim the described event was independently seen |
+| `static_visual` | Readable `video_frame` or observed `video_interval` at the claimed time |
+| `motion` | `video_interval` spanning the change; endpoints alone do not establish the motion |
+| `speaker_identity` | `video_interval` or `audio_interval` with an explicit identifying cue; use a separate context record and preserve the cue |
+| `on_screen_text` | Legible `video_frame` or `video_interval`; check text, digits and placement individually |
+| `non_speech_audio` | Actual `audio_interval`; a silent screenshot or missing audio is not evidence of silence |
+| `metadata_context` | Diagnostic context only in the timeline; verified source metadata belongs in `metadata.json` |
+| `inference` | Remains explicitly unverified; do not promote interpretation by repetition |
+| `gap` | Missing information with the affected scope and reason |
 
-## Independent inspection
+A verified or caption-only narrative record must not smuggle an unverified identity into its `speaker` field. Use `speaker: null` for unknown identity, keeping neutral labels and uncertain turn attribution explicitly in notes/content. To assert a named speaker, link the independently verified `speaker_identity` record through `related_record_ids`. A title, guessed voice, automatic caption or repeated Ask answer does not establish identity.
 
-1. For each cell independently inspect available authorized source playback, not only candidate timestamps. Capture representative and changed frames; for actions inspect the preceding/following sequence. Record inspected times and what is unavailable. This discovers omissions by Ask, including static UI and text, brief events and simultaneous details.
-2. For each Ask candidate, seek the cited time with the normal player UI. Wait for the requested time to load; confirm video ID, actual playback clock and visible content. Capture only the relevant player or use authorized source frames. If the clock differs, record actual time and re-check. Do not assume a link verified its assertion.
-3. Compare each atom to the appropriate source. A visible helicopter does not prove it is moving. A floating name label is not a wall sign. A phone-shaped HUD does not prove a person is holding a phone. A group facing one direction does not prove who leads it. Mark attributes with insufficient evidence separately.
-4. Classify: `directly_verified` for direct evidence meeting the required modality; `caption_supported` for actual caption-backed utterance/reported statement; `ask_reported` for uncorroborated Ask candidates; `inferred` for interpretation; `conflict` for unresolved evidence disagreement; `contradicted` for a candidate contradicted by suitable independent evidence; `unavailable` for missing information. A lack of visibility is normally unknown, not a proof of absence. Preserve original candidates even if contradicted.
-5. Correct unsupported atoms by collecting what can actually be seen/heard, rather than merely deleting all uncertain rows. Keep correction and original candidate IDs linked. For example retain an independently verified parked vehicle and leave its claimed motion unresolved. No fact is removed solely because it was absent from an Ask answer.
-6. Admit only directly_verified and caption_supported records as confirmed narrative. Retain unresolved candidates and their original provenance in `unverified.md`; disclose relevant gaps in the main document. Contradicted claims are audit records, not alternate facts. No suitable independent modality means partial status. A user may request an explicitly labeled unverified account, but it must never be represented as a verified full reconstruction.
+## Independent source inspection
 
-## Timestamp handling
+1. Inspect each disjoint coverage cell independently of Ask's candidates. Review actual available source ranges to discover omitted UI, text, events and simultaneous details. No fact is excluded solely because Ask did not mention it.
+2. For a candidate timestamp, confirm the correct video, actual player clock and loaded source. Record clock resolution; a whole-second display does not establish millisecond precision. Preserve link target, requested scope and observed time as distinct evidence.
+3. Compare each atomic claim to the relevant modality. A visible helicopter does not establish landing; a circle of people does not establish leadership. Distinguish a name tag from a sign, a HUD phone from a physical phone, and player captions from burned-in text.
+4. Set `verified` only for the specific claim supported by applicable original evidence. Keep `origin: ask` after confirmation. A static frame verifies only its point; interval evidence must contain the claimed span.
+5. Use `unverified` when unassessed/insufficient, `conflict` for unresolved disagreement, and `contradicted` only when applicable original evidence refutes the candidate. Lack of visibility usually leaves a claim unknown. Preserve the candidate and refuting evidence in the audit trail.
+6. Keep verified portions of mixed candidates, create separate unresolved atoms, and link corrections to superseded records. Inspect what the source actually shows instead of only deleting AI mistakes.
 
-Requested range, Ask link target, actual player clock and supported event interval are separate fields/concepts. Use observed timing precision; a UI displaying only whole seconds does not establish millisecond-level event timing. Leave event end unknown unless supported. When a sequence verifies movement, do not extrapolate beyond the observed range. Store the initial candidate scope and the final verified time separately via evidence/related record links.
+## Timing and narrative admission
 
-## Structural validation
+Use `temporal_basis: ask_link` and approximate precision for unconfirmed AI locators. Use `source` only at the source's actual timing precision. If only the requested window is known, leave event times null and use `scope_only`/`unknown`. Do not stretch a caption or frame to its parent query.
 
-Run `node scripts/audit.mjs <output-directory>` if Node is available. It verifies that independently supported records link to compatible evidence types, unknown/rejected records are not marked confirmed, required coverage cells exist, and IDs/time intervals are consistent. It cannot read the truth of pixels or speech from JSON. The agent must actually inspect the evidence and final prose. If Node is unavailable, check the same conditions manually; no mandatory runtime dependency.
+Render independently verified claims and faithfully labeled caption wording in the main narrative. Keep Ask-only, inferred and unresolved claims in `unverified.md`; contradicted claims are rejected audit records, not alternative facts. Show gaps in their chronological locations. Preserve meaningful repetition and simultaneous events.
 
-### Interoperable audit fields
+## Whole-run audit and legacy data
 
-- `metadata.json`: include `video_id` and integer `duration_ms`; optional `coverage_cell_ms` defaults to 60000.
-- `evidence/<id>.json`: `id`, `video_id`, `kind` are required. For frame use integer `observed_at_ms`; for sequence/audio use `observed_start_ms` and `observed_end_ms` (half-open actual inspected range). Keep payload references and actual clock resolution. Caption rows in `captions.jsonl` carry `id`, `start_ms`, nullable `end_ms`, text, language and original track source. Use one unique ID per source entry across both locations. Create an empty captions file if unavailable, recording the limitation in coverage/metadata.
-- For a frame-backed atom, its start is the observed instant (record precision as approximate if the source is rounded). Do not assign duration from one frame. For a sequence/audio-backed atom, verification interval must contain the claimed interval. If an event's duration needs more evidence, use the observed sequence, not a pair of isolated unrelated frames. For a caption-backed atom, align to the caption start/end; preserve separate atoms for separate caption segments rather than stretching a single caption's evidence.
-- An accepted record has exactly one verification method (the appropriate independent modality), with IDs of that kind. Additional corroborating sources can be linked in source_ids without changing the verification method. All records, even unsupported ones, need a reason in verification.notes. Use method none and empty verification evidence when no independent check was possible.
-- `coverage.jsonl` and `document-map.jsonl` follow the chunking and writing references respectively. Coverage status expresses the collection method's completion, not source completeness. Create the output files before running the optional audit. When migrating v0.1 output, re-verify claims and rebuild coverage rather than simply labeling prior Ask answers verified.
+Run `node scripts/audit.mjs <run-directory>` from the skill directory when Node.js is available. It reads metadata, timeline/evidence JSONL, original caption rows, coverage and document maps. It checks video identity/duration, reference consistency, claim admission and ledger coverage. `check-timeline.mjs` checks just two JSONL files. Both are structural checks; neither reads media or verifies prose meaning, and neither certifies complete extraction.
+
+Create the required JSONL files even when a stream has no acquired records; use an empty file and explicit coverage/metadata limitations. An empty caption file does not establish silence or absence of speech.
+
+The v0.2 format is preserved in `assets/timeline.v0.2.schema.json` and `scripts/audit-v0.2.mjs`. It uses the old `status`, `assertion_kind: utterance`, nested `verification` and per-file evidence kinds. Use its audit only on old runs.
+
+For migration, preserve the old run, create a new registry and recheck original evidence. Do not rename `directly_verified` to `verified` without evidence. Map actual caption wording to `caption_text`; verified audible words require `spoken_words` with audio. Retain `contradicted` decisions and original refuting sources. Metadata-only facts move to metadata. Rebuild document/coverage mappings for the new contract.
+
+If original discovery provenance or actual submitted text cannot be reconstructed, do not invent it. Keep the old artifact as historical evidence and, where possible, make a new direct record from a fresh original-source check. Reassess unsupported assertions or leave them unverified.

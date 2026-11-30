@@ -1,25 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "YTD timeline record (one object per JSONL line)",
+  "title": "YTD 0.3 timeline record (one object per JSONL line)",
+  "$comment": "Cross-record references, time ordering, containment, and evidence-kind checks require check-timeline.mjs or equivalent checks. Schema validity does not establish factual accuracy or complete extraction.",
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "schema_version",
     "id",
     "scope_start_ms",
     "scope_end_ms",
     "start_ms",
     "end_ms",
     "time_precision",
+    "temporal_basis",
     "type",
     "content",
-    "status",
+    "origin",
+    "verification_status",
+    "verification_evidence_ids",
     "source_ids",
     "caption_ids",
-    "window_ids",
-    "assertion_kind",
-    "verification"
+    "window_ids"
   ],
   "properties": {
+    "schema_version": {
+      "const": "0.3.0"
+    },
     "id": {
       "type": "string",
       "minLength": 1
@@ -53,6 +59,14 @@
         "unknown"
       ]
     },
+    "temporal_basis": {
+      "enum": [
+        "source",
+        "ask_link",
+        "estimated",
+        "scope_only"
+      ]
+    },
     "type": {
       "enum": [
         "dialogue",
@@ -74,7 +88,8 @@
     "entities": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       },
       "uniqueItems": true
     },
@@ -94,16 +109,31 @@
         "null"
       ]
     },
-    "status": {
+    "origin": {
       "enum": [
-        "directly_verified",
-        "caption_supported",
-        "ask_reported",
-        "inferred",
+        "caption",
+        "ask",
+        "direct",
+        "inference",
+        "gap"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "unverified",
+        "verified",
         "conflict",
         "unavailable",
         "contradicted"
       ]
+    },
+    "verification_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
     },
     "source_ids": {
       "type": "array",
@@ -136,13 +166,15 @@
     "related_record_ids": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       },
       "uniqueItems": true
     },
     "assertion_kind": {
       "enum": [
-        "utterance",
+        "caption_text",
+        "spoken_words",
         "reported_event",
         "static_visual",
         "motion",
@@ -153,39 +185,6 @@
         "inference",
         "gap"
       ]
-    },
-    "verification": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "method",
-        "evidence_ids",
-        "notes"
-      ],
-      "properties": {
-        "method": {
-          "enum": [
-            "none",
-            "frame",
-            "sequence",
-            "audio",
-            "caption",
-            "metadata"
-          ]
-        },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "uniqueItems": true
-        },
-        "notes": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
     }
   },
   "allOf": [
@@ -204,6 +203,9 @@
           },
           "end_ms": {
             "type": "null"
+          },
+          "temporal_basis": {
+            "const": "scope_only"
           }
         }
       },
@@ -211,6 +213,13 @@
         "properties": {
           "start_ms": {
             "type": "integer"
+          },
+          "temporal_basis": {
+            "enum": [
+              "source",
+              "ask_link",
+              "estimated"
+            ]
           }
         }
       }
@@ -218,13 +227,58 @@
     {
       "if": {
         "properties": {
-          "status": {
+          "time_precision": {
+            "const": "exact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "temporal_basis": {
+            "const": "source"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "gap"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "gap"
+          },
+          "verification_status": {
             "const": "unavailable"
+          },
+          "verification_evidence_ids": {
+            "maxItems": 0
           }
         }
       },
       "else": {
         "properties": {
+          "origin": {
+            "enum": [
+              "caption",
+              "ask",
+              "direct",
+              "inference"
+            ]
+          },
+          "verification_status": {
+            "enum": [
+              "unverified",
+              "verified",
+              "conflict",
+              "contradicted"
+            ]
+          },
           "source_ids": {
             "minItems": 1
           }
@@ -234,31 +288,27 @@
     {
       "if": {
         "properties": {
-          "status": {
+          "verification_status": {
             "enum": [
-              "directly_verified",
-              "caption_supported"
+              "verified",
+              "contradicted"
             ]
           }
         }
       },
       "then": {
         "properties": {
-          "verification": {
-            "properties": {
-              "method": {
-                "enum": [
-                  "frame",
-                  "sequence",
-                  "audio",
-                  "caption",
-                  "metadata"
-                ]
-              },
-              "evidence_ids": {
-                "minItems": 1
-              }
-            }
+          "start_ms": {
+            "type": "integer"
+          },
+          "end_ms": {
+            "type": "integer"
+          },
+          "temporal_basis": {
+            "const": "source"
+          },
+          "verification_evidence_ids": {
+            "minItems": 1
           }
         }
       }
@@ -266,25 +316,89 @@
     {
       "if": {
         "properties": {
-          "status": {
-            "const": "caption_supported"
+          "origin": {
+            "const": "inference"
           }
         }
       },
       "then": {
         "properties": {
+          "verification_status": {
+            "const": "unverified"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "caption"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "const": "dialogue"
+          },
+          "caption_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "dialogue"
+          },
+          "verification_status": {
+            "enum": [
+              "verified",
+              "contradicted"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "assertion_kind"
+        ],
+        "properties": {
           "assertion_kind": {
             "enum": [
-              "utterance",
+              "caption_text",
+              "spoken_words",
               "reported_event"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "assertion_kind"
+        ],
+        "properties": {
+          "assertion_kind": {
+            "const": "metadata_context"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "const": "context"
           },
-          "verification": {
-            "properties": {
-              "method": {
-                "const": "caption"
-              }
-            }
+          "verification_status": {
+            "enum": [
+              "unverified",
+              "conflict",
+              "contradicted"
+            ]
           }
         }
       }

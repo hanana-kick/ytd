@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- Integrate the published v0.2 independent-verification workflow and preserve its disjoint coverage cells, document accounting and legacy audit.
+- Separate claim origin, verification state and temporal basis; explicitly version timeline/evidence JSONL and retain contradicted claims.
+- Register original source evidence with stable references, checked input provenance and applicable claim/time support. Distinguish captions, audible words and speaker identity.
+- Add whole-run structural checks around the evidence validator, plus the original v0.2 script/schema for existing runs. No automatic promotion of old verification flags.
+- Verify submitted prompts and response pairing. Bound total submissions, retain invalid-input diagnostics, and stop unavailable Ask routes.
+- Use provisional 600/120, 60/12 and 30/6 overlapping collection windows separately from 60-second disjoint audit cells.
+- Trace all records to prose or explicit uncertainty/gaps; preserve genuine repeated information.
+- Document the exploratory pilot's limitations. Structural tests and a synthetic agent execution do not establish real-video precision or recall improvements.
+
 ## 0.2.0
 
 - Retain overlapping 10-minute context windows; add disjoint 60-second coverage cells and targeted 30/15/5-second visual follow-ups.
