@@ -19,6 +19,10 @@ Do not overwrite the system clipboard by default. If a documented tool requires 
 
 An input repair is not a new independent trial. Closing the panel may preserve its conversation; do not call it a fresh session unless the interface confirms that. When testing repeatability, use the identical verified prompt, record whether earlier messages remain, and compare independent source evidence before judging correctness.
 
+## Usage limit handling
+
+If the watch-page UI reports an Ask usage, rate or quota limit, preserve the error and distinguish a rejected submission from a request not sent. Disable Ask for the rest of the run. Record the blocked window and mark subsequent unsubmitted primary windows `skipped_quota` in the plan. Do not wait, retry the limit or switch sessions/accounts. Continue available transcript and original-source collection and writing; do not pause the entire task because Ask is unavailable. A modality-specific refusal is not a global usage-limit message.
+
 ## Capture source evidence
 
 Follow a timestamp link or seek using supported player controls. Confirm the resulting playback clock and allow the intended frame to load before capturing. Separate navigation success from claim verification. Capture only the relevant player/source region where supported; record occlusion, resolution limits, caption overlays and the measured playback time.

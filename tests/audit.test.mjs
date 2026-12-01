@@ -61,6 +61,8 @@ test('all disjoint coverage cells and valid states are required', () => {
   const missing = fixture(); missing.coverage.pop(); rejects(missing, /missing coverage cells/);
   const duplicate = fixture(); duplicate.coverage.push(duplicate.coverage[0]); rejects(duplicate, /duplicate coverage/);
   const badState = fixture(); badState.coverage[0].query_status = 'complete'; rejects(badState, /query_status/);
+  const quota = fixture(); quota.coverage[0].query_status = 'skipped_quota'; quota.coverage[0].notes = 'Ask usage limit reached; original evidence collection continued.';
+  assert.equal(audit(quota).ok, true);
   const sampled = fixture(); sampled.coverage[4].status = 'collected'; assert.equal(audit(sampled).ok, true);
 });
 

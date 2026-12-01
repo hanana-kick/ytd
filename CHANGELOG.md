@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- Require one combined YouTube Ask cross-check per primary chunk by default, even with captions and direct evidence.
+- Compare replies with provisional records, discover missing information, and keep independent source verification and bounded targeted follow-ups.
+- On explicit usage/rate/quota limits, stop subsequent Ask calls for the current run, preserve skipped ranges, and continue all other collection and writing without waiting.
+- Account for submissions, valid replies and skips; accept the additive `skipped_quota` coverage query state while preserving the 0.3.0 timeline/evidence format.
+
 ## 0.3.0
 
 - Integrate the published v0.2 independent-verification workflow and preserve its disjoint coverage cells, document accounting and legacy audit.

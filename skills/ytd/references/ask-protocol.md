@@ -2,13 +2,23 @@
 
 Use Ask to discover candidates to check against the original source. Follow [browser handling](browser.md) for input readback, actual-message/response pairing and source navigation. Apply the total-submission limit and stop conditions in [chunking](chunking.md). Verify claims with [the independent verification guide](verification.md).
 
-## Common request
+## Primary-chunk cross-check (one combined submission by default)
+
+After collecting available captions and provisional source observations, submit one combined question for each primary chunk's absolute range. This is the required default, not an optional fallback. Use compact time-stamped notes rather than duplicating a whole transcript. If a source is unavailable, still ask for accessible categories; never invent provisional observations.
+
+> Examine only {start}–{end} of this video (absolute playback time, exclusive end). Cross-check these provisional time-stamped records against the information you can actually access: {concise preliminary records or "not yet available"}. Identify omissions, discrepancies, uncertain details and unsupported times. Propose additional chronological information about events, speakers and dialogue, actions, visual details, on-screen text and non-speech audio, including minor details and repetitions. Distinguish what is shown or said from events merely discussed or inferred. Give supported timestamps. Do not assume the notes are correct, repeat them as proof, summarize the interval or impose a fixed item count. State inaccessible categories and the stopping point if truncated.
+
+Save the exact prompt and reply; compare with the provisional records and check each material addition/discrepancy against original evidence. Agreement with supplied notes is not independent confirmation. A valid reply performs the minimum Ask cross-check even when more source inspection is needed. Keep unsupported additions as candidates.
+
+When an explicit usage/rate/quota limit occurs, record it, skip all remaining Ask calls in this run and continue other evidence routes without waiting or retrying. Distinguish submitted errors from unsubmitted `skipped_quota` windows.
+
+## Focused follow-up request (only for a specific unresolved issue)
 
 Substitute absolute playback times, using an inclusive start and exclusive end. Use the source language or another supported language and preserve the actual submitted text.
 
 > Examine only {start}–{end} of this video, using absolute playback times. List the information available in the requested category chronologically, including minor details and repetitions. This is extraction, not a summary: do not select highlights or impose a fixed number of items. Provide only timestamps you can support. Separate video-supported details from inference or outside information. State unreadable, inaccessible or uncertain information. Do not invent quotations, identities, times or actions. If the response is cut short, state where it stops and which part remains unprocessed.
 
-Add one focused request from the table. A response is a candidate index, never proof that the requested interval was fully inspected.
+Add one focused request from the table only if a targeted follow-up is needed and Ask remains available. A response is a candidate index, never proof that the requested interval was fully inspected.
 
 | Category | Focused request |
 | --- | --- |

@@ -8,6 +8,8 @@ import { spawnSync } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = resolve(root, 'skills/ytd');
 const errors = [];
+// Workflow patch versions may differ from the persisted schema version.
+const schemaVersion = '0.3.0';
 const requireThat = (condition, message) => { if (!condition) errors.push(message); };
 const text = readFileSync(resolve(skill, 'SKILL.md'), 'utf8');
 const block = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -57,7 +59,7 @@ for (const path of files) {
   if (extname(path) === '.json') {
     try {
       const json = JSON.parse(content);
-      if (path.endsWith('.schema.json') && !path.endsWith('timeline.v0.2.schema.json')) requireThat(json.properties?.schema_version?.const === version, 'Schema version mismatch: ' + relative(root, path));
+      if (path.endsWith('.schema.json') && !path.endsWith('timeline.v0.2.schema.json')) requireThat(json.properties?.schema_version?.const === schemaVersion, 'Schema version mismatch: ' + relative(root, path));
     } catch (error) { errors.push(relative(root, path) + ': ' + error.message); }
   }
   if (extname(path) === '.mjs') {

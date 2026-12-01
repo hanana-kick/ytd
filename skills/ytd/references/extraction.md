@@ -5,7 +5,7 @@
 Record capabilities in `metadata.json` for this video, account/session, language and retrieval time; do not reuse another video's capability result.
 
 1. Confirm canonical video ID, duration, caption tracks, Ask availability and actual video/audio access. A visible Ask button proves only the control exists.
-2. Before long collection, choose two separated 30–60 second probe intervals, such as early and middle intervals. Keep categories comparable and preserve exact prompts/responses.
+2. Calibrate during the first two available primary-chunk cross-checks (one for a single-chunk video), comparing candidates with original observations at separated points/intervals. Separate short probes are optional and do not replace the per-primary-chunk pass.
 3. Compare candidate details with independently inspected source evidence as specified in [verification](verification.md). Record supported, contradicted and unassessed claims separately.
 4. Record which categories produced usable candidates and which could be checked independently. A plausible response and Ask's own assertion of frame access cannot establish capability.
 5. Continue useful caption/context work when a modality is unavailable. Use another available, authorized source route within the user's existing authorization, or record a gap and a partial result.
@@ -22,7 +22,7 @@ If no track is accessible, use authorized audio transcription when supported, re
 
 ## Candidate discovery and independent inspection
 
-Read [browser handling](browser.md) and use [Ask prompts](ask-protocol.md). Save every actual submitted prompt and paired response, including failures. A correctly seeking timestamp verifies navigation only. A requested range is not an observed range.
+Read [browser handling](browser.md) and use the combined [Ask cross-check](ask-protocol.md) once for every primary chunk by default, even when captions/direct evidence are available. Compare with provisional records, preserve all submitted prompts and replies including failures, and add omissions as candidates. On explicit usage/rate/quota limits, skip all further Ask calls in the run, record the limit and skipped ranges, and continue other collection without waiting or retrying. A correctly seeking timestamp verifies navigation only. A requested range is not an observed range.
 
 For every disjoint coverage cell, independently inspect the relevant original source, including portions Ask did not mention. Add supported observations even when absent from the AI answer. Inspect surrounding intervals for action and sound; retain screenshots as points. Do not infer continuous viewing from sampled captures.
 

@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { checkTimeline, isMainEligible, parseJSONL } from './check-timeline.mjs';
 
 const categories = ['captions', 'events', 'speakers', 'actions', 'visual', 'on_screen_text', 'non_speech_audio'];
-const queryStates = ['pending', 'responded', 'truncated', 'no_access', 'invalid_input', 'error', 'not_used'];
+const queryStates = ['pending', 'responded', 'truncated', 'no_access', 'invalid_input', 'error', 'skipped_quota', 'not_used'];
 const intervalKinds = {
   captions: [], events: ['video_interval'], speakers: ['video_interval', 'audio_interval'],
   actions: ['video_interval'], visual: ['video_interval'], on_screen_text: ['video_interval'], non_speech_audio: ['audio_interval'],

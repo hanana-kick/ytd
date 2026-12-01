@@ -20,6 +20,14 @@ If corrupt input no longer contains a verifiable requested range, report actual 
 
 Check every requested category in every planned leaf window and all seven categories in every disjoint coverage cell. In `plan.json`, separate `query_status` from `observation_status`; in `coverage.jsonl`, check collection `status`, observation `mode` and the separately recorded `query_status`. Record evidence IDs and keep known gaps even when another category succeeded. A completed refusal has no extracted observations. A truncated answer is partial until its missing range is collected. An answer to an input-corrupted prompt is an invalid trial.
 
+## Primary Ask pass accounting
+
+Review every primary window in `plan.json`: when Ask was available, one combined query should have been submitted and its actual prompt/reply or failure preserved. Confirm that replies were compared with provisional records. Flag missing submissions without a concrete blocker as workflow omissions; do not automatically re-query after a quota stop.
+
+Report planned primary chunks, chunks with at least one submitted Ask request, chunks with valid replies, failed/corrupted submissions, and chunks skipped due to quota or other access limitations, with reasons and time ranges. Preserve the first limit error and check that no further Ask requests were attempted within the run. A skipped request is not a completed cross-check or an original-source observation.
+
+If quota prevents Ask but original sources suffice, continue and judge coverage by the evidence obtained. Missing source modalities still require a `partial` result. Quota exhaustion alone does not force a blocked result or imply missing source facts.
+
 ## Evidence and chronology
 
 - Check unique IDs, resolved references, record types, time bounds, source kinds and schema versions. Keep Ask origin independent of verification status. Verification IDs must point to original evidence applicable to the claim and its time span.
