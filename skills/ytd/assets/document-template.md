@@ -1,59 +1,74 @@
-# [Video title]
+> **원본 영상:** [ORIGINAL_TITLE](https://www.youtube.com/watch?v=VIDEO_ID) (`VIDEO_ID`) · 채널: CHANNEL · 게시일: YYYY-MM-DD · 길이: DURATION
 
-[Channel · publication date · duration · source URL]
+> **완료 판정:** `partial` (실제 자료·수집 범위·질문하기 수행 여부·직접 관찰 및 제한 사유)
 
-[Concise status/scope and material gaps, only as necessary to understand the record.]
+## 글 기록
 
-## Written record
+### 실제 사건 또는 장면을 설명하는 제목
 
-### [Meaningful scene or topic title] ([start–end])
+수집한 정보를 근거로 사건의 흐름을 자연스러운 산문으로 작성한다. 인물의 발언은 실제 문장이나 충실한 번역을 문단 안의 인용으로 제시하고, 사건과 행동을 시간순으로 연결한다. 확인하지 못한 상황이나 발언의 주체를 만들어 내지 않는다.
 
-[Connected narrative paragraphs in the requested language. Introduce the actual situation and participants as established by evidence. Interleave speech, events, actions, visible information and sound. Preserve all supported details, distinctions, genuine repetitions, and attribution. Write dialogue naturally where useful. Do not make a raw timeline, summary, or one line per caption.]
+### 다음 실제 사건 또는 대화의 제목
 
-[Add a local notice at an unobserved range identifying what was not recoverable; do not invent a transition or describe it as empty.]
+앞선 사건 이후의 상황과 발언을 자연스럽게 이어 쓴다. 필요한 세부 정보와 반복을 남기고, 확인할 수 없는 구간은 해당 위치에서 밝힌다.
 
-### [Next actual scene or discussion] ([start–end])
+## 증적
 
-[Continue the account through the end of the video. Finish all narrative sections before appending evidence.]
+### 원본 메타데이터와 설명
 
----
+- **Video ID:** `VIDEO_ID`
+- **Canonical URL:** [https://www.youtube.com/watch?v=VIDEO_ID](https://www.youtube.com/watch?v=VIDEO_ID)
+- **Source URL:** [ORIGINAL_URL](https://www.youtube.com/watch?v=VIDEO_ID)
+- **Title:** ORIGINAL_TITLE
+- **Channel:** ORIGINAL_CHANNEL
+- **Upload Date:** YYYYMMDD
+- **Duration:** `DURATION_SECONDSs` (`HH:MM:SS`)
+- **Caption Track:** `TRACK_ID` (언어 및 자막 유형, 총 `N`개 구간)
 
-## Evidence — original data and organized records
+```txt
+ORIGINAL_VIDEO_DESCRIPTION
+```
 
-[The following material supports the written record. Raw source text and AI replies are not the same as verified facts. Localize heading labels as needed.]
+### 질문하기(Ask) 상태 기록
 
-### Source metadata
+- **총 기본 청크 수:** N개 (600초 윈도우, 120초 중첩)
+- **실제 제출 / 유효 응답:** A개 / B개
+- **미수행 사유:** 실제 미수행 구간 및 사유 또는 해당 없음
 
-[Actual original title, channel, publication date, duration, canonical URL, description and track information; retain original wording. Include available run/source identification separately.]
+#### 질문하기 `00:00:00–00:10:00` (ask-00001)
 
-### Original captions
+**상태:** `response` · 세션: SESSION · 입력 검증: 성공
 
-[For each collected source segment, show its stable ID, original timestamp/range (unknown end if applicable), original language/track and original text verbatim, with uncertainty labels as needed. Include the actual text, not merely a link. Preserve distinct repetitions; list each original source ID once.]
+**실제 제출 질문:**
 
-### YouTube Ask — submitted questions and replies
+```txt
+EXACT_SUBMITTED_PROMPT
+```
 
-#### [Chunk ID · requested range · evidence ID · outcome]
+**응답 원문:**
 
-**Submitted question (original text)**
+```txt
+EXACT_CAPTURED_REPLY
+```
 
-[Exact submitted prompt, including corrupted input if applicable; clearly label invalid inputs.]
+### 직접 관찰·시청각 증적 및 검증 결과
 
-**Captured reply (original text)**
+- **직접 영상/음성 관찰:** 실제 관찰 범위 및 방법
+- **미확인 범주:** 실제 미확인 시간 범위와 범주
+- **주요 미확인 항목:** 실제 미확인 항목
+- **구조 판정:** 실제 구조 및 소스 검증 결과
 
-[Full captured reply, including returned timestamp links and any error/limit/truncation. Mark as AI-generated, not verified source facts. Preserve each separate interaction. Use inert text fences when needed.]
+### 원문 자막 (시각·원문 전체 3건)
 
-[For quota/access skips, show the affected range and reason, with no fabricated submitted question or reply.]
+#### 원문 자막 `00:00:00–00:10:00` (2건)
 
-### Direct observation records and captured source evidence
+```txt
+[00:00:01] (cap-00001) ORIGINAL_CAPTION_1
+[00:09:59] (cap-00002) ORIGINAL_CAPTION_2
+```
 
-[Include actual observation/transcription logs, observed timestamps or ranges, source IDs, method, limits and relative links to saved frames/clips/audio or explicitly labeled source locators. Embed images when useful and authorized. Distinguish raw capture from interpretation; mark missing evidence.]
+#### 원문 자막 `00:10:00–00:10:20` (1건)
 
-### Organized timeline (processed data)
-
-[Include the complete canonical timeline as timestamped records or JSONL, with record IDs, types, content, origin, verification status and source IDs. Keep unknown times and rejected/conflicting candidates labeled. Do not represent these normalized records as original source text.]
-
-### Validation, unresolved information and gaps
-
-[Include verified scope, unresolved or contradicted claims with original/refuting evidence, missing ranges/categories, Ask use/skip accounting, document-preservation results and final status. Do not describe unavailable modalities as empty.]
-
-[Links to the actual retained `metadata.json`, `plan.json`, `captions.jsonl`, `evidence.jsonl`, raw evidence files, `coverage.jsonl`, `timeline.jsonl`, `merge-map.jsonl`, `document-map.jsonl`, `unverified.md` and `validation.md` supplement the embedded textual evidence; do not insert links to nonexistent files.]
+```txt
+[00:10:00] (cap-00003) ORIGINAL_CAPTION_3
+```

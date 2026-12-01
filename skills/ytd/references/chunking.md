@@ -61,6 +61,10 @@ For each window/category, record query status, observation status, attempts, evi
 
 Union observed intervals separately for each category, avoiding double-counting overlap. Retain frame captures as points: eight checked frames do not cover eight intervals or the time between frames. Caption-track coverage is separate from audio coverage. A parent's completion depends on its unresolved children, not on its own response status.
 
+## Evidence display bins (not collection windows)
+
+The final caption appendix uses fixed, disjoint 600,000-ms bins starting at zero, regardless of the collection-window or overlap setting. Assign each original caption exactly once by its start time, preserve full source strings and IDs, and count each bin and the total. See [mandatory document format](document-format.md) for H4 and row syntax. These bins are only an output presentation rule; do not change overlapping collection windows, Ask requirements or audit cells.
+
 ## Preserve boundary information
 
 Assign caption segments to every intersecting window using one stable original caption ID. Preserve the complete source string and original times; do not clip words or duplicate the eventual utterance. When a caption has only a start, keep its end unknown; the next start may be an estimated analysis bound, never an observed end.

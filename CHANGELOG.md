@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Enforce a fixed archive page-body format derived from a reference layout without publishing private source content: two opening quotes, Korean H2 narrative/evidence, scene-based H3 prose, and four ordered evidence H3 sections.
+- Require original captions last, in disjoint ten-minute H4 bins, with stable IDs, original timestamps/text and exact per-bin/total counts. Preserve actual submitted Ask prompts and captured replies under the existing Ask status section.
+- Add a required document-format gate (manual equivalent if Node.js is unavailable), independent of source completeness. Check actual Markdown, metadata, caption strings, bin structure and Ask interaction/prompt accounting; fail incomplete or malformed output.
+- Keep normalized timeline and accounting in existing JSONL sidecars rather than adding extra evidence headings. Retain existing 0.3.0 schemas and v0.3.1 Ask/quota rules.
+- Add 24 synthetic regression cases for the format checker. Semantic fidelity and source recall remain separate checks.
+
 ## 0.3.2
 
 - Define recording as organized source data transformed into coherent, human-readable chronological prose, rather than a timeline list or transcript dump.

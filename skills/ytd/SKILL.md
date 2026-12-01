@@ -1,10 +1,10 @@
 ---
 name: ytd
-description: Turn authorized YouTube videos into comprehensive chronological documents without summarizing. Preserve dialogue, events, actions, on-screen text, visuals and non-speech audio using overlapping windows, source evidence and explicit gap tracking. Use for full video-to-text conversion, scene-enriched transcripts, video timelines, 영상 전체를 글로 옮기기, 유튜브 문서화. Write a coherent human-readable chronological narrative first and append the collected raw evidence in the same Markdown document. Use YouTube Ask once per primary chunk by default, skipping further calls on usage limits.
+description: Turn authorized YouTube videos into comprehensive chronological documents without summarizing. Preserve dialogue, events, actions, on-screen text, visuals and non-speech audio using overlapping windows, source evidence and explicit gap tracking. Use for full video-to-text conversion, scene-enriched transcripts, video timelines, 영상 전체를 글로 옮기기, 유튜브 문서화. Enforce the Korean archive document format with two opening blockquotes, chronological prose and a fixed four-section evidence appendix including original timestamped captions. Use YouTube Ask once per primary chunk by default, skipping further calls on usage limits.
 license: MIT
 compatibility: Requires file access and tools for the relevant source modalities. YouTube Ask additionally requires supported browser interaction and feature access. Optional structural checks use Node.js 18+ without dependencies. No particular agent, browser vendor, MCP server or Python installation is required.
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # YTD — YouTube to Document
@@ -13,14 +13,19 @@ metadata:
 
 Preserve every recoverable information unit in chronological writing. Keep distinct repetitions, numbers, qualifications, examples, dialogue and simultaneous audiovisual events. Do not replace missing sections with summaries or choose only highlights. Keep unsupported claims visible as unresolved records without presenting them as observed facts. A text document cannot reproduce every sensory property; never promise literal equivalence to watching the video.
 
-## Final document contract
+## Mandatory final document format
 
-The final deliverable is one Markdown document, `document.md`, with two parts in this order:
+MUST follow [the archive format contract](references/document-format.md) and [the exact document template](assets/document-template.md). Read both before writing. This is a required format, not a suggestion. The final `document.md` is a Notion-compatible Markdown page body, with no H1, YAML frontmatter, introductory essay, or separate conclusion.
 
-1. **Written record (narrative).** Transform the organized timeline into a coherent article, account, or story that a person can read continuously without consulting the raw data or watching the video to understand the recovered information. Write connected paragraphs in the source's actual chronological order, with natural scene/topic headings, dialogue, relevant observations and supported relationships. Do not turn the body into a caption dump, an Ask transcript, a list of timestamped records, a report about the extraction process, or a summary. Do not fictionalize events.
-2. **Evidence (raw data and organized records).** After the entire narrative, append original source metadata and description, timestamped original-language captions, actual Ask prompts and replies, direct source observations and captured artifact links, the normalized canonical timeline, and the uncertainty/validation records. Clearly distinguish original source data, AI-generated replies, observation notes and processed records. Include the collected textual evidence itself, not just a list of filenames or a summary. Preserve native language, original wording, IDs, timestamps and limitations; keep non-text media as clearly labeled links to the actual preserved artifacts.
+- Start with exactly two blockquotes, `원본 영상:` and `완료 판정:`, containing actual source identification and the actual completion status/reason.
+- Use only the two H2 headings `글 기록` then `증적`. The record consists of descriptive H3 scene/discussion titles and connected chronological prose, not time-window headings or a transcript/table/list of events.
+- The evidence has exactly four H3 headings in this order: `원본 메타데이터와 설명`, `질문하기(Ask) 상태 기록`, `직접 관찰·시청각 증적 및 검증 결과`, `원문 자막 (시각·원문 전체 N건)`. Use the fixed labels, raw text blocks, H4 subheadings and count rules specified in the format contract. Keep the original source language and wording in evidence. Include actual collected raw evidence, not just links or a summary.
+- Caption evidence MUST be grouped into disjoint ten-minute bins starting at zero, independent of overlapping analysis windows and their user-selected length. Each source caption occurs once as `[HH:MM:SS] (cap-00001) original text`; preserve actual IDs, original wording, genuine repetitions and total/per-bin counts.
+- The canonical timeline, merge mapping and document mapping remain machine-readable sidecars rather than new top-level appendix sections. Put actual observation evidence and verification details under the specified existing heading. Retain all raw sidecars. Information shown only in the appendix does not count as narrative preservation.
 
-The same document must contain both parts, even when a run is partial. Retain the existing raw files and machine-readable sidecars as authoritative originals and resume checkpoints. An appendix is evidence for the narrative, not a substitute for it: any supported information appearing only in the appendix is an omission from the written record. See [writing](references/writing.md) and [the document template](assets/document-template.md).
+The section labels and their order are fixed in Korean regardless of the requested narrative language. Use the user's requested language for the prose; Korean uses a neutral declarative narrative register (`~한다`, `~했다`). No alternative format unless the user explicitly requests one. No fabricated facts, timestamps or unavailable evidence to satisfy the template.
+
+Before delivering or writing to a requested Notion page, MUST check the final document using the format gate and repair every violation. If Node.js is available, run `node scripts/check-document.mjs /absolute/run` from the skill directory; otherwise apply every format rule manually. Source coverage (`partial` etc.) and format validity are different. A partial/blocked run still uses the required format. A format failure is an unfinished draft, not a completed written record.
 
 ## Start
 
@@ -62,8 +67,8 @@ Read [claim verification](references/verification.md). Use [timeline records](as
 3. **Collect without a fact limit.** Keep original captions and source IDs. For every primary chunk collect available source material, form provisional records, then submit the required combined [Ask cross-check](references/ask-protocol.md) unless quota/access is blocked. Compare the reply against provisional records, add missing candidates, and resolve discrepancies against original evidence. Record exact submitted prompt, input readback, interval, session, reply and completion state. A corrupt input is invalid evidence. Do not impose “top five,” “key points” or similar caps.
 4. **Confirm and fill gaps.** Inspect original video/audio around candidate times and independently review the remaining ranges for information Ask did not mention. Use 60-second/12-second-overlap and then 30-second/6-second-overlap windows where detail is missing. Apply the bounded retry and unavailable-modality rules in extraction/chunking. Save unavailable intervals explicitly and continue other categories. Never convert sampled frames into claims of continuous observation.
 5. **Merge.** Follow [merging](references/merging.md). Create a canonical `timeline.jsonl` and an accounting map for all input records. Deduplicate the same occurrence in overlaps; preserve real repetitions and simultaneous events.
-6. **Write incrementally.** Follow [writing](references/writing.md) and the [document template](assets/document-template.md). First finish the chronological narrative from the canonical timeline, mapping every supported record and caption into natural reading sections. Then append the collected raw text, original artifact links, organized timeline and verification/uncertainty ledger below it in the same `document.md`. Preserve unresolved and contradicted claims in the evidence part and `unverified.md`; show material gaps at their chronological locations in the narrative. Save long sections incrementally; never truncate either part merely to fit a response.
-7. **Audit before finishing.** Follow [validation](references/validation.md). Check source references, temporal coverage, claim-level support and document mappings. Verify the narrative and evidence appendix separately, including actual raw text preservation and placement after the narrative. Repair omissions from collected evidence. Account for the primary Ask pass on every chunk, explicitly reporting quota/access skips. Report what remains unknown; never use query coverage, number of timestamp links or a successful structural check as source recall.
+6. **Write incrementally.** Follow [writing](references/writing.md) and the [document template](assets/document-template.md). First finish the chronological narrative from the canonical timeline, mapping every supported record and caption into natural reading sections. Then append the collected raw text, original artifact links and verification/uncertainty details in the four fixed evidence sections of the same `document.md`; retain the organized timeline in its sidecar. Preserve unresolved and contradicted claims in the evidence part and `unverified.md`; show material gaps at their chronological locations in the narrative. Save long sections incrementally; never truncate either part merely to fit a response.
+7. **Audit before finishing.** Follow [validation](references/validation.md). Check source references, temporal coverage, claim-level support and document mappings. Verify the narrative and evidence appendix separately, including actual raw text preservation and the mandatory format gate. Repair any structural/format errors before finalizing. Repair omissions from collected evidence. Account for the primary Ask pass on every chunk, explicitly reporting quota/access skips. Report what remains unknown; never use query coverage, number of timestamp links or a successful structural check as source recall.
 
 ## Run files and resumption
 
@@ -79,8 +84,14 @@ node scripts/audit.mjs /absolute/run
 
 For a timeline/evidence-only check, use `node scripts/check-timeline.mjs /absolute/run/timeline.jsonl /absolute/run/evidence.jsonl`. The retained `scripts/audit-v0.2.mjs` is only for the old v0.2 output format; do not mix its fields into a new run.
 
-Without Node.js, follow the same schema and validation rules manually. The helper checks data consistency and evidence kinds; it cannot see or hear the artifacts and cannot certify factual correctness or completion.
+Run the mandatory document-format gate separately from the source audit:
+
+```sh
+node scripts/check-document.mjs /absolute/run
+```
+
+Without Node.js, follow the same schema, document-format and validation rules manually. The helper checks data consistency and evidence kinds; it cannot see or hear the artifacts and cannot certify factual correctness or completion.
 
 ## Completion
 
-Return `document.md` as the primary deliverable, with the readable record first and its evidence appendix below, plus the validation result and links to retained source files when appropriate. Do not return separate raw files in place of the in-document evidence section. Keep the original full-conversion scope unless the user changes it. A caption-only or sparsely sampled run remains `partial` for that scope even when every collected caption is included. State affected time ranges and categories, not just a generic limitation. Do not describe a partially observed video as fully converted.
+Return `document.md` as the primary deliverable only after the required format gate passes, with the readable record first and its four-section evidence appendix below, plus the validation result and links to retained source files when appropriate. If the format cannot be repaired, explicitly return an unfinished draft and report the violated rules. Do not return separate raw files in place of the in-document evidence section. Keep the original full-conversion scope unless the user changes it. A caption-only or sparsely sampled run remains `partial` for that scope even when every collected caption is included. State affected time ranges and categories, not just a generic limitation. Do not describe a partially observed video as fully converted.
