@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Require a unique operating-system temporary run directory for new work (use /tmp on macOS/Linux when writable, the system temp directory on Windows).
+- Stop creating ytd-output directories in projects or repositories; keep intermediate artifacts in temporary staging and export the final document/evidence only to an explicitly requested destination when applicable.
+- Preserve absolute run paths for resumption and keep artifacts until delivery/verification; temporary storage is not guaranteed to persist. Existing document format, Ask policy and schemas are unchanged.
+
 ## 0.4.0
 
 - Enforce a fixed archive page-body format derived from a reference layout without publishing private source content: two opening quotes, Korean H2 narrative/evidence, scene-based H3 prose, and four ordered evidence H3 sections.

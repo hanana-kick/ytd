@@ -1,2 +1,3 @@
+# Ignore legacy output directories from releases before 0.4.1.
 ytd-output/
 .DS_Store
