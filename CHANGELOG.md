@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2
+
+- Define recording as organized source data transformed into coherent, human-readable chronological prose, rather than a timeline list or transcript dump.
+- Require one final Markdown document with the complete written record above an evidence appendix containing the actual original text, Ask interactions, observation logs, media references, normalized timeline and validation records.
+- Preserve source-language text and immutable sidecars; clearly distinguish raw source evidence, AI replies and processed records. Keep unsupported claims out of confirmed prose.
+- Audit narrative preservation and appendix preservation separately; appendix-only records do not satisfy narrative coverage.
+- Retain v0.3.1 Ask usage/quota behavior and v0.3.0 data schemas.
+
 ## 0.3.1
 
 - Require one combined YouTube Ask cross-check per primary chunk by default, even with captions and direct evidence.

@@ -38,11 +38,23 @@ If quota prevents Ask but original sources suffice, continue and judge coverage 
 
 ## Document checks
 
+The final `document.md` must contain both the written record and its evidence appendix in that order. Check the two parts independently.
+
+### Narrative
+
 Compare each supported information unit to the actual prose: meaning, wording/translation, attribution, qualifications, units, sequence and simultaneity. A section link alone is not a match. Require all supported records and captions to be represented faithfully. Route Ask-only, inferred and conflicting items to explicit uncertainty locations; never count these as confirmed narrative facts.
 
-Check that every gap is visible in the relevant section and the report. Repair missing collected information without inventing uncollected information. Keep the user's original full-conversion scope; do not silently redefine success to captions or sampled frames.
+Check that the record reads as connected prose rather than a chronological list of raw records, with headings at actual scene/topic boundaries. Verify that transitions, causal relationships, attribution and dialogue are supported. For every `rendered` mapping, check that the information appears in the narrative above the appendix, not only in the evidence or a link. Check that every gap is visible in the relevant section and the report. Repair missing collected information without inventing uncollected information. Keep the user's original full-conversion scope; do not silently redefine success to captions or sampled frames.
 
-The optional `scripts/audit.mjs <run-directory>` combines record checks with video identity/duration, document mappings, caption preservation and the disjoint coverage ledger. It uses the new `evidence.jsonl` registry. The smaller `scripts/check-timeline.mjs` helper checks the declared record structure and source-reference rules only. It does not open media, assess prose or certify semantic truth. A zero exit code may describe a valid but partial run. Without Node.js, perform the same checks manually.
+### Evidence appendix
+
+- Check that the appendix follows the entire narrative in the same `document.md`, and includes actual collected text rather than filenames or summaries. Do not count a sidecar-only deliverable as the required document format.
+- Reconcile original metadata/caption strings, actual prompts and replies, direct observation logs, timeline IDs and validation records against the saved files. Preserve exact original-language text, original timestamps, invalid/truncated replies and explicit quota/access skips. No rewriting raw data to match the narrative.
+- Verify that every collected textual artifact within the authorized scope is represented, all canonical records are present and correctly labeled as processed data, all distinct repetitions are retained, and actual saved media links resolve. Record missing artifacts and necessary redactions explicitly.
+- Report narrative information preservation and evidence-appendix preservation separately in `validation.md`; an appendix-only occurrence cannot count toward narrative preservation. Mark missing collected evidence or missing required narrative/appendix sections as incomplete until repaired. A partial or blocked run must still distinguish what was obtained from what was unavailable.
+
+
+The optional `scripts/audit.mjs <run-directory>` combines record checks with video identity/duration, document mappings, caption preservation and the disjoint coverage ledger. It uses the new `evidence.jsonl` registry. The smaller `scripts/check-timeline.mjs` helper checks the declared record structure and source-reference rules only. It does not open media, assess prose, verify the document's two-part format, compare the actual embedded raw evidence against the sidecars, or certify semantic truth. The agent must perform these document checks explicitly. A zero exit code may describe a valid but partial run. Without Node.js, perform the same checks manually.
 
 ## Status and report
 
