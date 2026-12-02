@@ -8,6 +8,8 @@ Identify controls from the current rendered page or accessibility state. Record 
 
 ## Submit one verified prompt at a time
 
+Reserve the intended request with `run.mjs ask-start` before sending and reconcile it with `ask-finish` afterward; see [run workflow](run-workflow.md#reserve-and-reconcile-ask). These commands do not operate the browser. A surviving reservation after interruption must be reconciled from actual UI evidence before another send.
+
 1. Inspect a fresh page state and locate the Ask input and send control. Distinguish the Ask input from search, comments and other editable fields.
 2. Use the browser tool's text insertion/fill/paste operation. Prefer Unicode text insertion over simulated character-by-character keystrokes, which can be altered by an input method editor.
 3. Read back the input after the UI updates. Compare it to the intended prompt, allowing only line-ending normalization. Confirm the video, requested interval, language, punctuation and complete prompt text. Never accept a merely enabled send button as verification.

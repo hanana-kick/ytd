@@ -73,6 +73,19 @@ test('assembles exact source evidence, disjoint bins and paragraph mappings dete
   assert.match(first.documentMap[0].paragraph_refs[0].text_sha256, /^[a-f0-9]{64}$/);
 });
 
+test('links retained media beside its unchanged observation log without duplicate links', () => {
+  const data = fixture(), observation = data.evidence.find(entry => entry.id === 'obs-00001');
+  observation.media_artifact = 'evidence/clip.mp4';
+  data.artifacts.set(observation.media_artifact, Buffer.from([0, 0, 0, 24]));
+  const { document } = renderDocument(data);
+  const logLink = '[evidence/observation.txt](evidence/observation.txt)';
+  assert.ok(document.includes(logLink + ' · [evidence/clip.mp4](evidence/clip.mp4)'));
+  assert.ok(document.includes(data.artifacts.get(observation.artifact)));
+  assert.equal(checkDocument(document, data.metadata, data.captions, data.evidence).format_ok, true);
+  observation.media_artifact = observation.artifact;
+  assert.equal(renderDocument(data).document.split(logLink).length - 1, 1);
+});
+
 test('source text is inert even with Markdown controls and metacharacters', () => {
   const data = fixture();
   data.metadata.title = '](' + 'javascript:alert(1))\n## Injected <script>&';

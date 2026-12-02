@@ -2,6 +2,8 @@
 
 Preserve raw evidence and per-window inputs. Write a separate canonical timeline and `merge-map.jsonl` so every input record has a disposition and can be traced back to its sources.
 
+Use the executable [input and mapping shapes](run-workflow.md#record-source-observations-and-merge-inputs). Keep original JSONL inputs under `chunks/` with globally unique IDs; every canonical target must be reachable from at least one input mapping. Do not replace those inputs with the merged output.
+
 ## Identity, time and chronology
 
 1. Normalize time units and entity labels without altering source text. Keep unknown speaker identity unknown. Reuse stable caption segment IDs across windows.
@@ -27,5 +29,7 @@ Use point timestamps (`start_ms == end_ms`) for a single observed frame. Do not 
 ## Accounting
 
 Each merge-map entry contains `input_record_id`, `canonical_ids`, `disposition` (`retained`, `merged`, `superseded`, `unresolved`) and `reason`. A superseded item points to the verified correction; an unresolved item remains available for the uncertainty report. No source observation disappears without a disposition.
+
+Every input has exactly one mapping with at least one existing canonical target and a concrete reason. Retain all input source/caption IDs across its targets. `unresolved` still points to retained canonical uncertainty records; it is not permission to drop their content. Use [independent semantic review](semantic-review.md) to compare information, provenance and uncertainty across each mapping; ID coverage alone cannot detect a shortened or distorted merge.
 
 For two windows showing the same battery label, merge the shared occurrence only after matching the scene and time. Keep a disputed digit as a conflict. If the label appears again later, keep that second occurrence. “Mentioned in two answers” is not a verification method.

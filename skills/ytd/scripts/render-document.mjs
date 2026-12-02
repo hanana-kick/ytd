@@ -266,7 +266,8 @@ export function renderDocument(data) {
   // The normalized track is an inventory proof, not an audiovisual observation
   // log. Link its retained artifact above; print each cue in the final bins.
   for (const e of evidence.filter(entry => !['ask_response', 'caption', 'caption_track'].includes(entry.kind))) {
-    parts.push(`#### ${escapeMarkdown(e.kind)} \`${range(e.start_ms, e.end_ms)}\` (${e.id})`, artifactLink(e.artifact));
+    const references = [e.artifact, ...(e.media_artifact && e.media_artifact !== e.artifact ? [e.media_artifact] : [])];
+    parts.push(`#### ${escapeMarkdown(e.kind)} \`${range(e.start_ms, e.end_ms)}\` (${e.id})`, references.map(artifactLink).join(' · '));
     if (['.txt', '.md', '.json', '.jsonl', '.csv', '.vtt', '.srt', '.log'].includes(extname(artifactReference(e.artifact).file).toLowerCase())) parts.push(fencedText(rawText(artifacts, e.artifact)));
     if (nonempty(e.notes)) parts.push(`기록 메모: ${escapeMarkdown(e.notes)}`);
   }

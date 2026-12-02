@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+1. Add deterministic document assembly from saved narrative and original evidence, including exact caption bins/counts, complete Ask interactions, observation logs with retained media links, safe artifact paths and generated paragraph mappings.
+2. Add a dependency-free Node.js run manager with unique OS temporary directories, immutable caption imports, durable Ask reservations/results, bounded extra requests, persisted quota/access stops and identity-checked resumption.
+3. Make whole-run finalization mandatory. Validate actual artifacts, collection/Ask accounting, every merge input, the rendered document and mappings before replacing deliverables; retain failed results as unfinished drafts.
+4. Align evidence/schema/runtime contracts for complete empty caption tracks, unknown cue ends, invalid Ask input with unknown actual scope, missing error/access replies and preserved requested scope. Keep timeline/evidence schema version 0.3.0; new run contracts use 0.5.0.
+5. Add independent semantic review tasks for every merge input, eligible record/gap and whole paragraph. Bind explicit reviewer decisions to current source bytes, text, mappings and order; missing, stale, failed or unavailable reviews block delivery. Review declarations do not automatically establish source truth or recall.
+6. Add a reproducible real-source sampled-frame benchmark: six Big Buck Bunny frames, 19 partial reference units and 98 independently extracted candidates. Retain separate AI adjudication with 97 supported, zero unsupported, one unassessed and seven compound claims; precision remains unknown where unassessed judgments prevent scoring. Full-video/audio/Ask quality and improvement over earlier versions remain unmeasured.
+7. Replace duplicated workflow instructions with focused executable run/review references, current CLI examples and mandatory Node.js 18+ finalization guidance. Preserve the Korean archive format and distinguish diagnostics, semantic judgments, source coverage and completion.
+
 ## 0.4.1
 
 - Require a unique operating-system temporary run directory for new work (use /tmp on macOS/Linux when writable, the system temp directory on Windows).

@@ -2,6 +2,8 @@
 
 This contract is the normative format, not an illustrative style guide. It abstracts a real archive-page layout without including any source page content, account details, or database-specific properties. Apply the exact Markdown body shape to every YTD run, including partial or blocked runs. The page title is external to the body (for example a Notion page title); no H1 in `document.md`. Do not edit, create or publish a Notion page unless the user requests that action.
 
+Contents: [opening blocks](#1-opening-blocks-must), [written record](#2-written-record-must), [evidence](#3-evidence-must), [required validation](#4-required-validation).
+
 ## 1. Opening blocks (MUST)
 
 Exactly two standalone blockquotes, separated by a blank line, in this order:
@@ -21,6 +23,8 @@ The only narrative H2 is exactly `## 글 기록`. Under it, each scene has an H3
 Use natural dialogue within prose with quotation marks and source-supported attribution; long source passages may be standalone blockquotes. Use restrained bold for important factual details/terms and inline code for literal labels/notation. Include meaningful timestamps within prose only where they clarify timing. No bullet/numbered lists, event tables, caption/Ask logs, JSONL, or one-caption-per-paragraph formatting in this part. Actual source code may be quoted as a fenced block only when needed to preserve source content; it is not an extraction log. Use natural paragraphs rather than an artificial paragraph count or length.
 
 Every supported information unit must be represented in the prose, not only in the appendix. No fictitious transitions, emotions, causal relations, speaker identity, or visuals inferred from insufficient evidence. Attribute uncertain caption wording, distinguish reported events from observed events, and mark unavailable information at relevant chronological locations. For a blocked run with no recoverable content, include a single H3 `기록 불가` and prose stating the actual blocker, not invented narrative.
+
+Author scene titles and paragraphs in `narrative.json` as specified in [writing](writing.md). The renderer surrounds each supplied paragraph with paired `<!-- ytd:paragraph ID -->` and `<!-- /ytd:paragraph ID -->` comments and derives its mapping. These invisible markers do not add visible headings. Preserve them in the generated Markdown; do not author extra markers or modify generated mappings.
 
 ## 3. Evidence (MUST)
 
@@ -42,6 +46,8 @@ The first eight items MUST be Markdown bullets in the following exact order, usi
 ```
 
 The source URL link text and actual destination must both be the real originally supplied URL; the example shows a canonical input. Format all counts with thousands separators. Duration clock is HH:MM:SS; when the actual duration has millisecond precision, append .mmm only as needed. Use explicit unknown values for missing fields; for no acquired captions show total zero and the track limitation.
+
+When a retained `caption_track` proof exists, append its actual artifact link to the Caption Track item. Keep the full normalized track file as a sidecar; do not dump its JSON again as an audiovisual observation. Each cue's original text appears once in the final caption bins.
 
 Immediately after the eight fields, include one fenced `txt` block containing the original video description, verbatim in its original language. If the description was confirmed absent or unavailable, instead write one plain line beginning `원본 설명 없음:` or `원본 설명 미확보:` with the actual reason. Do not fabricate text inside the raw block.
 
@@ -77,7 +83,7 @@ EXACT_CAPTURED_REPLY
 ```
 ````
 
-Use actual scope, evidence ID, status, session and input verification. Preserve returned links/locators as captured in the raw reply or its lossless text export; retain raw source artifacts in sidecars. If an error produced no reply, the reply block becomes a single line `응답 미확보: REASON`. A refusal text is still captured verbatim. Do not use H4 interactions when no requests were sent. An explicit quota limit stops all further Ask calls in the run but does not stop writing.
+Use actual scope, evidence ID, status, session and input verification. If corrupt submitted input leaves actual scope unknown, use `#### 질문하기 \`범위 미확인\` (ask-00001)` and failed input verification; preserve the intended range separately in the registry/artifact. A verified input cannot have null actual scope. Preserve returned links/locators in the raw reply or lossless text export. If an `error` or `no_access` produced no reply, replace the reply block with `응답 미확보: REASON`. A captured refusal remains verbatim. Do not use H4 interactions when no requests were sent. An explicit quota limit stops all further Ask calls but does not stop writing.
 
 ### C. `### 직접 관찰·시청각 증적 및 검증 결과`
 
@@ -87,7 +93,7 @@ Exactly these four initial bullets, with actual statuses and ranges:
 - **직접 영상/음성 관찰:** `unavailable` (실제 확보 범위 및 관찰 방법)
 - **미확인 범주:** `00:00:00–00:10:00` (미확인 구간·정보 범주)
 - **주요 미확인 항목:** 구체적인 누락·불확실·충돌 항목
-- **구조 판정:** `partial` (`structural_only: true`, `source_recall: "unknown"`)
+- **구조 판정:** passed (서식: passed, structural_only: true, source_recall: unknown)
 ```
 
 Do not use `unavailable` or `partial` mechanically when the actual situation differs. Show actual missing scopes; use `없음` only when supported by the relevant review. Include format-gate status and source-recall status separately in the structure/validation detail; do not equate them. Where direct source observations exist, append H4 records with actual times, evidence IDs, original observation text/transcription, and actual preserved frame/video/audio links. Keep observations distinct from inferences and model replies. Preserve original raw logs (fenced `txt` where textual) and link the actual sidecar files; unresolved/contradicted details and validation may use H4 subsections under this same H3 when needed. Do not add a separate normalized-timeline H3: `timeline.jsonl`, `merge-map.jsonl` and `document-map.jsonl` remain sidecars. Maintain their accounting and include references here when useful. Do not introduce false evidence or links to nonexistent files.
@@ -119,8 +125,10 @@ Every bin in a nonempty caption run must appear, even a zero-count bin, which us
 
 No prose, summaries, other sections, or links after the last caption block.
 
-## 4. Required format gate
+## 4. Required validation
 
-Use the bundled [template](../assets/document-template.md), filling all placeholders from actual data. The final document must pass `node scripts/check-document.mjs /absolute/run` if Node.js is available. It reads `document.md`, `metadata.json`, `captions.jsonl`, and `evidence.jsonl`. Exit 0 means the structural and caption/prompt comparisons passed, not that every semantic claim is true. Exit 1 means format violation; exit 2 means unreadable/malformed input. Repair and recheck until `format_ok: true`. With no Node.js, manually perform the same checks against source files and record the result. A passing format gate does not replace `audit.mjs`, narrative fidelity review, raw Ask reply/observation comparisons, or actual source verification.
+Use the [template](../assets/document-template.md) to understand the required layout, then assemble from actual inputs with the [run workflow](run-workflow.md). Node.js 18+ and the integrated `finalize-run.mjs` / `validate-run.mjs` gate are mandatory for delivery. It includes the format checker, original-artifact comparisons, actual document mappings and current [semantic decisions](semantic-review.md). Manual format review and standalone rendering do not substitute for that gate.
 
-Check original caption counts, row contents, IDs, grouping, metadata and prompt preservation against the actual saved source records. Manually compare reply text, observation logs, source description when not available in metadata, media links, narrative semantics and verification claims against the artifacts. Record `document_format: passed` or `failed` in `validation.md` separately from source completion status. Do not deliver a format-invalid draft as a completed record. If publication to a requested Notion page is authorized, run the gate on Markdown before publishing and verify the resulting block hierarchy after writing; use native quote/heading/paragraph/bold/code blocks with the same semantic hierarchy. Do not create database-specific properties or copy an existing page's actual content as a generic template.
+Use `node scripts/check-document.mjs /absolute/run` for focused format diagnosis. It reads the actual Markdown, metadata, captions and evidence registry; exit 0 means those format/text checks passed, 1 means a format violation and 2 means unreadable/malformed input. A passing format result does not establish semantic fidelity, original-media truth or complete source coverage. Keep `document_format`, semantic review and source status separate in [validation](validation.md).
+
+Repair format-invalid drafts before delivery. For an authorized Notion publication, validate the Markdown before writing and verify the resulting native quote/heading/paragraph/bold/code blocks afterward. Do not create database-specific properties or copy an existing page's actual content as a generic template.

@@ -4,10 +4,10 @@
 
 Use the v0.3 timeline and evidence schemas linked from `SKILL.md`. Both JSONL formats require `schema_version: "0.3.0"`. Preserve raw artifacts under `evidence/` and index them in `evidence.jsonl`; `artifact` identifies a saved capture, raw response, source text or observation log with retrievable source anchors. Never invent captures or payloads.
 
-A registry entry has `id`, `kind`, `artifact`, nullable `start_ms`/`end_ms`, and `video_id` for whole-run auditing. Kinds are `caption`, `ask_response`, `video_frame`, `video_interval`, `audio_interval`, `metadata`, and `inference`. Include retrieval/source details and limitations when known. The original video's identity and duration belong in `metadata.json`.
+A registry entry has `id`, `kind`, `artifact`, nullable `start_ms`/`end_ms`, and `video_id` for whole-run auditing. Kinds are `caption`, `caption_track`, `ask_response`, `video_frame`, `video_interval`, `audio_interval`, `metadata`, and `inference`. A complete selected caption track records `complete: true` and `track_id`, backed by its preserved artifact. Include retrieval/source details and limitations when known. The original video's identity and duration belong in `metadata.json`.
 
 - A frame is a point: start equals end. Video/audio intervals describe continuous observations actually made, not the space between sampled frames.
-- An Ask entry's times identify the requested scope. Preserve actual prompt, associated response, session, input readback and result. An invalid-input response can be stored for diagnosis but cannot support a non-gap claim.
+- An Ask entry's times identify the recoverable actual submitted scope, not source observation. Preserve intended `requested_start_ms`/`requested_end_ms` separately. Invalid input can have null actual scope but cannot support a non-gap claim; verified input requires its actual scope. Preserve the exact prompt, associated response, session, input readback and result through the [run commands](run-workflow.md#reserve-and-reconcile-ask).
 - Caption entries use the original caption IDs and timing. Each timeline `caption_id` must also be present in `source_ids`.
 - `verification_evidence_ids` must be a subset of `source_ids`. Ask, external context, model agreement and metadata cannot independently verify a timed audiovisual claim.
 
@@ -48,7 +48,7 @@ Render independently verified claims and faithfully labeled caption wording in t
 
 ## Whole-run audit and legacy data
 
-Run `node scripts/audit.mjs <run-directory>` from the skill directory when Node.js is available. It reads metadata, timeline/evidence JSONL, original caption rows, coverage and document maps. It checks video identity/duration, reference consistency, claim admission and ledger coverage. `check-timeline.mjs` checks just two JSONL files. Both are structural checks; neither reads media or verifies prose meaning, and neither certifies complete extraction.
+Use `audit.mjs` and `check-timeline.mjs` for focused structural diagnosis. Final delivery requires Node.js 18+ and the integrated gate in [validation](validation.md), including current [semantic review](semantic-review.md). The code checks references, actual saved artifacts and declared review freshness; it cannot perceive media or independently prove that claims are true. Keep source inspection separate from record-to-prose comparison.
 
 Create the required JSONL files even when a stream has no acquired records; use an empty file and explicit coverage/metadata limitations. An empty caption file does not establish silence or absence of speech.
 

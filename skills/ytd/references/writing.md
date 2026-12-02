@@ -1,48 +1,53 @@
-# Written record and evidence
+# Narrative input and evidence assembly
 
-Recording is the transformation of raw source data into an organized timeline, then into a human-readable written account. The account comes first; actual collected raw evidence follows. This is not a summary, raw timeline, caption dump or extraction report.
+Write the readable chronological record from canonical source records, then let the renderer append saved evidence. The narrative is authored in `narrative.json`; the final `document.md` and paragraph mappings are generated. Read [the archive format](document-format.md), [template](../assets/document-template.md) and executable [input example](run-workflow.md#write-narrative-input).
 
-## Required format
+## Scene and paragraph structure
 
-Read [the mandatory archive format](document-format.md) and [template](../assets/document-template.md) before writing. The exact opening blockquotes, Korean H2/H3 headings, evidence order, labels, code blocks and caption bins are required. No title/frontmatter or additional H2/H3 evidence sections. The title belongs to the external page metadata. The example is a reusable layout, not source content.
+Use `schema_version: "0.5.0"` and a `scenes` array. Each scene has a unique stable ASCII `id`, a source-supported `title`, and `paragraphs`; each paragraph has a unique stable `id`, exact `text` and canonical `timeline_ids`. Store scenes and paragraphs in source order. Keep IDs stable while revising text so changes can be traced; do not reuse IDs for different subjects.
 
-Write the narrative first with actual scene/topic H3 titles (no time/chunk prefixes) and natural paragraphs; then append the four evidence sections. Keep no separate conclusion or summary. Use Korean declarative narrative (`~한다`, `~했다`) when writing Korean, or the explicitly requested language for prose. Keep structural labels in Korean. Do not localize or replace the fixed headings.
+Group by actual scene, interaction or topic changes, not collection windows. Write connected prose in the requested language, with neutral declarative Korean (`~한다`, `~했다`) when applicable. Include no body H1, summary/conclusion, artificial paragraph count, time-window headings, event tables or transcript lists. The renderer supplies structural headings; paragraph text must not inject headings, hidden markers or extra sections.
 
-## Narrative
+Preserve all supported information, including qualifications, negation, examples, numbers, units, technical notation and genuine repetitions. Introduce participants only as established by the source, interleave simultaneous actions/speech where supported and retain uncertainty. No invented transitions, motives, emotions, identities, relationships or causal links. Check scene titles as factual claims too.
 
-Write from the canonical timeline in source order. Preserve all supported information, qualifications, negations, examples, numbers, units, technical notation and genuine repetition. Group events by actual changes in scene, interaction, discussion or situation, not by the boundaries used for collection. Use coherent paragraphs that introduce participants and context as established by source evidence, interleave actions and speech, and continue the sequence naturally.
+Use source-supported quotations or faithful translations with clear attribution. Automatic captions can establish track wording without establishing the exact audible words or named speaker. Do not turn an Ask paraphrase into a verbatim quote. Quote literal code or technical content in an appropriate fence when required; do not use raw extraction logs as narrative. Restrained bold/inline code may clarify meaningful terms and values.
 
-- Use a natural account appropriate to the source (story-like narrative for scenes and interactions; factual prose for demonstrations/explanations). No fictional additions, invented transitions, imagined motivations or unsupported emotions. Causality and relationship claims need source support.
-- Include spoken content within prose using quotation marks for exact source wording or a faithful translated quotation with clear provenance. Use longer source quotations as standalone blockquotes only when needed. Identify uncertain automatic caption wording and unknown speaker attribution. Never turn an Ask paraphrase into a verbatim quote. Preserve original-language names/terms in parentheses when that clarifies the translation or uncertainty.
-- Describe actions, setting, visual details, on-screen text and sounds alongside simultaneous dialogue. Preserve technically meaningful details; use inline code for exact values, labels or notation, and quote actual source code as a code block where necessary. Do not use a bullet list/table of scenes, raw caption rows or generated timestamps as the body. Use time references within prose selectively when supported.
-- Use restrained bold for important facts or terms rather than emphasizing every sentence. Do not impose an arbitrary number of paragraphs, a fixed paragraph length or an arbitrary number of scenes. Write every recoverable fact, including seemingly minor ones, without abridging the rest of a long source.
+## Admission and gaps
 
-### Admission and uncertainty
-
-| Record | Treatment |
+| Canonical record | Narrative treatment |
 | --- | --- |
-| Independently verified claim | Render all supported details in the chronological account |
-| Caption-supported dialogue | Preserve the original meaning/wording or faithful translation; label caption-only and uncertain transcription where needed |
-| Ask-only claim or inference | Keep in the evidence/uncertainty ledger, not as an observed fact |
-| Conflict | Mark material uncertainty in the narrative and preserve the discrepancy in evidence |
-| Unavailable category/range | Place a local gap notice and record range/category/reason |
-| Contradicted claim | Preserve original and refuting evidence as a rejected record, not an alternative fact |
-| Superseded error | Render the verified correction and retain the original in audit records |
+| Independently verified claim | Preserve every supported detail with its attribution and limits. |
+| Caption-supported dialogue | Preserve wording/meaning or faithful translation; identify caption-only wording and uncertain attribution. |
+| Ask-only claim or inference | Keep in the uncertainty evidence/ledger, not as observed factual prose. |
+| Conflict | Preserve the competing evidence; create a supported local uncertainty/gap notice where material rather than asserting either candidate. |
+| Unavailable category/range | Link a gap record and state the missing range/category at the relevant narrative location. |
+| Contradicted claim | Retain as a rejected evidence record; do not present it as an alternative fact. |
+| Superseded error | Render the supported correction and keep original/correction links in the merge trail. |
 
-Do not equate a character, narrator and performer without evidence. A speaker's account of a past event belongs to the time of the statement, not a falsely observed on-screen event. A still image cannot establish action or sound. A caption can establish the track wording without proving exact audible words or identity. Preserve uncertainties and meaningful repetition rather than hiding them for readability.
+A reported past event belongs to the time of its statement, not an invented on-screen occurrence. Do not infer action or sound from a still image. Do not omit a repeated event because similar wording appeared earlier. Keep the original full-conversion scope when modalities are unavailable.
 
-## Evidence appendix
+Map every supported record and every gap to actual narrative paragraphs. Multiple records can share a paragraph and a record can appear in several relevant paragraphs, but links must reflect the actual text. Unmapped supported records fail assembly. Linking unsupported records as rendered facts also fails. For a blocked run with no recoverable information, use an empty scene array and retain the actual blocker; the renderer creates `기록 불가` without inventing content.
 
-Follow the exact four H3 sections and subsection order specified in the format contract. The appendix is in the same `document.md` after the last narrative paragraph. Include actual collected textual evidence, not just references. Preserve original wording, language, IDs, times, invalid/truncated responses and observed limitations. Clearly distinguish source metadata and captions, AI-generated replies, agent observation logs and processed verification. Use inert text fences and actual links to preserved media artifacts. Do not invent unavailable content. Include only authorized source evidence and exclude unrelated credentials or private account material, noting necessary redactions.
+## Renderer-owned output
 
-The caption appendix is last: use disjoint 10-minute groups, stable IDs, original start timestamps, original text, counts and the exact H4/technical row format. The groups do not overlap even if the collection windows do; deduplicate the same original ID, never distinct repeated speech. Keep exact times and original text in `captions.jsonl`; render multiline records losslessly as specified in the format contract. Use actual captured Ask question/reply blocks in the Ask section if submissions occurred. If access/quota prevented them, state the actual reasons and counts rather than inserting fake interactions.
+The renderer surrounds exact paragraph text with paired markers:
 
-Keep the canonical timeline and raw/processed audit mappings as sidecars. The reference format does not have a separate normalized-timeline heading; do not add one. Preserve raw observation and uncertainty/validation records under the existing observation/verification heading.
+```markdown
+<!-- ytd:paragraph p-00001 -->
+Exact paragraph text from narrative.json.
+<!-- /ytd:paragraph p-00001 -->
+```
 
-## Mapping and incremental writing
+It derives `document-map.jsonl` with `timeline_id`, `caption_ids`, `paragraph_ids`, `section_anchors`, `disposition` and mapped paragraph hashes. Dispositions are `rendered`, `gap` or `uncertainty`. The map refers to actual narrative paragraphs or explicit uncertainty entries; a filename/link/appendix-only occurrence is not narrative preservation. Keep supersession history in `merge-map.jsonl`.
 
-Write `document-map.jsonl` with `timeline_id`, `caption_ids`, `section_anchors`, and `disposition` (`rendered`, `uncertainty`, `gap`, `superseded`). Map every canonical record including unresolved and contradicted records. A rendered mapping must identify actual prose under a narrative H3, not an appendix location, filename or link. Use the observation/verification evidence or local gap location for uncertainty/gap mappings; retain the complete `unverified.md` ledger and correction references.
+The appendix uses exactly [the four required sections](document-format.md). It reads original description/captions, full Ask prompt/reply text and textual observation logs from saved files, and links preserved media. Unsupported and rejected candidates remain visible in the evidence ledger. Unknown/absent sources use explicit reasons, not placeholder artifacts. Caption bins are disjoint ten-minute presentation bins independent of collection windows, with original IDs/text and exact counts.
 
-Write long narrative sections incrementally to disk from the timeline. Checkpoint the last completed record; never shorten the remainder to fit a context/output limit. Only after finishing the narrative, append the four evidence sections incrementally from saved raw files. Keep the raw files unchanged. Never finish with an empty/placeholder appendix. In partial or blocked runs, preserve the same structure with actual explicit missing-data reasons.
+Do not edit `document.md` or generated mappings to hide a discrepancy. Edit the narrative/canonical accounting, preserve raw originals, repeat the affected review and reassemble. `render-document.mjs` is available for a provisional partial preview; it does not authorize delivery or independently verify claims.
 
-Before returning the record, run the required format gate and the source/semantic checks in [validation](validation.md). Repair format violations; a passing structure does not establish source completeness or prose fidelity. No separate summary or completion text in the document after the final caption evidence.
+## Incremental work and final review
+
+Save long narrative sections incrementally in `narrative.json`; never shorten remaining material to fit context or response limits. Preserve all candidate inputs and sources across checkpoints. Keep evidence in files rather than asking a model to reconstruct it from memory.
+
+Before finalization, complete [independent semantic review](semantic-review.md) for each merge input, eligible canonical record/gap and whole paragraph. Check details, qualifiers, attribution and source order, including unsupported additions in titles or connective phrases. A complete ID mapping alone is insufficient. Text/source/order changes invalidate affected decisions.
+
+Run the mandatory commands in [validation](validation.md). Only the integrated gate can finalize the document and validation reports. A source-partial or blocked result still needs valid format and applicable review; a failed gate leaves an unfinished draft. If export/publication is requested, preserve the relative evidence links and verify the delivered layout.

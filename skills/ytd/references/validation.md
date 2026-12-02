@@ -1,71 +1,79 @@
 # Validation and completion
 
-Validate collection, evidence, merging and prose separately. Report numerators, denominators, units and scope. Use `unknown` when a denominator is unavailable; a zero-item set does not justify 100% recall.
+Use the integrated finalization gate for every deliverable. Structural consistency, semantic preservation and original-source coverage are separate results; none establishes unmeasured source recall.
 
-## Collection and observation coverage
+## Required finalization
 
-| Measure | Definition | What it establishes |
-| --- | --- | --- |
-| Planned range coverage | Union of planned intervals / video duration | Work was scheduled |
-| Query range coverage | Union of submitted request intervals / duration | Requests were sent, including unsuccessful ones |
-| Original-source review coverage | Union of intervals actually inspected, separately for video and audio / duration | The stated source modality was reviewed over those ranges |
-| Frame sampling | Count and actual timestamps of inspected frames | Point observations only; no continuous interval coverage |
-| Caption track coverage | Available source segments and gaps for the selected track | Track availability, not all audible speech |
-| Collected-information preservation | Faithfully rendered supported records / all supported records | Known evidence survived document writing |
-| Source recall | Correctly recovered reference units / independently annotated source units | Extraction completeness against that reference only |
+Complete the [run workflow](run-workflow.md), including an independent [semantic review](semantic-review.md) of current inputs. From the skill directory, run:
 
-Clip intervals to the video bounds and use their union; never sum overlaps. Keep point samples separate from interval measures. Do not fill the intervals between screenshots or inherit a parent query's scope as observed coverage. An accessible player, a valid timestamp link and a model's claim of visual access are not observed coverage.
+```sh
+node scripts/finalize-run.mjs /absolute/run
+node scripts/validate-run.mjs /absolute/run
+```
 
-If corrupt input no longer contains a verifiable requested range, report actual submitted-range coverage as unknown for that attempt. Keep its intended range separate and count the submission in the attempt budget. Do not silently substitute the planned range for the actual sent question.
+Both commands must exit 0 and return `ok: true` before delivery. Node.js 18+ is required; a manual inspection is not an equivalent integrated pass. `finalize-run` checks a candidate assembled in memory, then writes the exact document, generated mappings and validation reports. It does not trust a manually assigned completion status. `validate-run` rechecks the saved result without replacing outputs. Exit 1 means a failed gate; exit 2 means unreadable/malformed input or another execution failure.
 
-Check every requested category in every planned leaf window and all seven categories in every disjoint coverage cell. In `plan.json`, separate `query_status` from `observation_status`; in `coverage.jsonl`, check collection `status`, observation `mode` and the separately recorded `query_status`. Record evidence IDs and keep known gaps even when another category succeeded. A completed refusal has no extracted observations. A truncated answer is partial until its missing range is collected. An answer to an input-corrupted prompt is an invalid trial.
+On failure, read `validation.json`/`validation.md` and the command errors, repair the recorded defects, repeat affected semantic decisions, and rerun both commands. A previous `document.md` can remain on disk after failure and is a stale draft, not the newly validated deliverable. Keep originals unchanged; do not repair a mismatch by editing raw evidence to fit the prose.
 
-## Primary Ask pass accounting
+## What the gate checks
 
-Review every primary window in `plan.json`: when Ask was available, one combined query should have been submitted and its actual prompt/reply or failure preserved. Confirm that replies were compared with provisional records. Flag missing submissions without a concrete blocker as workflow omissions; do not automatically re-query after a quota stop.
+| Layer | Required checks |
+| --- | --- |
+| Run identity and plan | Video, duration, track, language, settings, schema/hashes and complete primary-window plan. |
+| Ask accounting | Exactly reconciled reservations/submissions, actual captured interactions, per-scope and run-wide budgets, primary outcomes and persisted quota/access stop. |
+| Source artifacts | Safe run-relative references, existing files, unambiguous record fragments, immutable caption imports and agreement between saved interactions and registry. |
+| Merge accounting | Every input record and canonical target accounted for; provenance and caption IDs retained; supported correction for supersession. |
+| Actual document | Deterministic assembly from current narrative and saved evidence; exact generated mappings, paragraph markers/hashes and mandatory [archive format](document-format.md). |
+| Semantic decisions | Independent, complete, current decisions for all merge inputs, supported records/gaps and whole paragraphs, including scene titles. |
 
-Report planned primary chunks, chunks with at least one submitted Ask request, chunks with valid replies, failed/corrupted submissions, and chunks skipped due to quota or other access limitations, with reasons and time ranges. Preserve the first limit error and check that no further Ask requests were attempted within the run. A skipped request is not a completed cross-check or an original-source observation.
+The finalizer preserves original caption strings/counts, descriptions, actual prompts/replies and textual observation logs. Compare necessary source-media contents with the original as part of collection/review; no bundled command watches or hears the artifacts. A hash proves which bytes a declaration refers to, not whether the declaration is true.
 
-If quota prevents Ask but original sources suffice, continue and judge coverage by the evidence obtained. Missing source modalities still require a `partial` result. Quota exhaustion alone does not force a blocked result or imply missing source facts.
+`document_format`, `semantic_review`, `source_review`, overall `ok` and source-completion `status` have different meanings. `document_format: passed` may coexist with an integrated failure, such as a missing semantic decision. Missing/failed/unavailable/stale review prevents delivery even when source coverage is already declared partial. A run with no review subjects reports `semantic_review: not_applicable`; do not synthesize a passing review for empty data.
 
-## Evidence and chronology
+## Source coverage and measurements
 
-- Check unique IDs, resolved references, record types, time bounds, source kinds and schema versions. Keep Ask origin independent of verification status. Verification IDs must point to original evidence applicable to the claim and its time span.
-- Check static appearance against frames and actions against observed intervals. Verify text/numbers individually, including OCR uncertainty. Audio claims require actual audio inspection. An audio-unavailable range is not silence.
-- Keep automatic-caption accuracy and speaker identity uncertain unless independently checked. A caption-supported quote means the caption track contains it; it does not certify every audible word.
-- Track every pre-merge record and canonical record through a merge/document disposition. Preserve genuine repetitions. Distinguish discussion of past events from events directly shown.
-- For contradicted claims, retain the refuting original evidence and reject the assertion from narrative. For conflicts, retain both claims and the resolving evidence or an unresolved flag. Same-model self-correction, another model's agreement, and a fresh Ask session alone cannot resolve a source conflict.
+Keep [chunking's](chunking.md) disjoint seven-category coverage cells separate from overlapping collection windows. Record the actual observation `status`, `mode`, evidence IDs and concrete notes for every row. The primary Ask fields belong to `plan.windows`; query accounting does not turn a sampled/unavailable coverage row into continuous observation.
 
-## Document checks — mandatory archive format and fidelity
+| Measure | Definition and limit |
+| --- | --- |
+| Planned range coverage | Union of planned ranges ÷ video duration; establishes scheduling. |
+| Submitted query coverage | Union of actual submitted ranges ÷ duration; establishes requests, including unsuccessful ones. Unknown corrupt-input scope stays unknown. |
+| Original-source review coverage | Union of actually inspected intervals, separately by relevant video/audio category ÷ duration. |
+| Frame sampling | Count and actual point timestamps; do not fill the time between samples. |
+| Caption track coverage | Acquired cues and completeness of the selected track; a complete empty track is not proof of silent audio. |
+| Collected-information preservation | Faithfully rendered supported information ÷ supported information collected; requires semantic comparison, not just ID matches. |
+| Source recall | Correctly recovered reference units ÷ independently annotated source units, only for that reference's scope. Without a denominator, report `unknown`. |
 
-Read [document format](document-format.md). The same `document.md` MUST start with the two prescribed quotes and contain exactly `## 글 기록` then `## 증적` with the fixed four evidence H3 sections. Captions MUST be the last section, using disjoint 10-minute bins and exact collected text/IDs/counts.
+Clip intervals to the source and use their union; never sum overlaps. An accessible player, timestamp link or model assertion of video access is not observed coverage. Preserve each unavailable range/category and its reason. A zero-item set does not imply 100% recall.
 
-### Format gate (required, separate from source completion)
+Inspect original ranges beyond Ask's candidate timestamps. Verify claims with the appropriate source modality and precision, as specified in [verification](verification.md). Preserve actual repeated occurrences, negation, qualifications, identities, units and simultaneity. Treat a narrated past event as an attributed statement. Keep conflicts/unassessed claims in evidence and material gaps at their chronological locations in prose.
 
-Run `node scripts/check-document.mjs /absolute/run` from the skill directory when Node.js is available. It reads the actual Markdown, metadata, captions and evidence registry. Check for `format_ok: true`; exit 1 is a format error and exit 2 an input error. Correct all errors and rerun. Without Node.js, manually apply every format rule against the saved files. Record `document_format: passed` or `failed` in `validation.md`. A failed format is an unfinished draft even if source collection was complete. Partial/blocked source coverage does not excuse formatting deviations.
+## Primary Ask pass
 
-The checker enforces opening blockquotes, heading hierarchy/order, non-log narrative layout, fixed evidence labels, caption totals, disjoint bins, per-bin counts, stable caption IDs, exact caption strings/order, original description when present in metadata, and submitted Ask prompt/interaction accounting. It cannot determine whether paragraphs are natural or semantically accurate, verify all raw Ask reply contents or direct observation artifacts, or establish source completeness. Explicitly review those against the saved evidence. If writing to a user-requested Notion page, verify the native block structure after publishing.
+Account for every primary window: submitted request, actual response/failure, or concrete persisted quota/access skip. Report total primary windows, submitted windows/interactions, valid replies, corrupt/failed attempts and skipped ranges/reasons. A refusal is not an observation, an unsent skip is not an interaction, and a response does not certify source completeness.
 
-### Narrative fidelity
+Verify that no further request occurred after the quota stop. Do not re-query merely to clear a validation warning. Quota alone does not prevent a fully supported source result if original inspection suffices; missing original modalities or sampled coverage still requires partial status. An unfinished or silently omitted primary pass is a workflow error.
 
-Compare each supported information unit to actual prose: meaning, wording/translation, attribution, qualifications, units, sequence and simultaneity. Check natural scene headings and connected paragraphs, not a raw log or summary. Require every supported caption/record to be faithfully represented above the evidence heading; an appendix-only occurrence or a section link is not a match. Distinguish uncertainty, preserve genuine repetitions and identify gaps where they occur. Keep the original full-conversion scope; do not silently redefine success to captions or samples.
+## Status and delivery
 
-### Evidence preservation
+The finalizer writes `validation.json` and readable `validation.md`, including source identity, gate results, counts, missing coverage, errors and fingerprints. Inspect these reports before delivery. Preserve `source_recall: unknown` unless an independent benchmark supplies a stated denominator; a benchmark of a few sample points does not change full-video recall.
 
-Compare actual source metadata, original descriptions, caption strings, actual submitted prompts/replies, direct observation logs and captured media against saved raw files. Verify original language, exact wording, original timing and IDs, distinct repeats, raw invalid/truncated replies, quota/access skips, and actual working artifact links. Preserve normalized timeline and audit accounting in sidecars, not an extra evidence H3. Do not overwrite raw data to match the prose. Report narrative information preservation and evidence preservation separately in `validation.md`; record missing/redacted materials. Never count an appendix-only fact as rendered narrative.
+| Status | Meaning after the mandatory gate passes |
+| --- | --- |
+| `verified-within-scope` | All requested source ranges/categories are backed by actual applicable inspection at stated granularity, supported records survive into prose, and no known unresolved conflicts/gaps remain. Semantic and integrity gates pass. |
+| `partial` | Collected information has passed preservation review, but source ranges/modalities are unavailable, sampled or unresolved. This includes caption-only documentation of a full video. |
+| `blocked` | Meaningful collection was prevented by access, scope or capability limits; retain the concrete blocker and any completed work. |
 
-The optional `scripts/audit.mjs <run-directory>` checks the structural evidence, source IDs, timelines, mappings and disjoint coverage ledger. The smaller `scripts/check-timeline.mjs` checks the two JSONL files. They are not the document-format gate, do not inspect media or prose, and cannot certify factual accuracy or source recall. Use the format gate in addition to the source audit, then perform the semantic and raw evidence comparisons. Without Node.js, perform the same checks manually.
+Status alone does not indicate deliverability: an error result may also say `partial` or `blocked` while `ok` is false. Return the record as finalized only when both final commands pass. Otherwise identify the unfinished draft and actual errors. When publishing to an authorized Notion destination, validate before writing and inspect the resulting quote/heading/paragraph/code-block hierarchy afterward.
 
-## Status and report
+## Diagnostic and legacy commands
 
-Write `validation.md` with video identity, settings, caption track/language, observed capabilities, query outcomes, coverage measures above, supported-record preservation, outstanding records, conflicts and gaps. Include a range/category/reason table, `document_format: passed` or `failed`, separate narrative/evidence preservation results, and `source_recall: unknown` unless an independent reference exists. Do not change source coverage status merely because format passes.
+Use these for focused diagnosis while editing; their success does not replace the integrated gate:
 
-- `verified-within-scope`: all requested modalities/ranges have actually been reviewed at an explicitly stated granularity, all supported evidence is faithfully rendered, no known unresolved conflicts or coverage gaps remain, and the report states what was independently checked. This is not a claim of perfect sensory equivalence or a measured 100% source recall.
-- `partial`: any requested range or modality remains unavailable, sparsely sampled, unresolved or unrendered. This includes caption-only runs for a full-video request. Report separately if collected-information preservation reached 100%.
-- `blocked`: access, source rights or capabilities prevent meaningful collection. Preserve any completed work and give the concrete blocker.
+```sh
+node scripts/check-document.mjs /absolute/run
+node scripts/check-timeline.mjs /absolute/run/timeline.jsonl /absolute/run/evidence.jsonl
+node scripts/audit.mjs /absolute/run
+```
 
-## Research and repeatability
-
-Define reference information units before evaluating precision or recall. Record the video, range, category, exact submitted prompt, session, response, comparison evidence and adjudication. Mark invalid inputs and exclude them from quality scores. Separate response receipt, syntactic time-range compliance, successful seek, claim accuracy and recall; they have different denominators.
-
-Use independently annotated source material for accuracy/recall. Compare fresh sessions for reproducibility and record whether history was reset; they are not independent ground truth. Fixed-count probes can measure particular checks but cannot evaluate exhaustive extraction. Do not claim that a 10-minute refusal proves shorter windows are optimal, or generalize one video's result to all videos.
+`check-document` compares format, captions and prompts; `check-timeline` checks record/evidence contracts; `audit` checks legacy whole-run structural accounting. They cannot independently judge media truth or prose meaning. The integrated report retains `structural_only: true` to disclose that code validates structure and declared reviews, not perceptual correctness. Run `audit-v0.2.mjs` only on preserved v0.2 runs; migrate explicitly and recheck original evidence before using new contracts.
