@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "YTD 0.3 evidence registry entry (one object per JSONL line)",
-  "$comment": "artifact identifies the preserved raw source or an observation log with retrievable source anchors. Ask times are requested scope, never observed coverage. video_interval/audio_interval require actual interval inspection; a sampled frame collection is not an interval observation.",
+  "$comment": "artifact identifies the preserved raw source or an observation log with retrievable source anchors. Ask start/end describe the actual submitted scope when known; requested_start/end retain the intended scope. Neither establishes observed coverage. A complete caption_track supports caption-track inventory only, never speech or silence. video_interval/audio_interval require actual interval inspection.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -23,6 +23,7 @@
     "kind": {
       "enum": [
         "caption",
+        "caption_track",
         "ask_response",
         "video_frame",
         "video_interval",
@@ -86,6 +87,37 @@
     "video_id": {
       "type": "string",
       "minLength": 1
+    },
+    "requested_start_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requested_end_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "window_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "media_artifact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reply_artifact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "track_id": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "allOf": [
@@ -104,14 +136,57 @@
           "input_verified",
           "result"
         ],
-        "properties": {
-          "start_ms": {
-            "type": "integer"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "input_verified": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "start_ms": {
+                  "type": "integer"
+                },
+                "end_ms": {
+                  "type": "integer"
+                }
+              }
+            }
           },
-          "end_ms": {
-            "type": "integer"
+          {
+            "if": {
+              "properties": {
+                "start_ms": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "requested_start_ms",
+                "requested_end_ms"
+              ],
+              "properties": {
+                "end_ms": {
+                  "type": "null"
+                },
+                "input_verified": {
+                  "const": false
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "end_ms": {
+                  "type": "integer"
+                }
+              }
+            }
           }
-        }
+        ]
       }
     },
     {
@@ -151,6 +226,109 @@
         "properties": {
           "end_ms": {
             "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "caption_track"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "complete",
+          "track_id"
+        ],
+        "properties": {
+          "start_ms": {
+            "type": "integer"
+          },
+          "end_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "requested_start_ms"
+        ]
+      },
+      "then": {
+        "required": [
+          "requested_end_ms"
+        ],
+        "properties": {
+          "kind": {
+            "const": "ask_response"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "requested_end_ms"
+        ]
+      },
+      "then": {
+        "required": [
+          "requested_start_ms"
+        ],
+        "properties": {
+          "kind": {
+            "const": "ask_response"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "reply_artifact"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "ask_response"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "media_artifact"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "video_frame",
+              "video_interval",
+              "audio_interval"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "complete"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "caption_track"
           }
         }
       }

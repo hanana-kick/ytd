@@ -64,7 +64,10 @@ function checkPlan(data, errors) {
     expected.push([start, Math.min(start + C, duration)]);
     if (expected.at(-1)[1] === duration) break;
   }
-  if (duration === null && !nonempty(metadata.duration_reason ?? metadata.blocker)) fail('Unknown source duration requires its concrete blocker');
+  if (duration === null) {
+    if (!nonempty(metadata.duration_reason ?? metadata.duration_unknown_reason ?? metadata.blocker)) fail('Unknown source duration requires its concrete blocker');
+    if (data.timeline.length || data.inputRecords.length || data.captions.length || data.coverage.length || attempts.length) fail('Unknown source duration cannot retain timed records, captions, coverage or Ask attempts');
+  }
   if (expected.length !== plan.windows.length) fail('Primary plan window count does not cover the source');
   const windows = new Map(), evidenceMap = new Map(evidence.map(e => [e.id, e]));
   plan.windows.forEach((w, i) => {
@@ -77,9 +80,16 @@ function checkPlan(data, errors) {
     if (w.primary_ask_attempts !== actual.length) fail(`${w.id}: submitted primary Ask count differs from durable attempts`);
     const ids = actual.map(a => a.evidence_id);
     if (!equal(w.primary_ask_evidence_ids, ids)) fail(`${w.id}: primary Ask provenance differs from actual submissions`);
+    if (actual.length) {
+      const latest = actual.filter(a => a.input_verified && ['response', 'truncated'].includes(a.result)).at(-1) ?? actual.at(-1);
+      const expectedStatus = !latest.input_verified ? 'invalid_input' : latest.result === 'response' ? 'responded' : latest.result;
+      if (w.primary_ask_status !== expectedStatus) fail(`${w.id}: primary Ask status differs from captured outcomes`);
+    }
     if (!actual.length && !['skipped_quota', 'no_access'].includes(w.primary_ask_status)) fail(`${w.id}: primary Ask has no submitted request or permitted blocker`);
-    if (['skipped_quota', 'no_access'].includes(w.primary_ask_status) && !nonempty(w.reason ?? plan.ask_disabled_reason)) fail(`${w.id}: skipped Ask requires a concrete reason`);
+    if (!actual.length && ['skipped_quota', 'no_access'].includes(w.primary_ask_status)
+      && (!nonempty(w.reason ?? plan.ask_disabled_reason) || !plan.ask_stop)) fail(`${w.id}: skipped Ask requires a concrete reason and persisted access stop`);
     if (w.primary_ask_status === 'skipped_quota' && plan.ask_stop?.kind !== 'quota') fail(`${w.id}: quota skip lacks persisted quota stop`);
+    if (!actual.length && w.primary_ask_status === 'no_access' && plan.ask_stop?.kind !== 'no_access') fail(`${w.id}: access skip lacks persisted access stop`);
     if (Array.isArray(w.caption_ids)) {
       const expectedCaptions = data.captions.filter(c => c.end_ms == null || c.end_ms === c.start_ms
         ? c.start_ms >= w.start_ms && c.start_ms < w.end_ms : c.start_ms < w.end_ms && c.end_ms > w.start_ms).map(c => c.id);
@@ -106,7 +116,7 @@ function checkPlan(data, errors) {
       const previousPrimary = attempts.slice(0, index).some(a => a.window_id === attempt.window_id && a.kind === 'primary' && a.submitted !== false);
       const extra = attempt.kind === 'followup' || previousPrimary;
       if (attempt.extra !== extra) fail(`${attempt.id}: wrong extra-request budget classification`);
-      if (extra) extras++;
+      if (extra) { extras++; if (!nonempty(attempt.reason)) fail(`${attempt.id}: extra Ask request requires a concrete unresolved issue`); }
     }
     if (attempt.submitted === true) {
       if (attempt.state !== 'finished') fail(`${attempt.id}: submitted attempt is unfinished`);
@@ -115,16 +125,26 @@ function checkPlan(data, errors) {
       else {
         if (e.window_id !== attempt.window_id || e.result !== attempt.result || e.input_verified !== attempt.input_verified) fail(`${attempt.id}: result differs from evidence registry`);
         if ((e.requested_start_ms ?? e.start_ms) !== attempt.start_ms || (e.requested_end_ms ?? e.end_ms) !== attempt.end_ms) fail(`${attempt.id}: intended scope differs from preserved provenance`);
+        if (e.expected_prompt !== undefined && (!nonempty(attempt.intended_prompt)
+          || normalizeEol(e.expected_prompt) !== normalizeEol(attempt.intended_prompt))) fail(`${attempt.id}: intended prompt differs from durable reservation`);
       }
     } else if (attempt.submitted === false && (attempt.state !== 'cancelled' || !nonempty(attempt.reason))) fail(`${attempt.id}: unsent cancellation needs a reason`);
-    if (plan.ask_stop && index + 1 > plan.ask_stop.attempt_ordinal && attempt.submitted !== false) fail(`${attempt.id}: Ask request after the persisted quota/access stop`);
+    if (plan.ask_stop && index + 1 > plan.ask_stop.attempt_ordinal) fail(`${attempt.id}: Ask request after the persisted quota/access stop`);
   }
   if (extras > X) fail('Run-wide extra Ask request budget exceeded');
   for (const e of evidence.filter(e => e.kind === 'ask_response')) if (attempts.filter(a => a.submitted === true && a.evidence_id === e.id).length !== 1) fail(`${e.id}: Ask evidence must match exactly one actual submission`);
-  if (plan.ask_stop?.kind === 'quota' && plan.ask_stop.attempt_id) {
+  if (Boolean(plan.ask_stop) !== nonempty(plan.ask_disabled_reason)) fail('Persisted Ask stop and disabled reason must agree');
+  if (plan.ask_stop) {
+    const stop = plan.ask_stop;
+    if (!['quota', 'no_access'].includes(stop.kind) || !nonempty(stop.reason) || stop.reason !== plan.ask_disabled_reason
+      || !Number.isSafeInteger(stop.attempt_ordinal) || stop.attempt_ordinal < 0 || stop.attempt_ordinal > attempts.length) fail('Invalid persisted Ask stop');
+  }
+  if (plan.ask_stop?.attempt_id) {
     const stopper = attempts.find(a => a.id === plan.ask_stop.attempt_id);
-    if (!stopper || (stopper.submitted === true && (!stopper.quota_limit || stopper.evidence_id !== plan.ask_stop.evidence_id))
-      || (stopper.submitted === false && (stopper.state !== 'cancelled' || !nonempty(stopper.reason)))) fail('Quota stop is not backed by the captured limit or unsent cancellation');
+    const flag = plan.ask_stop.kind === 'quota' ? 'quota_limit' : 'global_no_access';
+    if (!stopper || !stopper[flag] || attempts.indexOf(stopper) + 1 !== plan.ask_stop.attempt_ordinal
+      || (stopper.submitted === true && stopper.evidence_id !== plan.ask_stop.evidence_id)
+      || (stopper.submitted === false && (stopper.state !== 'cancelled' || !nonempty(stopper.reason) || !nonempty(stopper.blocker_artifact)))) fail('Ask stop is not backed by the captured limit/access blocker or unsent cancellation');
   }
 }
 
@@ -156,21 +176,32 @@ function checkOriginals(data, receipts, errors, directory) {
   const fail = m => errors.push(m), captions = new Map(data.captions.map(c => [c.id, c]));
   if (data.plan.caption_import) {
     const imported = data.plan.caption_import, original = readArtifact(directory, imported.artifact);
+    receipts.set(imported.artifact, original);
     if (original.sha256 !== imported.artifact_sha256 || identityHash(JSON.parse(original.text)) !== imported.sha256
       || identityHash(data.captions) !== imported.captions_sha256 || imported.count !== data.captions.length) fail('Imported original caption source or normalized captions changed');
-    const track = data.evidence.find(e => e.kind === 'caption_track');
+    const tracks = data.evidence.filter(e => e.kind === 'caption_track'), track = tracks[0];
+    if (tracks.length !== 1) fail('Caption import requires exactly one retained track artifact');
     if (!track) fail('Caption import lacks its retained track artifact');
     else {
       const captured = JSON.parse(receipts.get(track.artifact)?.text ?? 'null');
       if (!captured || !equal(captured.captions, data.captions) || !equal(captured.track, data.metadata.caption_track)
-        || captured.complete !== imported.complete) fail('Normalized caption track differs from immutable import');
-      if (track.complete !== undefined && track.complete !== captured?.complete
-        || track.track_id !== undefined && track.track_id !== captured?.track_id) fail('Declared caption track proof differs from its original artifact');
+        || captured.track_id !== data.metadata.caption_track.id || captured.complete !== imported.complete) fail('Normalized caption track differs from immutable import');
+      if (track.complete !== captured?.complete || track.track_id !== captured?.track_id) fail('Declared caption track proof differs from its original artifact');
     }
   } else if (data.captions.length || data.evidence.some(e => ['caption', 'caption_track'].includes(e.kind))) fail('Caption records have no immutable import checkpoint');
   if (data.plan.ask_stop && !data.plan.ask_stop.attempt_id) {
-    const blocker = JSON.parse(readArtifact(directory, 'evidence/ask-access-blocker.json').text);
+    const reference = 'evidence/ask-access-blocker.json', original = readArtifact(directory, reference);
+    receipts.set(reference, original);
+    const blocker = JSON.parse(original.text);
     if (blocker.kind !== data.plan.ask_stop.kind || blocker.reason !== data.plan.ask_stop.reason || blocker.submitted !== false) fail('Persisted Ask stop differs from the observed access blocker');
+  }
+  for (const attempt of data.attempts.filter(a => a.submitted === false && a.blocker_artifact)) {
+    const original = readArtifact(directory, attempt.blocker_artifact), blocker = JSON.parse(original.text);
+    receipts.set(attempt.blocker_artifact, original);
+    const kind = attempt.quota_limit ? 'quota' : attempt.global_no_access ? 'no_access' : null;
+    if (!kind || blocker.attempt_id !== attempt.id || blocker.kind !== kind || blocker.reason !== attempt.reason
+      || blocker.submitted !== false) fail(`${attempt.id}: unsent cancellation differs from captured blocker`);
+    if (data.plan.ask_stop?.attempt_id === attempt.id && data.plan.ask_stop.reason !== blocker.reason) fail(`${attempt.id}: persisted stop differs from captured blocker`);
   }
   for (const e of data.evidence) {
     const raw = receipts.get(e.artifact);
@@ -182,11 +213,16 @@ function checkOriginals(data, receipts, errors, directory) {
     }
     if (e.kind === 'ask_response' && raw.name.endsWith('.json')) {
       let interaction; try { interaction = JSON.parse(raw.text); } catch { fail(`${e.id}: malformed Ask artifact`); continue; }
-      for (const key of ['prompt', 'session_id', 'input_verified', 'result']) if (interaction[key] !== undefined && !equal(interaction[key], e[key])) fail(`${e.id}: captured ${key} differs from registry`);
+      for (const key of ['session_id', 'input_verified', 'result']) if (interaction[key] !== undefined && !equal(interaction[key], e[key])) fail(`${e.id}: captured ${key} differs from registry`);
       if (typeof interaction.prompt !== 'string') fail(`${e.id}: captured prompt is missing`);
+      else if (normalizeEol(interaction.prompt) !== normalizeEol(e.prompt)) fail(`${e.id}: captured prompt differs from registry`);
+      if (interaction.intended_prompt !== undefined && (typeof interaction.intended_prompt !== 'string'
+        || typeof e.expected_prompt !== 'string' || normalizeEol(interaction.intended_prompt) !== normalizeEol(e.expected_prompt))) fail(`${e.id}: captured intended prompt differs from registry`);
+      for (const key of ['requested_start_ms', 'requested_end_ms']) if (interaction[key] !== undefined && interaction[key] !== e[key]) fail(`${e.id}: captured requested scope differs from registry`);
       if (interaction.scope !== undefined && (!equal(interaction.scope?.start_ms ?? null, e.start_ms)
         || !equal(interaction.scope?.end_ms ?? null, e.end_ms))) fail(`${e.id}: captured actual scope differs from registry`);
-      if (interaction.reply == null && !['error', 'no_access'].includes(e.result)) fail(`${e.id}: valid Ask response has no captured reply`);
+      const reply = e.reply_artifact ? receipts.get(e.reply_artifact)?.text : interaction.reply;
+      if (!nonempty(reply) && (!['error', 'no_access'].includes(e.result) || !nonempty(e.notes))) fail(`${e.id}: Ask has no captured reply or explicit error/no_access reason`);
     }
   }
 }

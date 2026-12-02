@@ -52,6 +52,8 @@ test('blocked unknown-duration runs have no invented windows and require a reaso
 });
 
 test('video identity parses supported URLs and rejects unsafe unrelated locations', () => {
+  assert.equal(videoId('DEMO0000001'), 'DEMO0000001');
+  for (const value of ['short', 'TOO_LONG_ID_123', 'https://youtu.be/short', 'https://www.youtube.com/watch?v=short']) assert.throws(() => videoId(value));
   for (const url of ['https://youtu.be/DEMO0000001?t=1', 'https://www.youtube.com/watch?v=DEMO0000001', 'https://m.youtube.com/shorts/DEMO0000001']) assert.equal(videoId(url), 'DEMO0000001');
   for (const url of ['../../secret', 'file:///tmp/a', 'https://evil.com/watch?v=DEMO0000001', 'https://user:pass@youtube.com/watch?v=DEMO0000001']) assert.throws(() => videoId(url));
   assert.throws(() => createRun(input({ source_url: 'https://youtu.be/DIFFERENT01' })), /mismatch/);

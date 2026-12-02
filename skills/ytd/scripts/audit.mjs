@@ -32,11 +32,13 @@ export function audit(data = {}) {
   const base = checkTimeline(data.timeline, data.evidence);
   const errors = [...base.errors], fail = (message) => errors.push(message);
   const video = data.metadata?.video_id, duration = data.metadata?.duration_ms;
+  const durationKnown = Number.isSafeInteger(duration) && duration > 0;
   const cellMs = data.metadata?.coverage_cell_ms ?? 60000;
   const validTime = (t) => Number.isSafeInteger(t) && t >= 0 && t < duration;
   const validScope = (start, end) => validTime(start) && Number.isSafeInteger(end) && start < end && end <= duration;
   if (!text(video)) fail('metadata.video_id is required');
-  if (!Number.isSafeInteger(duration) || duration <= 0) fail('metadata.duration_ms must be a positive safe integer');
+  if (!durationKnown && duration !== null) fail('metadata.duration_ms must be a positive safe integer or explicit null');
+  if (duration === null && !text(data.metadata.duration_reason ?? data.metadata.duration_unknown_reason ?? data.metadata.blocker)) fail('Unknown duration requires a concrete duration reason');
   if (!Number.isSafeInteger(cellMs) || cellMs <= 0) fail('metadata.coverage_cell_ms must be a positive safe integer');
   for (const name of ['captions', 'documentMap', 'coverage']) if (!Array.isArray(data[name])) fail(`${name} must be an array of JSONL records`);
   const result = (extra = {}) => ({ ...base, ok: errors.length === 0, errors,
@@ -44,6 +46,11 @@ export function audit(data = {}) {
     note: 'Structural checks only: source contents, actual document wording, caption-track completeness and source recall are not established.',
   });
   if (errors.length) return result();
+  if (duration === null) {
+    for (const name of ['timeline', 'captions', 'coverage']) if (data[name].length) fail(`Unknown duration cannot contain timed ${name}`);
+    if (data.plan?.windows?.length) fail('Unknown duration cannot contain planned windows');
+    if (data.validation?.status !== undefined && data.validation.status !== 'blocked') fail('Unknown duration must remain blocked');
+  }
   const evidence = new Map(data.evidence.map((e) => [e.id, e]));
   const records = new Map(data.timeline.map((r) => [r.id, r]));
   const captions = new Map(), mappings = new Map(), cells = new Set();
@@ -51,13 +58,14 @@ export function audit(data = {}) {
     if (e.video_id !== video) fail(`${e.id}: source video mismatch or missing video_id`);
     if (e.start_ms !== null && !validTime(e.start_ms)) fail(`${e.id}: evidence start outside video`);
     if (e.end_ms !== null && e.end_ms > duration) fail(`${e.id}: evidence end outside video`);
+    if (e.requested_start_ms !== undefined && !validScope(e.requested_start_ms, e.requested_end_ms)) fail(`${e.id}: requested Ask scope outside video`);
   }
   for (const r of data.timeline) if (!validScope(r.scope_start_ms, r.scope_end_ms)) fail(`${r.id}: scope outside video`);
   for (const c of data.captions) {
     if (!object(c) || !text(c.id)) { fail('caption requires an id'); continue; }
     if (captions.has(c.id)) fail(`duplicate caption id ${c.id}`);
     captions.set(c.id, c);
-    if (!text(c.text ?? c.original_text)) fail(`${c.id}: original caption text required`);
+    if (typeof (c.text ?? c.original_text) !== 'string') fail(`${c.id}: original caption text required`);
     if (c.video_id !== undefined && c.video_id !== video) fail(`${c.id}: caption video mismatch`);
     const e = evidence.get(c.id);
     if (!e || e.kind !== 'caption') fail(`${c.id}: caption missing from evidence.jsonl`);
@@ -105,7 +113,14 @@ export function audit(data = {}) {
     const sources = c.source_ids.map((id) => evidence.get(id)).filter(Boolean);
     if (c.status === 'collected' && (c.mode === 'none' || !sources.length)) fail(`collected cell has no observation evidence ${key}`);
     if (c.mode === 'sampled' && !sources.some((e) => e.kind === 'video_frame' && intersects(e, c))) fail(`sampled cell lacks an in-cell frame ${key}`);
-    if (c.mode === 'caption_track' && !sources.some((e) => e.kind === 'caption' && intersects(e, c))) fail(`caption cell lacks caption evidence ${key}`);
+    if (c.mode === 'caption_track') {
+      const cues = sources.some(e => e.kind === 'caption' && intersects(e, c));
+      const completeTrack = sources.some(e => e.kind === 'caption_track' && e.complete === true
+        && e.start_ms <= c.start_ms && e.end_ms >= c.end_ms);
+      if (c.category !== 'captions') fail(`caption track cannot establish audiovisual coverage ${key}`);
+      if (!cues && !completeTrack) fail(`caption cell lacks caption evidence or a complete selected track ${key}`);
+      if (sources.some(e => e.kind === 'caption_track') && c.status === 'collected' && !completeTrack) fail(`collected caption cell lacks complete track inspection ${key}`);
+    }
     if (c.mode === 'ask_only' && !sources.some((e) => e.kind === 'ask_response' && intersects(e, c)
       && (['failed', 'unavailable'].includes(c.status) || (e.input_verified && ['response', 'truncated'].includes(e.result))))) fail(`Ask cell lacks applicable Ask evidence ${key}`);
     if (c.mode === 'continuous') {
@@ -114,7 +129,7 @@ export function audit(data = {}) {
       if (c.status === 'collected' && !coversCell(intervals, c)) fail(`continuous intervals do not cover the whole cell ${key}`);
     }
   }
-  const expected = Math.ceil(duration / cellMs) * categories.length;
+  const expected = durationKnown ? Math.ceil(duration / cellMs) * categories.length : 0;
   if (cells.size !== expected) fail(`missing coverage cells: expected ${expected}, found ${cells.size}`);
   return result({ coverage_cells: cells.size, rendered: [...mappings.values()].filter((m) => m.disposition === 'rendered').length });
 }

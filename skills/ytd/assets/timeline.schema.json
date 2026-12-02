@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "YTD 0.3 timeline record (one object per JSONL line)",
-  "$comment": "Cross-record references, time ordering, containment, and evidence-kind checks require check-timeline.mjs or equivalent checks. Schema validity does not establish factual accuracy or complete extraction.",
+  "$comment": "Cross-record references, time ordering, containment, and evidence-kind checks require check-timeline.mjs or equivalent checks. Schema validity does not establish factual accuracy or complete extraction. Verified caption_text may retain a known start and null end: this establishes wording at an anchored point only, not a speech interval.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -301,16 +301,44 @@
           "start_ms": {
             "type": "integer"
           },
-          "end_ms": {
-            "type": "integer"
-          },
           "temporal_basis": {
             "const": "source"
           },
           "verification_evidence_ids": {
             "minItems": 1
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "assertion_kind"
+              ],
+              "properties": {
+                "assertion_kind": {
+                  "const": "caption_text"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "end_ms": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "end_ms": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     {

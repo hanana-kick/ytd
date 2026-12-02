@@ -99,14 +99,22 @@ function rawText(artifacts, name) {
 
 function askReply(entry, artifacts) {
   const raw = rawText(artifacts, entry.artifact);
-  if (entry.reply_artifact) return rawText(artifacts, entry.reply_artifact);
   if (extname(artifactReference(entry.artifact).file).toLowerCase() === '.json') {
     let interaction;
     try { interaction = JSON.parse(raw); } catch { throw new Error(`Malformed Ask interaction artifact: ${entry.artifact}`); }
     requireThat(typeof interaction.prompt === 'string' && normalize(interaction.prompt) === normalize(entry.prompt), `Ask artifact prompt mismatch: ${entry.id}`);
+    for (const field of ['session_id', 'input_verified', 'result']) if (interaction[field] !== undefined) {
+      requireThat(interaction[field] === entry[field], `Ask artifact ${field} mismatch: ${entry.id}`);
+    }
+    if (entry.reply_artifact) {
+      const reply = rawText(artifacts, entry.reply_artifact);
+      requireThat(interaction.reply == null || (typeof interaction.reply === 'string' && normalize(interaction.reply) === reply), `Ask reply artifacts disagree: ${entry.id}`);
+      return reply;
+    }
     requireThat(typeof interaction.reply === 'string' || interaction.reply === null, `Ask artifact needs a reply string or explicit null: ${entry.id}`);
     return interaction.reply;
   }
+  if (entry.reply_artifact) return rawText(artifacts, entry.reply_artifact);
   // A textual artifact is a lossless response export; the submitted prompt is in the registry.
   return raw;
 }
@@ -181,17 +189,25 @@ function prepareNarrative(narrative, timeline, validation) {
 /** Pure assembly. artifacts contains the original bytes keyed by relative artifact path. */
 export function renderDocument(data) {
   const { metadata, plan, narrative, captions, evidence, timeline, validation, artifacts } = data;
-  requireThat(metadata && /^[A-Za-z0-9_-]{11}$/.test(metadata.video_id), 'metadata.video_id must be an 11-character YouTube ID');
+  requireThat(metadata && typeof metadata.video_id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(metadata.video_id), 'metadata.video_id must be an 11-character YouTube ID');
   const D = metadata.duration_ms, knownDuration = Number.isSafeInteger(D) && D > 0;
   requireThat(knownDuration || D === null, 'metadata.duration_ms must be a positive integer or explicit null');
   requireThat(plan?.schema_version === '0.5.0' && Array.isArray(plan.windows), 'plan.json must contain schema_version 0.5.0 and windows');
   requireThat(Number.isSafeInteger(plan.settings?.chunk_ms) && plan.settings.chunk_ms > 0
     && integerTime(plan.settings.overlap_ms) && plan.settings.overlap_ms < plan.settings.chunk_ms, 'Invalid collection window settings');
+  if (!knownDuration) {
+    requireThat(nonempty(metadata.duration_reason ?? metadata.duration_unknown_reason ?? metadata.blocker), 'Unknown duration requires a concrete duration reason');
+    requireThat(!plan.windows.length && !captions.length && !timeline.length && !(data.coverage?.length)
+      && !evidence.some(e => e.kind === 'ask_response' || e.start_ms != null || e.end_ms != null), 'Cannot retain timed sources or planned windows without a known duration');
+    requireThat(validation?.status === 'blocked', 'Unknown duration must remain blocked');
+  }
   uniqueRecords(captions, 'caption'); uniqueRecords(evidence, 'evidence');
   for (const e of evidence) {
     requireThat(nonempty(e.artifact), `Evidence ${e.id} needs an artifact`);
     artifactValue(artifacts, e.artifact);
     if (e.reply_artifact) artifactValue(artifacts, e.reply_artifact);
+    if (e.media_artifact) artifactValue(artifacts, e.media_artifact);
+    if (e.sha256 !== undefined) requireThat(e.sha256 === hash(artifactValue(artifacts, e.artifact)), `Evidence artifact checksum mismatch: ${e.id}`);
   }
   const prepared = prepareNarrative(narrative, timeline, validation);
   const status = validation?.status ?? 'partial';
@@ -233,7 +249,7 @@ export function renderDocument(data) {
   for (const e of asks) {
     requireThat(nonempty(e.prompt), `Ask ${e.id} needs the actual submitted prompt`);
     const reply = askReply(e, artifacts);
-    requireThat(nonempty(reply) || e.result === 'error' || e.result === 'no_access', `Ask ${e.id} has no captured reply`);
+    requireThat(nonempty(reply) || (['error', 'no_access'].includes(e.result) && nonempty(e.notes)), `Ask ${e.id} has no captured reply or concrete error/no_access reason`);
     parts.push(`#### 질문하기 \`${range(e.start_ms, e.end_ms)}\` (${e.id})`,
       `**상태:** ${inline(e.result)} · 세션: ${escapeMarkdown(e.session_id)} · 입력 검증: ${e.input_verified === true ? '성공' : '실패'}`,
       '**실제 제출 질문:**', fencedText(e.prompt), '**응답 원문:**',
@@ -291,7 +307,7 @@ export function readRenderData(runDirectory) {
   const json = name => JSON.parse(text(name));
   const evidence = parseJSONL(text('evidence.jsonl'), 'evidence.jsonl');
   const artifacts = new Map(), fragments = new Map();
-  for (const entry of evidence) for (const name of [entry.artifact, entry.reply_artifact].filter(Boolean)) {
+  for (const entry of evidence) for (const name of [entry.artifact, entry.reply_artifact, entry.media_artifact].filter(Boolean)) {
     const { file, fragment } = artifactReference(name);
     if (!artifacts.has(file)) artifacts.set(file, readFileSync(safeArtifactPath(root, file)));
     if (fragment) {

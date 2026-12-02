@@ -36,8 +36,8 @@ function durationOf(value) {
   return value;
 }
 export function videoId(input) {
-  if (typeof input !== 'string') fail('A YouTube video URL or safe video ID is required');
-  if (/^[A-Za-z0-9_-]{1,128}$/.test(input)) return input;
+  if (typeof input !== 'string') fail('A YouTube video URL or 11-character video ID is required');
+  if (/^[A-Za-z0-9_-]{11}$/.test(input)) return input;
   let url;
   try { url = new URL(input); } catch { fail('Invalid video URL'); }
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) fail('Invalid video URL');
@@ -48,7 +48,7 @@ export function videoId(input) {
     if (url.pathname === '/watch') id = url.searchParams.get('v');
     else if (/^\/(?:shorts|live|embed)\//.test(url.pathname)) id = url.pathname.split('/')[2];
   }
-  if (!id || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) fail('Unsupported YouTube video URL');
+  if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) fail('Unsupported YouTube video URL or invalid 11-character video ID');
   return id;
 }
 function trackOf(track = {}) {
@@ -67,8 +67,9 @@ function normalizeInput(input) {
   if (!object(input)) fail('Input must be a JSON object');
   if (input.schema_version !== undefined && input.schema_version !== RUN_SCHEMA_VERSION) fail('Unsupported run schema_version');
   const id = videoId(input.video_id ?? input.source_url ?? input.url);
-  const source = input.source_url ?? input.url ?? `https://www.youtube.com/watch?v=${id}`;
-  if (videoId(source) !== id) fail('Source URL video ID mismatch');
+  const sourceInput = input.source_url ?? input.url ?? `https://www.youtube.com/watch?v=${id}`;
+  if (videoId(sourceInput) !== id) fail('Source URL video ID mismatch');
+  const source = sourceInput === id ? `https://www.youtube.com/watch?v=${id}` : sourceInput;
   const settings = settingsOf(input.settings);
   if (input.coverage_cell_ms !== undefined && input.coverage_cell_ms !== settings.coverage_cell_ms) fail('coverage_cell_ms must match settings');
   const metadata = { schema_version: RUN_SCHEMA_VERSION, video_id: id, source_url: source,
@@ -261,7 +262,7 @@ export function importCaptions(directory, input) {
     });
     const artifact = 'evidence/caption-track.json';
     const trackEvidence = { schema_version: '0.3.0', id: 'caption-track', kind: 'caption_track', artifact,
-      video_id: metadata.video_id, start_ms: 0, end_ms: metadata.duration_ms,
+      video_id: metadata.video_id, start_ms: 0, end_ms: metadata.duration_ms, complete: input.complete, track_id: track.id,
       captured_at: now(), notes: input.complete ? 'The complete selected caption track was inspected; empty cells have no cue in that track, not proof of silent audio.' : 'Only part of the selected caption track was obtained.' };
     const evidence = [...data.evidence, trackEvidence, ...captions.map(c => ({ schema_version: '0.3.0', id: c.id,
       kind: 'caption', artifact: `${artifact}#${c.id}`, video_id: metadata.video_id, start_ms: c.start_ms, end_ms: c.end_ms }))];
@@ -362,11 +363,21 @@ export function finishAsk(directory, result) {
       fail('Finished Ask attempt is immutable');
     }
     if (typeof result.submitted !== 'boolean') fail('Reconcile submitted as true or false from actual UI evidence');
+    for (const field of ['quota_limit', 'global_no_access']) if (result[field] !== undefined && typeof result[field] !== 'boolean') fail(`${field} must be a boolean`);
+    if (result.quota_limit && result.global_no_access) fail('Use one observed global Ask stop kind');
     const writes = {};
     if (!result.submitted) {
       if (!text(result.reason)) fail('An unsubmitted attempt requires a reason');
       if (result.reply !== undefined || result.prompt !== undefined || result.result !== undefined) fail('An unsubmitted attempt cannot fabricate a prompt/reply interaction');
-      Object.assign(attempt, { state: 'cancelled', submitted: false, finished_at: now(), reason: result.reason, result_hash: resultHash });
+      Object.assign(attempt, { state: 'cancelled', submitted: false, finished_at: now(), reason: result.reason, result_hash: resultHash,
+        quota_limit: result.quota_limit === true, global_no_access: result.global_no_access === true });
+      if (result.quota_limit || result.global_no_access) {
+        const artifact = `evidence/${attempt.id}-blocker.json`;
+        if (existsSync(join(root, artifact))) fail('Ask blocker artifact collision');
+        attempt.blocker_artifact = artifact;
+        writes[artifact] = json({ attempt_id: attempt.id, kind: result.quota_limit ? 'quota' : 'no_access',
+          reason: result.reason, submitted: false, captured_at: now() });
+      }
       if (result.quota_limit) applyStop(data, 'quota', result.reason, attempt);
       else if (result.global_no_access) applyStop(data, 'no_access', result.reason, attempt);
     } else {
@@ -374,7 +385,7 @@ export function finishAsk(directory, result) {
         || !['response', 'truncated', 'error', 'no_access'].includes(result.result)) fail('Submitted result requires exact prompt, session_id, input_verified and valid result');
       if (result.input_verified && normalize(result.prompt) !== normalize(attempt.intended_prompt)) fail('input_verified contradicts prompt readback');
       if (result.reply !== null && result.reply !== undefined && typeof result.reply !== 'string') fail('reply must be a string or null');
-      if (!text(result.reply) && !(result.result === 'error' && text(result.reason))) fail('Captured reply is required, or error with concrete missing-reply reason');
+      if (!text(result.reply) && !(['error', 'no_access'].includes(result.result) && text(result.reason))) fail('Captured reply is required, or error/no_access with concrete missing-reply reason');
       let actual = result.actual_scope;
       if (actual === undefined && result.input_verified) actual = { start_ms: attempt.start_ms, end_ms: attempt.end_ms };
       if (actual === undefined) fail('Invalid input requires explicit actual_scope or null');
@@ -395,7 +406,8 @@ export function finishAsk(directory, result) {
       if (data.evidence.some(e => e.id === entry.id) || existsSync(join(root, artifact))) fail('Ask evidence ID/artifact collision');
       data.evidence.push(entry); writes[artifact] = json(captured);
       Object.assign(attempt, { state: 'finished', submitted: true, finished_at: now(), evidence_id: entry.id,
-        result: entry.result, input_verified: entry.input_verified, result_hash: resultHash, quota_limit: result.quota_limit === true });
+        result: entry.result, input_verified: entry.input_verified, result_hash: resultHash,
+        quota_limit: result.quota_limit === true, global_no_access: result.global_no_access === true });
       if (result.quota_limit) applyStop(data, 'quota', result.reason ?? result.reply, attempt);
       else if (result.global_no_access) applyStop(data, 'no_access', result.reason ?? result.reply, attempt);
     }

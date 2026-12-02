@@ -174,3 +174,33 @@ test('CLI distinguishes valid partial records, structural errors and unreadable 
     assert.match(malformed.stderr, /evidence\.jsonl:1/);
   } finally { rmSync(directory, { recursive: true }); }
 });
+
+test('unknown actual Ask scope retains requested bounds and cannot be promoted to verified input', () => {
+  const unknown = ask({ start_ms: null, end_ms: null, requested_start_ms: 0, requested_end_ms: 30000, input_verified: false });
+  assert.equal(checkTimeline([], [unknown]).ok, true);
+  rejects([], [{ ...unknown, input_verified: true }], /start_ms|end_ms|input_verified/);
+  rejects([], [{ ...unknown, requested_end_ms: 0 }], /requested_end_ms|positive duration/);
+  rejects([], [{ ...unknown, start_ms: 0 }], /end_ms/);
+  const missing = { ...unknown }; delete missing.requested_start_ms;
+  rejects([], [missing], /requested_start_ms/);
+  rejects([], [ask({ requested_start_ms: 1, requested_end_ms: 30000 })], /actual scope differs/);
+});
+
+test('prompt readback normalizes only EOL and evidence supports explicit artifact contracts', () => {
+  assert.equal(checkTimeline([], [ask({ prompt: 'A\r\nB\rC', expected_prompt: 'A\nB\nC', reply_artifact: 'reply.txt', window_id: 'w' })]).ok, true);
+  rejects([], [ask({ prompt: 'A  B', expected_prompt: 'A B' })], /readback/);
+  assert.equal(checkTimeline([], [frame({ media_artifact: 'video.mp4', sha256: 'a'.repeat(64) })]).ok, true);
+  rejects([], [frame({ sha256: 'not-a-digest' })], /must match/);
+  rejects([], [frame({ reply_artifact: 'reply.txt' })], /kind/);
+});
+
+test('a known caption start with unknown end verifies wording at that point only', () => {
+  const cap = frame({ id: 'cap', kind: 'caption', end_ms: null });
+  const wording = record({ type: 'dialogue', assertion_kind: 'caption_text', origin: 'caption', end_ms: null,
+    source_ids: ['cap'], verification_evidence_ids: ['cap'], caption_ids: ['cap'] });
+  assert.equal(checkTimeline([wording], [cap]).ok, true);
+  assert.equal(checkTimeline([{ ...wording, end_ms: 4000 }], [cap]).ok, true);
+  rejects([{ ...wording, end_ms: 5000 }], [cap], /cover|source timing/);
+  rejects([{ ...wording, assertion_kind: 'spoken_words' }], [cap], /end_ms|cannot verify|source timing/);
+  rejects([{ ...wording, start_ms: 5000 }], [cap], /cover|source timing/);
+});

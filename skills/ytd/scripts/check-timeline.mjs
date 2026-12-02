@@ -53,6 +53,7 @@ function shape(value, schema, path, errors) {
   if (Object.hasOwn(schema, 'const') && value !== schema.const) fail(`must equal ${JSON.stringify(schema.const)}`);
   if (schema.enum && !schema.enum.includes(value)) fail(`must be one of ${schema.enum.join(', ')}`);
   if (typeof value === 'string' && schema.minLength !== undefined && value.length < schema.minLength) fail('must not be empty');
+  if (typeof value === 'string' && schema.pattern && !new RegExp(schema.pattern).test(value)) fail(`must match ${schema.pattern}`);
   if (typeof value === 'number' && schema.minimum !== undefined && value < schema.minimum) fail(`must be >= ${schema.minimum}`);
   if (Array.isArray(value)) {
     if (schema.minItems !== undefined && value.length < schema.minItems) fail(`requires at least ${schema.minItems} item(s)`);
@@ -77,6 +78,14 @@ function shape(value, schema, path, errors) {
 }
 
 function covers(evidence, record) {
+  // A cue with no source end supports its wording at a point, never an interval.
+  if (evidence.kind === 'caption' && record.assertion_kind === 'caption_text'
+      && record.start_ms !== null && evidence.start_ms !== null
+      && (record.end_ms === null || record.start_ms === record.end_ms)) {
+    return evidence.end_ms === null || evidence.start_ms === evidence.end_ms
+      ? record.start_ms === evidence.start_ms
+      : evidence.start_ms <= record.start_ms && record.start_ms < evidence.end_ms;
+  }
   if (record.start_ms === null || record.end_ms === null || evidence.start_ms === null || evidence.end_ms === null) return false;
   if (evidence.kind === 'video_frame') return record.start_ms === record.end_ms && evidence.start_ms === record.start_ms;
   return evidence.start_ms <= record.start_ms && evidence.end_ms >= record.end_ms
@@ -112,8 +121,15 @@ export function checkTimeline(timeline, evidence) {
   for (const e of validEvidence) {
     if (e.end_ms !== null && (e.start_ms === null || e.end_ms < e.start_ms)) fail(e.id, 'invalid evidence time order');
     if (e.kind === 'video_frame' && e.start_ms !== e.end_ms) fail(e.id, 'video_frame must be a point (start_ms=end_ms)');
-    if (['video_interval', 'audio_interval', 'ask_response'].includes(e.kind) && e.end_ms <= e.start_ms) fail(e.id, 'interval/request scope must have positive duration');
-    if (e.kind === 'ask_response' && e.input_verified && e.expected_prompt !== undefined && e.prompt !== e.expected_prompt) fail(e.id, 'input_verified contradicts expected_prompt readback');
+    if (['video_interval', 'audio_interval', 'caption_track', 'ask_response'].includes(e.kind)
+      && e.start_ms !== null && e.end_ms !== null && e.end_ms <= e.start_ms) fail(e.id, 'interval/request scope must have positive duration');
+    if (e.kind === 'ask_response') {
+      if (e.requested_start_ms !== undefined && e.requested_end_ms <= e.requested_start_ms) fail(e.id, 'requested scope must have positive duration');
+      if (e.input_verified && e.requested_start_ms !== undefined
+        && (e.start_ms !== e.requested_start_ms || e.end_ms !== e.requested_end_ms)) fail(e.id, 'verified actual scope differs from requested scope');
+      if (e.input_verified && e.expected_prompt !== undefined
+        && e.prompt.replace(/\r\n?/g, '\n') !== e.expected_prompt.replace(/\r\n?/g, '\n')) fail(e.id, 'input_verified contradicts expected_prompt readback');
+    }
   }
   for (const r of validTimeline) {
     if (r.scope_end_ms <= r.scope_start_ms) fail(r.id, 'scope must have positive duration');

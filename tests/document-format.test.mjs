@@ -63,3 +63,32 @@ for (const [name, expected, mutate] of formatCases()) {
     assert.equal(result.source_recall, 'unknown');
   });
 }
+
+test('checks displayed title, channel, input validity and supplied session exactly', () => {
+  const d = fixture(); d.metadata.title = 'Synthetic demo'; d.metadata.channel = 'Demo';
+  const check = () => checkDocument(d.document, d.metadata, d.captions, d.evidence);
+  assert.equal(check().format_ok, true);
+  d.metadata.title = 'Another title'; assert.match(check().errors.join('\n'), /title/);
+  d.metadata.title = 'Synthetic demo'; d.metadata.channel = 'Another channel'; assert.match(check().errors.join('\n'), /channel/i);
+  d.metadata.channel = 'Demo'; d.evidence[0].input_verified = false;
+  assert.match(check().errors.join('\n'), /input validity/);
+  d.evidence[0].input_verified = true; d.evidence[0].session_id = 'actual-session';
+  assert.match(check().errors.join('\n'), /session/);
+  d.document = d.document.replace('`response` · 입력 검증:', '`response` · 세션: actual-session · 입력 검증:');
+  assert.equal(check().format_ok, true);
+});
+
+test('unknown actual range and explicit no_access absence remain diagnostic', () => {
+  const d = fixture(), e = d.evidence[0];
+  Object.assign(e, { start_ms: null, end_ms: null, requested_start_ms: 0, requested_end_ms: 600000, input_verified: false, result: 'no_access' });
+  d.document = d.document.replace('1개 / 1개', '1개 / 0개').replace('질문하기 `00:00:00–00:10:00`', '질문하기 `범위 미확인`')
+    .replace('`response` · 입력 검증: 성공', '`no_access` · 입력 검증: 실패')
+    .replace('```txt\nSynthetic response.\n## 증적\n```', '응답 미확보: 접근 제한 화면만 확인했다.');
+  const check = () => checkDocument(d.document, d.metadata, d.captions, d.evidence);
+  assert.equal(check().format_ok, true, JSON.stringify(check().errors));
+  d.document = d.document.replace('범위 미확인', '00:00:00–00:10:00');
+  assert.equal(check().format_ok, false);
+  d.document = d.document.replace('00:00:00–00:10:00` (ask-1)', '범위 미확인` (ask-1)');
+  d.document = d.document.replace('응답 미확보: 접근 제한 화면만 확인했다.', '응답 미확보: ');
+  assert.equal(check().format_ok, false);
+});

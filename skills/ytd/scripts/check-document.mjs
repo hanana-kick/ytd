@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseJSONL } from './check-timeline.mjs';
+import { escapeMarkdown } from './render-document.mjs';
 
 export function checkDocument(document, metadata, captions, evidence) {
   const errors = [];
@@ -49,6 +50,8 @@ export function checkDocument(document, metadata, captions, evidence) {
   need(typeof video==='string' && !!video && source.includes('(`'+video+'`)'), 'Source video ID does not match metadata');
   const canonical = typeof video==='string' ? 'https://www.youtube.com/watch?v='+video : '';
   need(canonical && source.includes(']('+canonical+')'), 'Source link must match canonical YouTube watch URL');
+  if (typeof metadata?.title === 'string') need(source.startsWith('> **원본 영상:** ['+escapeMarkdown(metadata.title)+']('+canonical+')'), 'Source title does not match metadata');
+  if (typeof metadata?.channel === 'string') need(source.includes(' · 채널: '+escapeMarkdown(metadata.channel)+' · 게시일: '), 'Source channel does not match metadata');
   const narrative = tokens.slice(begin+1,end);
   let scene = null, hasProse = false, sceneCount = 0;
   const closeScene = () => { if(scene && !hasProse)fail(`Scene requires prose: ${scene}`); };
@@ -91,8 +94,17 @@ export function checkDocument(document, metadata, captions, evidence) {
   labels(m,mLabels,'Metadata');
   need(m[0]?.text===bullet('Video ID')+'`'+video+'`','Metadata video ID mismatch');
   need(m[1]?.text===bullet('Canonical URL')+'['+canonical+']('+canonical+')','Metadata canonical URL mismatch');
+  if (typeof metadata?.title === 'string') need(m[3]?.text===bullet('Title')+escapeMarkdown(metadata.title),'Metadata title mismatch');
+  if (typeof metadata?.channel === 'string') need(m[4]?.text===bullet('Channel')+escapeMarkdown(metadata.channel),'Metadata channel mismatch');
   const durationKnown=Number.isSafeInteger(D)&&D>0;
-  need(durationKnown || (total===0&&(D==null)), 'Positive integer metadata.duration_ms required when duration/captions are known');
+  need(durationKnown || D===null, 'Positive integer or explicit null metadata.duration_ms required');
+  if(D===null){
+    need(typeof(metadata.duration_reason??metadata.duration_unknown_reason??metadata.blocker)==='string'
+      &&!!(metadata.duration_reason??metadata.duration_unknown_reason??metadata.blocker).trim(),'Unknown duration requires a concrete duration reason');
+    need(total===0&&!evidence.some(e=>e?.kind==='ask_response'||e?.start_ms!=null||e?.end_ms!=null),'Unknown duration cannot display timed evidence or captions');
+    need(/^> \*\*완료 판정:\*\* `blocked` /.test(status),'Unknown duration must remain blocked');
+    need(source.endsWith(' · 길이: 미확인')&&m[6]?.text===bullet('Duration')+'미확인','Unknown duration must be displayed without an invented source clock');
+  }
   if(durationKnown)need(m[6]?.text.includes('(`'+clock(D,true)+'`)'),'Metadata duration does not match source clock');
   need(m[7]?.text.includes('총 `'+count(total)+'`개 구간'),'Caption Track count does not match captions.jsonl');
   const desc=m.slice(8);
@@ -110,13 +122,23 @@ export function checkDocument(document, metadata, captions, evidence) {
   let ai=3;
   for(const e of asks) {
     const h=a[ai++], info=a[ai++], qlabel=a[ai++], q=a[ai++], rlabel=a[ai++], reply=a[ai++];
-    const expected=`질문하기 \`${clock(e.start_ms,true)}–${clock(e.end_ms,true)}\` (${e.id})`;
+    const hasRequested=e.requested_start_ms!==undefined||e.requested_end_ms!==undefined;
+    const validRequested=Number.isSafeInteger(e.requested_start_ms)&&e.requested_start_ms>=0
+      &&Number.isSafeInteger(e.requested_end_ms)&&e.requested_end_ms>e.requested_start_ms;
+    const unknown=e.start_ms===null&&e.end_ms===null;
+    const validActual=Number.isSafeInteger(e.start_ms)&&e.start_ms>=0&&Number.isSafeInteger(e.end_ms)&&e.end_ms>e.start_ms;
+    need(unknown ? e.input_verified===false&&validRequested : validActual,`Ask ${e.id}: actual scope must be known or explicitly invalid with a preserved requested range`);
+    if(hasRequested)need(validRequested,`Ask ${e.id}: invalid requested range`);
+    const expected=`질문하기 \`${unknown?'범위 미확인':`${clock(e.start_ms,true)}–${clock(e.end_ms,true)}`}\` (${e.id})`;
     need(h?.type==='heading'&&h.level===4&&h.text===expected,`Missing/out-of-order Ask interaction ${e.id}`);
     need(info?.type==='line'&&info.text.startsWith('**상태:** `'+e.result+'`')&&info.text.includes('입력 검증:'),`Ask ${e.id}: missing state/input validity`);
+    if(typeof e.input_verified==='boolean')need(info?.text.endsWith(' · 입력 검증: '+(e.input_verified?'성공':'실패')),`Ask ${e.id}: displayed input validity differs from registry`);
+    if(typeof e.session_id==='string')need(info?.text.includes(' · 세션: '+escapeMarkdown(e.session_id)+' · 입력 검증:'),`Ask ${e.id}: displayed session differs from registry`);
     need(qlabel?.type==='line'&&qlabel.text==='**실제 제출 질문:**',`Ask ${e.id}: missing question label`);
     need(q?.type==='code'&&q.language==='txt'&&typeof e.prompt==='string'&&q.text===normalize(e.prompt),`Ask ${e.id}: submitted prompt differs from original registry`);
     need(rlabel?.type==='line'&&rlabel.text==='**응답 원문:**',`Ask ${e.id}: missing reply label`);
-    need((reply?.type==='code'&&reply.language==='txt'&&!!reply.text.trim())||(e.result==='error'&&reply?.type==='line'&&reply.text.startsWith('응답 미확보: ')),`Ask ${e.id}: missing captured reply or explicit error`);
+    need((reply?.type==='code'&&reply.language==='txt'&&!!reply.text.trim())||(['error','no_access'].includes(e.result)
+      &&reply?.type==='line'&&reply.text.startsWith('응답 미확보: ')&&!!reply.text.slice('응답 미확보: '.length).trim()),`Ask ${e.id}: missing captured reply or explicit error/no_access reason`);
   }
   need(ai===a.length,'Unexpected Ask content; include unsent quota/access reasons in 미수행 사유, not invented interactions');
   labels(sections[2],['직접 영상/음성 관찰','미확인 범주','주요 미확인 항목','구조 판정'],'Observation/validation');

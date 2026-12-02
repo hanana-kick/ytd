@@ -89,6 +89,7 @@ test('source text is inert even with Markdown controls and metacharacters', () =
 test('blocked unknown-duration source produces explicit absence, no invented bins or source content', () => {
   const data = fixture();
   data.metadata.duration_ms = null; data.metadata.description = null;
+  data.metadata.duration_reason = '영상 및 자막에 접근하지 못했다.';
   data.captions = []; data.evidence = []; data.timeline = []; data.plan.windows = []; data.narrative.scenes = [];
   data.validation = { status: 'blocked', reason: '영상 및 자막에 접근하지 못했다.' };
   const result = renderDocument(data);
@@ -130,12 +131,14 @@ test('rejects altered Ask prompt, missing source artifact and unknown caption du
   data.artifacts.delete('evidence/ask-00001.json');
   assert.throws(() => renderDocument(data), /Missing preserved artifact/);
   const unknown = fixture(); unknown.metadata.duration_ms = null;
+  unknown.metadata.duration_reason = '영상 길이 미확인';
   assert.throws(() => renderDocument(unknown), /without a known duration/);
 });
 
 test('retains explicit missing reply and failed readback without fabricating scope', () => {
   const data = fixture(), ask = data.evidence.find(e => e.kind === 'ask_response');
   ask.input_verified = false; ask.result = 'error'; ask.start_ms = null; ask.end_ms = null;
+  ask.requested_start_ms = 0; ask.requested_end_ms = 600000;
   ask.notes = '입력 손상으로 범위를 확인하지 못했고 응답을 확보하지 못했다.';
   data.artifacts.set(ask.artifact, JSON.stringify({ prompt: ask.prompt, reply: null }));
   const { document } = renderDocument(data);
@@ -195,4 +198,27 @@ test('CLI succeeds for a preserved run and fails without overwriting output on m
   assert.equal(failed.status, 2);
   assert.equal(JSON.parse(failed.stderr).ok, false);
   assert.deepEqual(readFileSync(join(dir, 'document.md')), before);
+});
+
+test('separate reply exports cannot bypass captured prompt, validity, or session checks', () => {
+  const data = fixture(), ask = data.evidence.find(e => e.kind === 'ask_response');
+  ask.reply_artifact = 'evidence/reply.txt'; data.artifacts.set(ask.reply_artifact, 'Captured reply.');
+  data.artifacts.set(ask.artifact, JSON.stringify({ prompt: 'Altered', reply: null }));
+  assert.throws(() => renderDocument(data), /prompt mismatch/);
+  for (const [field, value] of [['session_id', 'wrong-session'], ['input_verified', false], ['result', 'error']]) {
+    data.artifacts.set(ask.artifact, JSON.stringify({ prompt: ask.prompt, reply: null, [field]: value }));
+    assert.throws(() => renderDocument(data), new RegExp(field+' mismatch'));
+  }
+  data.artifacts.set(ask.artifact, JSON.stringify({ prompt: ask.prompt.replace(/\n/g,'\r\n'), reply: null, session_id: ask.session_id, input_verified: true }));
+  assert.match(renderDocument(data).document, /Captured reply\./);
+});
+
+test('unknown duration cannot silently render timed sources or a nonblocked completion', () => {
+  const data = fixture(); data.metadata.duration_ms = null;
+  assert.throws(() => renderDocument(data), /duration reason/);
+  data.metadata.duration_reason = 'Source is inaccessible.';
+  assert.throws(() => renderDocument(data), /timed sources/);
+  data.captions = []; data.evidence = []; data.timeline = []; data.plan.windows = []; data.narrative.scenes = [];
+  data.validation = { status: 'partial', reason: data.metadata.duration_reason };
+  assert.throws(() => renderDocument(data), /remain blocked/);
 });
