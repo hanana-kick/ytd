@@ -5,6 +5,7 @@ import { resolve, relative, sep, extname, basename, join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { isMainEligible, parseJSONL } from './check-timeline.mjs';
+import { narrativeStyleErrors } from './lib/archive-policy.mjs';
 
 const normalize = value => value.replace(/\r\n?/g, '\n');
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
@@ -139,6 +140,8 @@ function prepareNarrative(narrative, timeline, validation) {
     requireThat(nonempty(scene.title) && !/[\r\n]/.test(scene.title), `Scene ${scene.id} needs a single-line title`);
     requireThat(!/^(?:\[\d|\d{1,3}:\d{2}|청크\s*\d|chunk\s*\d)/i.test(scene.title), `Scene ${scene.id} must describe content, not a time window`);
     requireThat(Array.isArray(scene.paragraphs) && scene.paragraphs.length > 0, `Scene ${scene.id} needs prose`);
+    const titleStyle = narrativeStyleErrors(scene.title);
+    requireThat(!titleStyle.length, `Scene ${scene.id}: ${titleStyle.join('; ')}`);
     parts.push(`### ${escapeMarkdown(scene.title)}`);
     for (const paragraph of scene.paragraphs) {
       requireThat(identifier(paragraph.id) && !seen.has(paragraph.id), `Invalid or duplicate paragraph ID: ${paragraph.id}`);
@@ -146,6 +149,8 @@ function prepareNarrative(narrative, timeline, validation) {
       requireThat(nonempty(paragraph.text) && !paragraph.text.includes('<!--') && !paragraph.text.includes('-->'), `Paragraph ${paragraph.id} needs prose without hidden HTML markers`);
       requireThat(Array.isArray(paragraph.timeline_ids) && new Set(paragraph.timeline_ids).size === paragraph.timeline_ids.length, `Paragraph ${paragraph.id} needs unique timeline_ids`);
       const text = normalize(paragraph.text);
+      const style = narrativeStyleErrors(text);
+      requireThat(!style.length, `Paragraph ${paragraph.id}: ${style.join('; ')}`);
       let fence = null;
       for (const line of text.split('\n')) {
         const fenceLine = line.match(/^(`{3,})([^`\s]*)\s*$/);

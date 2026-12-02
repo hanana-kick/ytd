@@ -94,3 +94,13 @@ test('CLI prepares and validates without creating passing decisions', t => {
   assert.equal(call('check', f.directory).status, 0);
   writeFileSync(input, 'not-json'); assert.equal(call('apply', f.directory, input).status, 2);
 });
+
+test('paragraph approval requires explicit event-focused prose, language, title/paragraph and elapsed-time judgments', t => {
+  const f = fixture(t), queue = buildReviewQueue(f.data, receipts(f)), reviews = judgments(queue);
+  const paragraph = reviews.find(r => r.id === 'paragraph:p-1');
+  for (const key of ['event_focused_narrative', 'natural_requested_language', 'neutral_titles_and_paragraphs', 'elapsed_time_correct']) assert.equal(paragraph.checks[key], true);
+  paragraph.checks.event_focused_narrative = false;
+  assert.equal(checkSemanticReview(f.data, reviews, receipts(f)).ok, false);
+  delete paragraph.checks.event_focused_narrative;
+  assert.match(checkSemanticReview(f.data, reviews, receipts(f)).errors.join('\n'), /required comparison checks/);
+});

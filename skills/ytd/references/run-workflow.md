@@ -199,7 +199,7 @@ node scripts/validate-run.mjs "$YTD_RUN"
 
 Require `ok: true` from both final commands. `finalize-run` assembles a candidate in memory, checks the run and current reviews, then writes document/mapping and validation reports. Failed checks leave any earlier document as a stale draft and report the errors. `validate-run` rechecks the saved result without replacing outputs. Exit 0 is gate success, 1 is failed validation, and 2 is invalid input or I/O failure. A valid `partial` document is deliverable with its stated limits; a missing/failed/stale semantic review is not a valid partial completion. A zero-claim blocked run reports `semantic_review: not_applicable`.
 
-`render-document.mjs`, `check-document.mjs`, `check-timeline.mjs` and `audit.mjs` are useful diagnostics; none substitutes for this sequence. The renderer can assemble an explicitly provisional partial document before review, but never declares source completeness on its own. Read [validation](validation.md) for status interpretation and recall limits.
+`render-document.mjs`, `check-document.mjs`, `check-timeline.mjs` and `audit.mjs` are useful diagnostics; none substitutes for this sequence. The renderer can assemble an explicitly provisional partial document before review, but never declares source completeness on its own. Read [validation](validation.md) for status interpretation and recall limits, and [publication](publication.md) for an explicitly authorized destination. Publication preparation and read-back verification are local-only; the provider adapter is responsible for actual remote reads and writes.
 
 ## Run files and ownership
 
@@ -214,5 +214,6 @@ Require `ok: true` from both final commands. `finalize-run` assembles a candidat
 | `review-queue.json`, `semantic-review.jsonl` | Review tool and independent reviewer; `0.5.0` tasks/decisions bound to current inputs. |
 | `document.md`, `document-map.jsonl`, `unverified.md` | Finalizer; readable archive, actual paragraph mapping and unresolved/rejected ledger. |
 | `validation.json`, `validation.md` | Finalizer; integrated results, errors, coverage limits and reproducibility fingerprints. |
+| `publication-plan.json`, `publication-verification.json` | Offline publication verifier; exact generated block plan and result of supplied complete destination read-back. Does not authorize or perform remote writes. |
 
 Checkpoint source collection and narrative work with normal filesystem tools while no run command is active. Do not rewrite immutable artifacts to repair a failing check. Preserve old runs during migration; old `directly_verified` flags require original-source rechecking. Export the final document together with required relative artifacts when persistence or publication is requested.

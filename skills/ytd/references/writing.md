@@ -2,6 +2,8 @@
 
 Write the readable chronological record from canonical source records, then let the renderer append saved evidence. The narrative is authored in `narrative.json`; the final `document.md` and paragraph mappings are generated. Read [the archive format](document-format.md), [template](../assets/document-template.md) and executable [input example](run-workflow.md#write-narrative-input).
 
+The [normative narrative-style contract and examples](narrative-style.md) apply to every scene and paragraph. Write what happened, not how the agent obtained it. Use source-language quotations only when their literal form matters; put complete original material in evidence. Preserve meaningful uncertainty without repeatedly narrating the collection procedure.
+
 ## Scene and paragraph structure
 
 Use `schema_version: "0.5.0"` and a `scenes` array. Each scene has a unique stable ASCII `id`, a source-supported `title`, and `paragraphs`; each paragraph has a unique stable `id`, exact `text` and canonical `timeline_ids`. Store scenes and paragraphs in source order. Keep IDs stable while revising text so changes can be traced; do not reuse IDs for different subjects.
@@ -10,14 +12,14 @@ Group by actual scene, interaction or topic changes, not collection windows. Wri
 
 Preserve all supported information, including qualifications, negation, examples, numbers, units, technical notation and genuine repetitions. Introduce participants only as established by the source, interleave simultaneous actions/speech where supported and retain uncertainty. No invented transitions, motives, emotions, identities, relationships or causal links. Check scene titles as factual claims too.
 
-Use source-supported quotations or faithful translations with clear attribution. Automatic captions can establish track wording without establishing the exact audible words or named speaker. Do not turn an Ask paraphrase into a verbatim quote. Quote literal code or technical content in an appropriate fence when required; do not use raw extraction logs as narrative. Restrained bold/inline code may clarify meaningful terms and values.
+Use natural source-supported dialogue in the requested language or faithful indirect speech with clear attribution. Do not routinely repeat a foreign-language quote followed by its translation. Use literal source-language wording only when the wording matters. Automatic captions can establish track wording without establishing the exact audible words or named speaker. Do not turn an Ask paraphrase into a verbatim quote. Quote literal code or technical content in an appropriate fence when required; do not use raw extraction logs as narrative. Restrained bold/inline code may clarify meaningful terms and values.
 
 ## Admission and gaps
 
 | Canonical record | Narrative treatment |
 | --- | --- |
 | Independently verified claim | Preserve every supported detail with its attribution and limits. |
-| Caption-supported dialogue | Preserve wording/meaning or faithful translation; identify caption-only wording and uncertain attribution. |
+| Caption-supported dialogue | Preserve wording/meaning or faithful translation; preserve the caption-only limitation and uncertain attribution at the relevant scope; do not repeat boilerplate in every sentence. |
 | Ask-only claim or inference | Keep in the uncertainty evidence/ledger, not as observed factual prose. |
 | Conflict | Preserve the competing evidence; create a supported local uncertainty/gap notice where material rather than asserting either candidate. |
 | Unavailable category/range | Link a gap record and state the missing range/category at the relevant narrative location. |
@@ -48,6 +50,6 @@ Do not edit `document.md` or generated mappings to hide a discrepancy. Edit the 
 
 Save long narrative sections incrementally in `narrative.json`; never shorten remaining material to fit context or response limits. Preserve all candidate inputs and sources across checkpoints. Keep evidence in files rather than asking a model to reconstruct it from memory.
 
-Before finalization, complete [independent semantic review](semantic-review.md) for each merge input, eligible canonical record/gap and whole paragraph. Check details, qualifiers, attribution and source order, including unsupported additions in titles or connective phrases. A complete ID mapping alone is insufficient. Text/source/order changes invalidate affected decisions.
+Before finalization, complete [independent semantic review](semantic-review.md) for each merge input, eligible canonical record/gap and whole paragraph. Check details, qualifiers, attribution and source order, including unsupported additions in titles or connective phrases. Separately require the paragraph checks for readable event-focused narrative, natural requested language, neutral titles and natural paragraphs, and correct elapsed time. A complete ID mapping alone is insufficient. Text/source/order changes invalidate affected decisions.
 
-Run the mandatory commands in [validation](validation.md). Only the integrated gate can finalize the document and validation reports. A source-partial or blocked result still needs valid format and applicable review; a failed gate leaves an unfinished draft. If export/publication is requested, preserve the relative evidence links and verify the delivered layout.
+Run the mandatory commands in [validation](validation.md). Only the integrated gate can finalize the document and validation reports. A source-partial or blocked result still needs valid format and applicable review; a failed gate leaves an unfinished draft. If export/publication is requested, preserve the relative evidence links and follow [publication](publication.md) and verify every actual delivered block.

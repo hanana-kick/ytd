@@ -4,16 +4,16 @@ description: Turn authorized YouTube videos into comprehensive chronological doc
 license: MIT
 compatibility: Requires Node.js 18+ and file access for run management, document assembly and mandatory validation; scripts use built-in modules only. Collection requires tools for the relevant source modalities. YouTube Ask requires supported browser interaction and feature access. No particular agent, browser vendor, MCP server or Python installation is required.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # YTD — YouTube to Document
 
-Preserve every recoverable information unit in chronological prose, including qualifications, numbers, examples, genuine repetitions and simultaneous events. Keep unsupported claims as unresolved evidence. A written record does not reproduce every sensory property of watching a video.
+**Write a record of the events, actions and dialogue themselves, not a report about video or subtitle analysis.** Preserve every recoverable information unit in chronological prose, including qualifications, numbers, examples, genuine repetitions and simultaneous events. Keep unsupported claims as unresolved evidence. A written record does not reproduce every sensory property of watching a video.
 
 ## Prepare
 
-1. Establish the source video, duration, selected caption track, requested language and authorized scope. Reuse authorization already supplied by the user. Publish or export to an external destination only when requested.
+1. Establish the source video, duration, selected caption track, requested language and authorized scope. Reuse authorization already supplied by the user. Publish or export only to the exact destination explicitly authorized by the user. Reference pages and examples are read-only; improving this skill does not authorize changes to any reference document.
 2. Check Node.js 18+ and available caption, browser, video and audio capabilities. Installing this skill does not provide source access or perception. Without Node, preserve collected material as an unfinished draft; do not declare the mandatory gate passed through manual checks.
 3. Read [run workflow](references/run-workflow.md) before issuing commands. Run the bundled scripts from this skill directory. Initialize with `run.mjs init INPUT.json`, which creates a unique OS temporary run directory. Keep its absolute path.
 4. Keep intermediate files in that run, never a project, working directory or skill installation. Use the system temporary directory, normally `/tmp` on macOS/Linux or `%TEMP%` on Windows. Export final files and required linked evidence to the requested destination; retain staging until delivery and verification are finished.
@@ -32,9 +32,9 @@ Preserve every recoverable information unit in chronological prose, including qu
 5. **Merge without information loss.**
    Follow [merging](references/merging.md). Preserve all `chunks/**/*.jsonl` inputs, canonical `timeline.jsonl` records and one `merge-map.jsonl` disposition per input. Merge only the same occurrence; preserve genuine repetitions, provenance, conflicts and corrections.
 6. **Write the narrative input.**
-   Follow [writing](references/writing.md). Write `narrative.json` with stable scene/paragraph IDs, exact paragraph text and linked `timeline_ids`. Save long sections incrementally. The renderer assembles the evidence appendix from saved artifacts; do not regenerate or rewrite original evidence.
+   Follow [writing](references/writing.md) and the normative [narrative style with examples](references/narrative-style.md). Translate dialogue naturally into the requested language; do not routinely repeat original foreign phrases and glosses or describe the extraction process in prose. Use neutral event titles, natural paragraphs and HH:MM:SS for elapsed times. Write `narrative.json` with stable scene/paragraph IDs, exact paragraph text and linked `timeline_ids`. Save long sections incrementally. The renderer assembles the evidence appendix from saved artifacts; do not regenerate or rewrite original evidence.
 7. **Obtain independent semantic review.**
-   Follow [semantic review](references/semantic-review.md): prepare tasks, compare every input/record/whole paragraph and its sources, record actual reviewer decisions, then apply them. Missing, failed, unavailable or stale decisions block finalization. Never generate automatic passing judgments from IDs or mappings.
+   Follow [semantic review](references/semantic-review.md): prepare tasks, compare every input/record/whole paragraph and its sources, including the narrative-style checks, record actual reviewer decisions, then apply them. Missing, failed, unavailable or stale decisions block finalization. Never generate automatic passing judgments from IDs or mappings.
 8. **Finalize and validate.**
    Follow [validation](references/validation.md). Run `finalize-run.mjs RUN`, then `validate-run.mjs RUN`; both must return `ok: true` for delivery. Fix recorded defects and repeat affected review. Standalone rendering or a successful format-only audit does not complete a run.
 
@@ -76,6 +76,6 @@ The mandatory integrated gate checks run identity, Ask accounting, merge provena
 
 Return `document.md` only after the integrated gate passes, together with `validation.md` and needed evidence links. Partial/blocked source coverage still requires a valid document. On a failed gate, report an unfinished draft and its errors; a previous document may be stale.
 
-Keep `source_recall: unknown` without an independent reference denominator. Do not silently narrow the full-conversion request to captions, sampled frames or an accessible excerpt. For an authorized Notion destination, validate Markdown before publishing and verify the resulting block hierarchy afterward.
+Keep `source_recall: unknown` without an independent reference denominator. Do not silently narrow the full-conversion request to captions, sampled frames or an accessible excerpt. For any explicitly authorized block publication, follow [publication](references/publication.md) and use `publication.mjs prepare` and `verify` against complete actual read-back. Local source status is not delivery status. Never regenerate the generated Markdown, replace original evidence with failure messages, or claim a successful publication with missing or truncated content.
 
 Temporary files can disappear during OS cleanup. Preserve the absolute run path for resumption and export the document with its linked evidence when persistence is requested. Do not delete unrelated files or artifacts still needed for verification.

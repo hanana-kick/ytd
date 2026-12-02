@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- Make event-focused prose normative, with synthetic before/after Korean examples, explicit separation of narrative and evidence, and source-scoped uncertainty. Reject clearly malformed unquoted elapsed clock expressions during assembly. Add four paragraph style/time checks to independent review; 0.5.0 run schema retained, prior paragraph reviews require re-review.
+- Add offline publication planning and complete destination block read-back comparison, with bounded Unicode-safe code splitting, native H4 fallback, document digest checks and explicit failure handling. Reference documents stay read-only. No remote publishing client is included; actual destination authenticity and attachment availability require verification.
+- Add synthetic regression tests, including transport of 18,000 captions. Full five-hour collection/analysis and live external publication are not established by these tests.
+
 ## 0.5.0
 
 1. Add deterministic document assembly from saved narrative and original evidence, including exact caption bins/counts, complete Ask interactions, observation logs with retained media links, safe artifact paths and generated paragraph mappings.

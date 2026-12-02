@@ -64,7 +64,7 @@ The finalizer writes `validation.json` and readable `validation.md`, including s
 | `partial` | Collected information has passed preservation review, but source ranges/modalities are unavailable, sampled or unresolved. This includes caption-only documentation of a full video. |
 | `blocked` | Meaningful collection was prevented by access, scope or capability limits; retain the concrete blocker and any completed work. |
 
-Status alone does not indicate deliverability: an error result may also say `partial` or `blocked` while `ok` is false. Return the record as finalized only when both final commands pass. Otherwise identify the unfinished draft and actual errors. When publishing to an authorized Notion destination, validate before writing and inspect the resulting quote/heading/paragraph/code-block hierarchy afterward.
+Status alone does not indicate deliverability: an error result may also say `partial` or `blocked` while `ok` is false. Return the record as finalized only when both final commands pass. Otherwise identify the unfinished draft and actual errors. When publishing to an authorized Notion destination, follow [the publication contract](publication.md): validate locally, prepare the exact generated block plan, retrieve all actual destination blocks, and require the read-back content gate plus verified evidence attachments before reporting success. Keep source coverage and delivery status separate.
 
 ## Diagnostic and legacy commands
 

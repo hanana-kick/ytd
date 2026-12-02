@@ -13,7 +13,7 @@ const object = value => value && typeof value === 'object' && !Array.isArray(val
 export const REVIEW_CHECKS = Object.freeze({
   merge: ['all_information_accounted_for', 'provenance_preserved', 'uncertainty_preserved'],
   record: ['meaning_preserved', 'details_preserved', 'qualification_preserved', 'time_and_order_preserved'],
-  paragraph: ['no_unsupported_claims', 'attribution_preserved', 'no_unjustified_causality'],
+  paragraph: ['no_unsupported_claims', 'attribution_preserved', 'no_unjustified_causality', 'event_focused_narrative', 'natural_requested_language', 'neutral_titles_and_paragraphs', 'elapsed_time_correct'],
 });
 
 function sourcesFor(records, data, receipts) {
@@ -64,6 +64,7 @@ export function buildReviewQueue(data, receipts) {
     instructions: [
       'Compare each distinct information unit. Check names, quantities, examples, repetitions, negation, qualifications and source uncertainty.',
       'Check all paragraph claims, including its scene title, against the linked records. A source ID alone is not semantic preservation.',
+      'Apply references/narrative-style.md: record events, actions and dialogue rather than the extraction process; preserve uncertainty without repetitive audit narration. Reject unnecessary source-language glosses, editorial titles, mechanically long or fragmented paragraphs, and incorrect elapsed clock forms. Do not omit details to achieve a smoother style.',
       'Inspect the referenced sources when judging grounding. Keep original-media truth separate from retention of already scoped claims.',
       'Use pass only after every required check succeeds. Use fail for a known defect and unavailable when comparison cannot be completed.',
       'An independent reviewer must provide a concrete reason. This tool never generates passing judgments.',
