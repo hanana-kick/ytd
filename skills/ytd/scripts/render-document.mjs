@@ -256,7 +256,13 @@ export function renderDocument(data) {
       `상태: ${inline(record.verification_status)} · 범위: ${inline(range(record.start_ms, record.end_ms))}`,
       fencedText(record.content), `근거 ID: ${(record.source_ids ?? []).map(inline).join(', ') || '미확인'}`);
   }
-  if (validation) parts.push('#### 검증 결과 원문', fencedText(JSON.stringify(validation, null, 2)));
+  if (validation) {
+    // A document cannot contain its own digest. Keep input fingerprints here;
+    // the detached validation.json records the digest of the final document.
+    const embedded = structuredClone(validation);
+    if (embedded.fingerprints) delete embedded.fingerprints.document;
+    parts.push('#### 검증 결과 (문서 자체 지문은 validation.json에 보존)', fencedText(JSON.stringify(embedded, null, 2)));
+  }
   parts.push(`### 원문 자막 (시각·원문 전체 ${count(captions.length)}건)`);
   if (!captions.length) {
     parts.push(`원문 자막 ${metadata.captions_status === 'empty' ? '없음' : '미확보'}: ${escapeMarkdown(metadata.caption_reason, '수집된 원문 자막이 없다. 원본에 발언이 없다는 뜻은 아니다.')}`);
