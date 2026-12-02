@@ -86,6 +86,20 @@ test('source text is inert even with Markdown controls and metacharacters', () =
   assert.equal(result.format_ok, true, JSON.stringify(result.errors));
 });
 
+test('retains the caption inventory proof without dumping every cue twice', () => {
+  const data = fixture(), artifact = 'evidence/caption-track.json';
+  data.evidence.push({ id: 'caption-track', kind: 'caption_track', artifact, complete: true,
+    track_id: data.metadata.caption_track.id, start_ms: 0, end_ms: data.metadata.duration_ms });
+  const normalized = JSON.stringify({ track_id: data.metadata.caption_track.id, complete: true, captions: data.captions });
+  data.artifacts.set(artifact, normalized);
+  const { document } = renderDocument(data);
+  assert.ok(document.includes('(evidence/caption-track.json)'));
+  assert.ok(!document.includes(normalized));
+  assert.ok(!document.includes('#### caption\\_track'));
+  for (const caption of data.captions) assert.equal(document.split(`(${caption.id})`).length - 1, 1);
+  assert.equal(checkDocument(document, data.metadata, data.captions, data.evidence).format_ok, true);
+});
+
 test('blocked unknown-duration source produces explicit absence, no invented bins or source content', () => {
   const data = fixture();
   data.metadata.duration_ms = null; data.metadata.description = null;

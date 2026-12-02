@@ -222,6 +222,7 @@ export function renderDocument(data) {
   const date = nonempty(metadata.upload_date) && /^\d{8}$/.test(metadata.upload_date)
     ? `${metadata.upload_date.slice(0, 4)}-${metadata.upload_date.slice(4, 6)}-${metadata.upload_date.slice(6)}` : escapeMarkdown(metadata.upload_date);
   const track = metadata.caption_track ?? {};
+  const trackProofs = evidence.filter(entry => entry.kind === 'caption_track');
   const seconds = knownDuration ? count(D / 1000) : '미확인';
   const parts = [
     `> **원본 영상:** [${title}](${canonical}) (\`${metadata.video_id}\`) · 채널: ${channel} · 게시일: ${date} · 길이: ${knownDuration ? sourceClock(D) : '미확인'}`,
@@ -233,7 +234,7 @@ export function renderDocument(data) {
       `- **Source URL:** ${sourceLink(metadata.source_url)}`,
       `- **Title:** ${title}`, `- **Channel:** ${channel}`, `- **Upload Date:** ${escapeMarkdown(metadata.upload_date)}`,
       `- **Duration:** ${knownDuration ? `\`${seconds}s\` (\`${sourceClock(D)}\`)` : '미확인'}`,
-      `- **Caption Track:** ${inline(track.id)} (${escapeMarkdown(track.language)} · ${escapeMarkdown(track.type)}, 총 \`${count(captions.length)}\`개 구간)`,
+      `- **Caption Track:** ${inline(track.id)} (${escapeMarkdown(track.language)} · ${escapeMarkdown(track.type)}, 총 \`${count(captions.length)}\`개 구간)${trackProofs.length ? ' · ' + trackProofs.map(entry => artifactLink(entry.artifact)).join(' · ') : ''}`,
     ].join('\n'),
   ];
   if (typeof metadata.description === 'string' && metadata.description !== '') parts.push(fencedText(metadata.description));
@@ -262,7 +263,9 @@ export function renderDocument(data) {
     `- **주요 미확인 항목:** ${escapeMarkdown(validation?.outstanding_items, '통합 검증과 본문 의미 검수 미완료')}`,
     `- **구조 판정:** ${escapeMarkdown(validation?.structure_status, 'pending')} (서식: ${escapeMarkdown(validation?.document_format, 'pending')}, structural_only: true, source_recall: ${escapeMarkdown(validation?.source_recall, 'unknown')})`,
   ].join('\n'));
-  for (const e of evidence.filter(entry => !['ask_response', 'caption'].includes(entry.kind))) {
+  // The normalized track is an inventory proof, not an audiovisual observation
+  // log. Link its retained artifact above; print each cue in the final bins.
+  for (const e of evidence.filter(entry => !['ask_response', 'caption', 'caption_track'].includes(entry.kind))) {
     parts.push(`#### ${escapeMarkdown(e.kind)} \`${range(e.start_ms, e.end_ms)}\` (${e.id})`, artifactLink(e.artifact));
     if (['.txt', '.md', '.json', '.jsonl', '.csv', '.vtt', '.srt', '.log'].includes(extname(artifactReference(e.artifact).file).toLowerCase())) parts.push(fencedText(rawText(artifacts, e.artifact)));
     if (nonempty(e.notes)) parts.push(`기록 메모: ${escapeMarkdown(e.notes)}`);
