@@ -8,6 +8,7 @@ import { parseJSONL, isMainEligible } from './check-timeline.mjs';
 import { checkDocument } from './check-document.mjs';
 import { renderDocument } from './render-document.mjs';
 import { runIdentity, identityHash, settingsHash, withRunLock } from './run.mjs';
+import { checkSemanticReview } from './review.mjs';
 import { loadArtifacts, readArtifact, normalizeEol, hashObject, sha256, stableStringify } from './lib/artifacts.mjs';
 
 const nonempty = value => typeof value === 'string' && !!value.trim();
@@ -20,7 +21,7 @@ export function loadRun(directory) {
   const lines = name => parseJSONL(text(name), name);
   const inputRecords = [], inputFiles = [];
   function walk(path, prefix) {
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
+    for (const entry of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
       const name = prefix + '/' + entry.name;
       if (entry.isDirectory()) walk(join(path, entry.name), name);
       else if (entry.name.endsWith('.jsonl')) {
@@ -35,6 +36,7 @@ export function loadRun(directory) {
   return {
     metadata: json('metadata.json'), plan: json('plan.json'), narrative: json('narrative.json'),
     validation: existsSync(join(directory, 'validation.json')) ? json('validation.json') : undefined,
+    semanticReviews: existsSync(join(directory, 'semantic-review.jsonl')) ? lines('semantic-review.jsonl') : [],
     captions: lines('captions.jsonl'), evidence: lines('evidence.jsonl'), timeline: lines('timeline.jsonl'),
     coverage: lines('coverage.jsonl'), mergeMap: lines('merge-map.jsonl'), attempts: lines('ask-attempts.jsonl'),
     documentMap: existsSync(join(directory, 'document-map.jsonl')) ? lines('document-map.jsonl') : [],
@@ -229,7 +231,7 @@ function checkOriginals(data, receipts, errors, directory) {
 
 export function validateData(data, { directory, compareDocument = true } = {}) {
   const errors = [];
-  let raw, assembled;
+  let raw, assembled, formatOkay = false, sourceIntegrity = false;
   checkPlan(data, errors);
   if (Array.isArray(data.plan?.windows)) checkMerge(data, errors);
   try { raw = loadArtifacts(directory, data.evidence); checkOriginals(data, raw.receipts, errors, directory); }
@@ -238,31 +240,43 @@ export function validateData(data, { directory, compareDocument = true } = {}) {
     assembled = renderDocument({ ...data, artifacts: raw?.artifacts ?? new Map() });
     const structural = audit({ ...data, documentMap: assembled.documentMap });
     errors.push(...structural.errors);
+    sourceIntegrity = structural.ok && errors.length === 0;
     const formatted = checkDocument(assembled.document, data.metadata, data.captions, data.evidence);
     errors.push(...formatted.errors);
+    formatOkay = formatted.format_ok;
     if (compareDocument) {
-      if (normalizeEol(data.document) !== normalizeEol(assembled.document)) errors.push('document.md differs from the deterministic assembly of actual narrative and raw evidence');
+      if (normalizeEol(data.document) !== normalizeEol(assembled.document)) {
+        errors.push('document.md differs from the deterministic assembly of actual narrative and raw evidence');
+        const actualFormat = checkDocument(data.document, data.metadata, data.captions, data.evidence);
+        formatOkay = formatOkay && actualFormat.format_ok;
+        errors.push(...actualFormat.errors.map(error => 'Delivered document: ' + error));
+      }
       if (!equal(data.documentMap, assembled.documentMap)) errors.push('document-map.jsonl differs from actual narrative paragraph references');
     }
   } catch (error) { errors.push(error.message); }
-  const sourceComplete = data.metadata.duration_ms !== null && data.coverage.length > 0
+  const sourceComplete = sourceIntegrity && data.metadata.duration_ms !== null && data.coverage.length > 0
     && data.coverage.every(c => c.status === 'collected' && (c.category === 'captions' ? c.mode === 'caption_track' : c.mode === 'continuous'))
     && !data.timeline.some(r => ['gap'].includes(r.type) || ['unverified', 'conflict'].includes(r.verification_status));
   const meaningful = data.timeline.some(isMainEligible) || data.captions.length > 0;
-  // Semantic review is added as a separate, hash-bound gate; never infer it from mappings.
-  const semanticReview = 'pending';
-  const status = meaningful ? 'partial' : 'blocked';
+  let semantic = { status: 'failed', counts: { required: 0, passed: 0 }, errors: [] };
+  try { semantic = checkSemanticReview(data, data.semanticReviews ?? [], raw?.receipts ?? new Map()); errors.push(...semantic.errors); }
+  catch (error) { errors.push('Semantic comparison inputs: ' + error.message); }
+  const semanticReview = semantic.status;
   if (data.validation?.status === 'verified-within-scope' && (!sourceComplete || semanticReview !== 'passed')) errors.push('Completion claim is not supported by actual source coverage and semantic review');
+  const status = meaningful ? (errors.length === 0 && sourceComplete && semanticReview === 'passed' ? 'verified-within-scope' : 'partial') : 'blocked';
   return {
     schema_version: '0.5.0', ok: errors.length === 0, structural_only: true, source_recall: 'unknown',
-    status, reason: meaningful ? '수집한 기록을 보존했으며 원본 범위 또는 의미 검수에 미완료 항목이 있다.' : '의미 있는 원본 기록을 아직 확보하지 못했다.',
-    document_format: errors.length === 0 ? 'passed' : 'failed', source_review: sourceComplete ? 'complete' : 'partial',
-    semantic_review: semanticReview, errors,
+    status, reason: status === 'verified-within-scope' ? '요청 범위의 원본 증적·기록 보존·본문 의미 검수와 통합 검증을 통과했다.'
+      : meaningful ? (errors.length ? '통합 검증 또는 의미 비교에 미완료 항목이 있어 최종 전달할 수 없다.' : '수집한 기록의 보존·의미 검수는 통과했으나 원본 관찰 범위가 불완전하다.')
+        : '의미 있는 원본 기록을 아직 확보하지 못했다.',
+    document_format: formatOkay ? 'passed' : 'failed', source_review: sourceComplete ? 'complete' : 'partial',
+    semantic_review: semanticReview, semantic_counts: semantic.counts, errors,
     counts: { primary_windows: data.plan?.windows?.length ?? 0, ask_submitted: data.attempts.filter(a => a.submitted === true).length,
       input_records: data.inputRecords.length, canonical_records: data.timeline.length, captions: data.captions.length, artifacts: raw?.receipts.size ?? 0 },
     fingerprints: { metadata: hashObject(data.metadata), plan: hashObject(data.plan), timeline: hashObject(data.timeline),
       captions: hashObject(data.captions), evidence: hashObject(data.evidence), coverage: hashObject(data.coverage),
       inputs: hashObject(data.inputRecords), merge_map: hashObject(data.mergeMap),
+      semantic_reviews: hashObject(data.semanticReviews ?? []),
       narrative: hashObject(data.narrative), raw: hashObject(raw ? [...raw.receipts].map(([ref, receipt]) => [ref, receipt.sha256]) : []),
       document: assembled ? sha256(assembled.document) : null },
   };

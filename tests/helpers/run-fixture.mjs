@@ -3,7 +3,19 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runIdentity, identityHash, settingsHash } from '../../skills/ytd/scripts/run.mjs';
-export function runFixture() {
+import { prepareReview, applyReviews } from '../../skills/ytd/scripts/review.mjs';
+import { readFileSync } from 'node:fs';
+
+// These decisions exercise the synthetic unit fixture only. Production review
+// requires an independent reviewer to compare the actual claims and sources.
+export function reviewSyntheticFixture(directory) {
+  const queue = JSON.parse(readFileSync(prepareReview(directory).path));
+  return applyReviews(directory, queue.tasks.map(task => ({ schema_version: '0.5.0', id: task.id, fingerprint: task.fingerprint,
+    verdict: 'pass', reviewer: { id: 'synthetic-test-reviewer', kind: 'ai_agent', independent_of_writer: true },
+    checks: Object.fromEntries(task.required_checks.map(key => [key, true])),
+    reason: 'Synthetic fixture comparison; no claim of actual original-media review.' })));
+}
+export function runFixture({ reviewed = true } = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'ytd-full-gate-test-'));
   const video = 'DEMO0000001', settings = { chunk_ms: 600000, overlap_ms: 120000, coverage_cell_ms: 60000, max_extra_ask_attempts: 2 };
   const metadata = { schema_version: '0.5.0', run_id: 'test-run', video_id: video, duration_ms: 10000, coverage_cell_ms: 60000,
@@ -45,5 +57,6 @@ export function runFixture() {
       writeFileSync(join(directory, name + '.jsonl'), data[key].map(r => JSON.stringify(r)).join('\n') + (data[key].length ? '\n' : ''));
     }
   };
-  save(); return { directory, data, save };
+  save(); if (reviewed) reviewSyntheticFixture(directory);
+  return { directory, data, save };
 }

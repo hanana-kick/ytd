@@ -7,6 +7,7 @@ import { createRun, readRun, importCaptions, startAsk, finishAsk, disableAsk } f
 import { finalizeRun } from '../skills/ytd/scripts/finalize-run.mjs';
 import { validateRun } from '../skills/ytd/scripts/validate-run.mjs';
 import { checkDocument } from '../skills/ytd/scripts/check-document.mjs';
+import { reviewSyntheticFixture } from './helpers/run-fixture.mjs';
 
 const track = { id: 'ko-original', language: 'ko', type: 'manual' };
 const writeJSON = (dir, name, value) => writeFileSync(join(dir, name), JSON.stringify(value, null, 2)+'\n');
@@ -31,6 +32,7 @@ function content(directory) {
     paragraphs:[{ id:'p-1', text:'자막에 기록된 문구는 다음과 같다. '+captions.map(c=>c.text.replace(/\r\n?/g,'\n')).join(' '), timeline_ids:records.map(r=>r.id) }] }]:[] });
 }
 const finalize = directory => {
+  reviewSyntheticFixture(directory);
   const result=finalizeRun(directory);
   assert.equal(result.ok,true,result.errors.join('\n'));
   assert.equal(validateRun(directory).ok,true);

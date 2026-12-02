@@ -27,7 +27,9 @@ function report(result, data) {
   for (const c of data.coverage.filter(c => c.status !== 'collected' || !['continuous', 'caption_track'].includes(c.mode))) {
     out.push(`| ${c.start_ms} | ${c.end_ms} | ${escape(c.category)} | ${escape(c.status)} | ${escape(c.mode)} | ${escape(c.notes)} |`);
   }
-  out.push('', '## Errors', '', ...(result.errors.length ? result.errors.map(e => '- ' + escape(e)) : ['None.']), '',
+  out.push('', '## Semantic comparison', '', ...Object.entries(result.semantic_counts ?? {}).map(([key, value]) => `- ${key}: ${value}`),
+    '', 'Judgments are bound to source artifacts, exact records and paragraphs. Passing checks do not measure source recall.',
+    '', '## Errors', '', ...(result.errors.length ? result.errors.map(e => '- ' + escape(e)) : ['None.']), '',
     '## Reproducibility fingerprints', '', fencedText(JSON.stringify(result.fingerprints, null, 2)), '');
   return out.join('\n');
 }
