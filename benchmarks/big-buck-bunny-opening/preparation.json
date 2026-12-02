@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "big-buck-bunny-opening-sampled-visual-v1",
+  "source_sha256": "f03e635f0d24cdd8b7b482758b16f14eb0cbfa1056c23611a3a72cf3ff039ced",
+  "source_verified": true,
+  "source_file": "big_buck_bunny_1080p_30fps_30s.mp4",
+  "manifest_sha256": "30935ee59a2f4a17e2d44cd4e59515080aae8141cc0e45a719bcf9710350cc53",
+  "frames_extracted": true,
+  "frames": [
+    {
+      "frame_id": "frame-01",
+      "path": "frames/frame-01.png",
+      "time_ms": 5000,
+      "sha256": "0cf024e0bce827412c0f36904c06734bfb4bb988f5c5e5a4076244ae26369ca8",
+      "matches_reference_image": true
+    },
+    {
+      "frame_id": "frame-02",
+      "path": "frames/frame-02.png",
+      "time_ms": 10000,
+      "sha256": "c3131db270d8907e1787f72f103dc1b93979b982d8460f8f7a55c9cc5455fc31",
+      "matches_reference_image": true
+    },
+    {
+      "frame_id": "frame-03",
+      "path": "frames/frame-03.png",
+      "time_ms": 15000,
+      "sha256": "56691e74891ae77e1b9bdc9db11b49d87add5bb7dac8f4045bd86368ac162db8",
+      "matches_reference_image": true
+    },
+    {
+      "frame_id": "frame-04",
+      "path": "frames/frame-04.png",
+      "time_ms": 20000,
+      "sha256": "deab3071a9f46b64f597857d63700b1a12c1aa74cb43b8f364b77250c6dcc9b4",
+      "matches_reference_image": true
+    },
+    {
+      "frame_id": "frame-05",
+      "path": "frames/frame-05.png",
+      "time_ms": 25000,
+      "sha256": "5bbdbe5eeadf81f05429e41375ddf93ad21e425a06406c725f580a80187a27b1",
+      "matches_reference_image": true
+    },
+    {
+      "frame_id": "frame-06",
+      "path": "frames/frame-06.png",
+      "time_ms": 29000,
+      "sha256": "3ab35bd1b0f1d45580ee4b98f8b41ab7110a96381b887b2c2a681e06b0508ece",
+      "matches_reference_image": true
+    }
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "30/1",
+    "start_time": "0.000000",
+    "duration": "30.000000"
+  },
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "reference_images_match": true
+}

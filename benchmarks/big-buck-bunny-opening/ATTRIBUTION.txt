@@ -1,0 +1,7 @@
+(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
+Big Buck Bunny — Blender Foundation
+https://peach.blender.org/
+License: https://creativecommons.org/licenses/by/3.0/
+Changes: Renesas: 30-second H264/30 fps excerpt. This benchmark: six frames decoded at 5, 10, 15, 20, 25 and 29 seconds and scaled to 960 × 540 for observation.
+
+These are six point observations from an existing animated film, not full-video ground truth. Audio, motion and intervals between samples have not been observed. The references were produced by an AI agent and require independent adjudication for measured extraction quality.

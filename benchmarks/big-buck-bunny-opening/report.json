@@ -1,0 +1,1944 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "big-buck-bunny-opening-sampled-visual-v1",
+  "evaluation_scope": "sampled-visual-reference",
+  "source": {
+    "sha256": "f03e635f0d24cdd8b7b482758b16f14eb0cbfa1056c23611a3a72cf3ff039ced",
+    "bytes": 19068285,
+    "file_sha256_verified_this_run": true,
+    "sample_points_ms": [
+      5000,
+      10000,
+      15000,
+      20000,
+      25000,
+      29000
+    ],
+    "reviewed_point_samples": 6,
+    "total_point_samples": 6
+  },
+  "artifact_hashes": {
+    "manifest_sha256": "30935ee59a2f4a17e2d44cd4e59515080aae8141cc0e45a719bcf9710350cc53",
+    "reference_sha256": "c9adf207d4125eb64a2232c6a469cb1548083e0effdfb2de1a00ad9a26841331",
+    "prediction_sha256": "7d1def7e08c79e74b4fb0ad684a78c9cb7f7516b36d5a9b4dae91cf90f875fe9",
+    "adjudication_sha256": "11595fdf2006f90c15543fe2c42cb08a0862c29994fdcd9a677eb0bf5210a131"
+  },
+  "reviewer": {
+    "id": "independent-frame-reviewer",
+    "kind": "ai_agent",
+    "method": "direct_frame_inspection",
+    "independent_of_extractor": true,
+    "notes": "Independently opened and directly inspected all six supplied PNGs, then re-inspected frames 03 and 06 for flower color and butterfly posture. Actual PNG SHA-256 values were recomputed with Node builtins and all matched the source manifest. Raw reference and prediction JSONL bytes were hashed without normalization. Each candidate was considered against the frame at its exact timestamp; reference annotations were not treated as visual authority. Atomicity permits one visible object/group description with identifying color, shape, count, and placement qualifiers, but flags distinct coordinated propositions, separate anatomical components, independent comparisons, scene style versus setting, and independent typography properties. Factual support and atomicity are separate judgments: supported non-atomic candidates can contribute their supported content to a reference match, and each candidate is used for at most one reference. The ambiguous spread-wing qualifier in pred-00087 prevents full factual support, although the butterfly-like graphic itself is visible. Pale pink/lavender flower color terms are treated as overlapping only where direct petal appearance supports both labels. No motion, audio, intent, off-frame events, unseen cavity dimensions, or animal identity inside the dark openings is inferred. This is AI-reviewed sampled visual assessment of six exact points, not a whole-film, continuous-event, all-detail, source-recall, or YouTube Ask validation. The nineteen AI-authored references have not been human-validated."
+  },
+  "counts": {
+    "source_ref_count": 19,
+    "assessed_reference_units": 19,
+    "matched_reference_units": 19,
+    "missed_reference_units": 0,
+    "unassessed_reference_units": 0,
+    "predictions_count": 98,
+    "assessed_claims": 97,
+    "supported_claims": 97,
+    "unsupported_claims": 0,
+    "unassessed_claims": 1,
+    "atomic_claims": 91,
+    "assessed_atomic_claims": 90,
+    "supported_atomic_claims": 90,
+    "unsupported_atomic_claims": 0,
+    "unassessed_atomic_claims": 1,
+    "non_atomic_claims": 7,
+    "extra_confirmed_claims": 74
+  },
+  "metrics": {
+    "sampled_reference_recall": 1,
+    "supported_claim_precision": null,
+    "supported_atomic_claim_precision": null,
+    "unsupported_atomic_claim_rate": null
+  },
+  "assessment_coverage": {
+    "reference_judgments_assessed": 1,
+    "claim_judgments_assessed": 0.9897959183673469,
+    "non_atomic_claim_rate": 0.07142857142857142,
+    "unassessed_atomic_claim_rate": 0.01098901098901099
+  },
+  "by_sample": [
+    {
+      "frame_id": "frame-01",
+      "time_ms": 5000,
+      "counts": {
+        "source_ref_count": 3,
+        "assessed_reference_units": 3,
+        "matched_reference_units": 3,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 11,
+        "assessed_claims": 11,
+        "supported_claims": 11,
+        "unsupported_claims": 0,
+        "unassessed_claims": 0,
+        "atomic_claims": 10,
+        "assessed_atomic_claims": 10,
+        "supported_atomic_claims": 10,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 0,
+        "non_atomic_claims": 1,
+        "extra_confirmed_claims": 8
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": 1,
+        "supported_atomic_claim_precision": 1,
+        "unsupported_atomic_claim_rate": 0
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 1,
+        "non_atomic_claim_rate": 0.09090909090909091,
+        "unassessed_atomic_claim_rate": 0
+      }
+    },
+    {
+      "frame_id": "frame-02",
+      "time_ms": 10000,
+      "counts": {
+        "source_ref_count": 3,
+        "assessed_reference_units": 3,
+        "matched_reference_units": 3,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 17,
+        "assessed_claims": 17,
+        "supported_claims": 17,
+        "unsupported_claims": 0,
+        "unassessed_claims": 0,
+        "atomic_claims": 17,
+        "assessed_atomic_claims": 17,
+        "supported_atomic_claims": 17,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 0,
+        "non_atomic_claims": 0,
+        "extra_confirmed_claims": 13
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": 1,
+        "supported_atomic_claim_precision": 1,
+        "unsupported_atomic_claim_rate": 0
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 1,
+        "non_atomic_claim_rate": 0,
+        "unassessed_atomic_claim_rate": 0
+      }
+    },
+    {
+      "frame_id": "frame-03",
+      "time_ms": 15000,
+      "counts": {
+        "source_ref_count": 5,
+        "assessed_reference_units": 5,
+        "matched_reference_units": 5,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 19,
+        "assessed_claims": 19,
+        "supported_claims": 19,
+        "unsupported_claims": 0,
+        "unassessed_claims": 0,
+        "atomic_claims": 19,
+        "assessed_atomic_claims": 19,
+        "supported_atomic_claims": 19,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 0,
+        "non_atomic_claims": 0,
+        "extra_confirmed_claims": 14
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": 1,
+        "supported_atomic_claim_precision": 1,
+        "unsupported_atomic_claim_rate": 0
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 1,
+        "non_atomic_claim_rate": 0,
+        "unassessed_atomic_claim_rate": 0
+      }
+    },
+    {
+      "frame_id": "frame-04",
+      "time_ms": 20000,
+      "counts": {
+        "source_ref_count": 3,
+        "assessed_reference_units": 3,
+        "matched_reference_units": 3,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 17,
+        "assessed_claims": 17,
+        "supported_claims": 17,
+        "unsupported_claims": 0,
+        "unassessed_claims": 0,
+        "atomic_claims": 13,
+        "assessed_atomic_claims": 13,
+        "supported_atomic_claims": 13,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 0,
+        "non_atomic_claims": 4,
+        "extra_confirmed_claims": 12
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": 1,
+        "supported_atomic_claim_precision": 1,
+        "unsupported_atomic_claim_rate": 0
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 1,
+        "non_atomic_claim_rate": 0.23529411764705882,
+        "unassessed_atomic_claim_rate": 0
+      }
+    },
+    {
+      "frame_id": "frame-05",
+      "time_ms": 25000,
+      "counts": {
+        "source_ref_count": 4,
+        "assessed_reference_units": 4,
+        "matched_reference_units": 4,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 17,
+        "assessed_claims": 17,
+        "supported_claims": 17,
+        "unsupported_claims": 0,
+        "unassessed_claims": 0,
+        "atomic_claims": 16,
+        "assessed_atomic_claims": 16,
+        "supported_atomic_claims": 16,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 0,
+        "non_atomic_claims": 1,
+        "extra_confirmed_claims": 13
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": 1,
+        "supported_atomic_claim_precision": 1,
+        "unsupported_atomic_claim_rate": 0
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 1,
+        "non_atomic_claim_rate": 0.058823529411764705,
+        "unassessed_atomic_claim_rate": 0
+      }
+    },
+    {
+      "frame_id": "frame-06",
+      "time_ms": 29000,
+      "counts": {
+        "source_ref_count": 1,
+        "assessed_reference_units": 1,
+        "matched_reference_units": 1,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 17,
+        "assessed_claims": 16,
+        "supported_claims": 16,
+        "unsupported_claims": 0,
+        "unassessed_claims": 1,
+        "atomic_claims": 16,
+        "assessed_atomic_claims": 15,
+        "supported_atomic_claims": 15,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 1,
+        "non_atomic_claims": 1,
+        "extra_confirmed_claims": 14
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": null,
+        "supported_atomic_claim_precision": null,
+        "unsupported_atomic_claim_rate": null
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 0.9411764705882353,
+        "non_atomic_claim_rate": 0.058823529411764705,
+        "unassessed_atomic_claim_rate": 0.0625
+      }
+    }
+  ],
+  "by_modality": [
+    {
+      "modality": "visual",
+      "counts": {
+        "source_ref_count": 18,
+        "assessed_reference_units": 18,
+        "matched_reference_units": 18,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 96,
+        "assessed_claims": 95,
+        "supported_claims": 95,
+        "unsupported_claims": 0,
+        "unassessed_claims": 1,
+        "atomic_claims": 89,
+        "assessed_atomic_claims": 88,
+        "supported_atomic_claims": 88,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 1,
+        "non_atomic_claims": 7,
+        "extra_confirmed_claims": 74
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": null,
+        "supported_atomic_claim_precision": null,
+        "unsupported_atomic_claim_rate": null
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 0.9895833333333334,
+        "non_atomic_claim_rate": 0.07291666666666667,
+        "unassessed_atomic_claim_rate": 0.011235955056179775
+      }
+    },
+    {
+      "modality": "on_screen_text",
+      "counts": {
+        "source_ref_count": 1,
+        "assessed_reference_units": 1,
+        "matched_reference_units": 1,
+        "missed_reference_units": 0,
+        "unassessed_reference_units": 0,
+        "predictions_count": 2,
+        "assessed_claims": 2,
+        "supported_claims": 2,
+        "unsupported_claims": 0,
+        "unassessed_claims": 0,
+        "atomic_claims": 2,
+        "assessed_atomic_claims": 2,
+        "supported_atomic_claims": 2,
+        "unsupported_atomic_claims": 0,
+        "unassessed_atomic_claims": 0,
+        "non_atomic_claims": 0,
+        "extra_confirmed_claims": 0
+      },
+      "metrics": {
+        "sampled_reference_recall": 1,
+        "supported_claim_precision": 1,
+        "supported_atomic_claim_precision": 1,
+        "unsupported_atomic_claim_rate": 0
+      },
+      "assessment_coverage": {
+        "reference_judgments_assessed": 1,
+        "claim_judgments_assessed": 1,
+        "non_atomic_claim_rate": 0,
+        "unassessed_atomic_claim_rate": 0
+      }
+    }
+  ],
+  "details": {
+    "matched_references": [
+      {
+        "id": "ref-001",
+        "frame_id": "frame-01",
+        "start_ms": 5000,
+        "end_ms": 5000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "Pink clouds occupy most of the sky.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-001",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00002"
+          ],
+          "reason": "The dominant pink cloud mass is directly visible; pred-00002 describes the same cloud coverage at the same sample point."
+        }
+      },
+      {
+        "id": "ref-002",
+        "frame_id": "frame-01",
+        "start_ms": 5000,
+        "end_ms": 5000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "Blue-green distant hills are visible along the lower-left horizon.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-002",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00005"
+          ],
+          "reason": "The blue-green distant ridge layers are visible along the lower-left horizon and are captured by pred-00005."
+        }
+      },
+      {
+        "id": "ref-003",
+        "frame_id": "frame-01",
+        "start_ms": 5000,
+        "end_ms": 5000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A tall conifer-shaped tree is visible right of center.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-003",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00008"
+          ],
+          "reason": "The tall conifer to the right of center is directly visible and identified by pred-00008."
+        }
+      },
+      {
+        "id": "ref-004",
+        "frame_id": "frame-02",
+        "start_ms": 10000,
+        "end_ms": 10000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "Small pink flowers are scattered through the foreground grass.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-004",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00021"
+          ],
+          "reason": "The scattered small pink foreground flowers are directly visible and described by pred-00021."
+        }
+      },
+      {
+        "id": "ref-005",
+        "frame_id": "frame-02",
+        "start_ms": 10000,
+        "end_ms": 10000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "Several pale rocks are visible in the lower-left and lower-middle foreground.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-005",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00024",
+            "pred-00025"
+          ],
+          "reason": "Pred-00024 identifies the pale left foreground boulder, and pred-00025 identifies the two pale lower-middle rocks. Together they cover the reference rock group and both locations."
+        }
+      },
+      {
+        "id": "ref-006",
+        "frame_id": "frame-02",
+        "start_ms": 10000,
+        "end_ms": 10000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "White flowers with yellow centers are visible at the lower right.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-006",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00022"
+          ],
+          "reason": "Pred-00022 identifies the visibly white flowers with yellow centers in the lower right."
+        }
+      },
+      {
+        "id": "ref-007",
+        "frame_id": "frame-03",
+        "start_ms": 15000,
+        "end_ms": 15000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A narrow stream crosses the image diagonally from the upper area toward the lower right.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-007",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00029"
+          ],
+          "reason": "The visible stream course runs diagonally from the upper region toward the lower right and is described by pred-00029 without attributing motion."
+        }
+      },
+      {
+        "id": "ref-008",
+        "frame_id": "frame-03",
+        "start_ms": 15000,
+        "end_ms": 15000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "Brown cattail seed heads stand beside the stream in the lower-right foreground.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-008",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00035"
+          ],
+          "reason": "The brown cylindrical cattail seed heads in the lower-right foreground are directly visible and described by pred-00035."
+        }
+      },
+      {
+        "id": "ref-009",
+        "frame_id": "frame-03",
+        "start_ms": 15000,
+        "end_ms": 15000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "Round green lily pads are visible on the right side of the stream.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-009",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00037"
+          ],
+          "reason": "Pred-00037 identifies the rounded lily pads on the right side of the stream; their visible olive-green/yellow-green appearance supports the reference green description."
+        }
+      },
+      {
+        "id": "ref-010",
+        "frame_id": "frame-03",
+        "start_ms": 15000,
+        "end_ms": 15000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A pink flower is visible beside the lily pads on the right.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-010",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00038"
+          ],
+          "reason": "The same pale pink-lavender flower is visible among the right-side lily pads. The reference pink and candidate light-purple terms overlap the directly observed petal hue; the visible referent, location, and flower presence match."
+        }
+      },
+      {
+        "id": "ref-011",
+        "frame_id": "frame-03",
+        "start_ms": 15000,
+        "end_ms": 15000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "White flowers with yellow centers grow along the left bank.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-011",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00042"
+          ],
+          "reason": "Pred-00042 explicitly includes the white flowers with yellow centers clustered on the left bank, which are directly visible."
+        }
+      },
+      {
+        "id": "ref-012",
+        "frame_id": "frame-04",
+        "start_ms": 20000,
+        "end_ms": 20000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A purple-gray bird stands on a tree branch.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-012",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00048",
+            "pred-00049"
+          ],
+          "reason": "Pred-00048 captures the purple-gray bird appearance, and pred-00049 captures its placement on the branch; both refer to the same directly visible bird at 20000 ms."
+        }
+      },
+      {
+        "id": "ref-013",
+        "frame_id": "frame-04",
+        "start_ms": 20000,
+        "end_ms": 20000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "The bird has an open yellow beak.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-013",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00053",
+            "pred-00054"
+          ],
+          "reason": "Pred-00053 supplies the visible yellow-orange beak color, and pred-00054 supplies the visible open-beak state. The latter is supported but separately flagged non-atomic because it also describes the mouth interior."
+        }
+      },
+      {
+        "id": "ref-014",
+        "frame_id": "frame-04",
+        "start_ms": 20000,
+        "end_ms": 20000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "The bird has both wings extended out to its sides.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-014",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00051"
+          ],
+          "reason": "The bird has both wings extended sideways in the sampled pose, as stated by pred-00051."
+        }
+      },
+      {
+        "id": "ref-015",
+        "frame_id": "frame-05",
+        "start_ms": 25000,
+        "end_ms": 25000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A large tree stands on a grassy mound.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-015",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00065"
+          ],
+          "reason": "The large tree on the central grassy mound is directly visible and described by pred-00065."
+        }
+      },
+      {
+        "id": "ref-016",
+        "frame_id": "frame-05",
+        "start_ms": 25000,
+        "end_ms": 25000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "The tree roots are exposed across the front of the mound.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-016",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00067"
+          ],
+          "reason": "The exposed roots crossing the mound surface are directly visible and described by pred-00067."
+        }
+      },
+      {
+        "id": "ref-017",
+        "frame_id": "frame-05",
+        "start_ms": 25000,
+        "end_ms": 25000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A dark rounded opening is visible at the base of the mound.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-017",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00068"
+          ],
+          "reason": "The rounded dark opening at the base of the mound is directly visible and described by pred-00068."
+        }
+      },
+      {
+        "id": "ref-018",
+        "frame_id": "frame-05",
+        "start_ms": 25000,
+        "end_ms": 25000,
+        "modality": "visual",
+        "assertion_kind": "static_visual",
+        "claim": "A narrow brown path extends from the opening toward the foreground.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-018",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00070"
+          ],
+          "reason": "The narrow brown path leading from the opening into the foreground is directly visible and described by pred-00070."
+        }
+      },
+      {
+        "id": "ref-019",
+        "frame_id": "frame-06",
+        "start_ms": 29000,
+        "end_ms": 29000,
+        "modality": "on_screen_text",
+        "assertion_kind": "on_screen_text",
+        "claim": "The overlaid title reads “Big Buck BUNNY”, with “Big Buck” above “BUNNY”.",
+        "observation_basis": "direct inspection of the decoded source frame",
+        "judgment": {
+          "reference_id": "ref-019",
+          "status": "matched",
+          "prediction_ids": [
+            "pred-00085",
+            "pred-00086"
+          ],
+          "reason": "The two directly legible title lines are Big Buck above BUNNY. Pred-00085 and pred-00086 jointly reproduce the text and line order; both are on_screen_text predictions from 29000 ms."
+        }
+      }
+    ],
+    "missed_references": [],
+    "unassessed_references": [],
+    "unsupported_claims": [],
+    "unassessed_claims": [
+      {
+        "id": "pred-00087",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "제목 오른쪽 부분에 날개를 펼친 나비 모양의 어두운 실루엣이 겹쳐 있다.",
+        "judgment": {
+          "prediction_id": "pred-00087",
+          "status": "unassessed",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A dark butterfly-like graphic overlaps the right portion of the title, but its oblique/profile silhouette does not establish a spread-wing posture confidently at this sample resolution. Presence and placement are supported; the complete assertion is withheld because the wing-posture qualifier is ambiguous."
+        }
+      }
+    ],
+    "non_atomic_claims": [
+      {
+        "id": "pred-00001",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "장면은 입체 애니메이션 형태의 야외 풍경이다.",
+        "judgment": {
+          "prediction_id": "pred-00001",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": false,
+          "reason": "The stylized shading and modeled vegetation support a three-dimensional-animation appearance, and the scene is visibly an outdoor landscape. Rendering style and outdoor setting are two independently checkable scene-level classifications."
+        }
+      },
+      {
+        "id": "pred-00054",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새의 부리는 크게 벌어져 있고 입 안은 어둡다.",
+        "judgment": {
+          "prediction_id": "pred-00054",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The beak is widely open, and the mouth interior is dark. These are two distinct visible states, so the compound sentence is factually supported but not atomic."
+        }
+      },
+      {
+        "id": "pred-00055",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새의 두 눈은 서로 다른 크기와 모양으로 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00055",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The two eyes differ in apparent size and in contour. Size asymmetry and shape asymmetry are independently checkable comparisons bundled in one prediction."
+        }
+      },
+      {
+        "id": "pred-00056",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "화면 왼쪽에 있는 새의 눈에는 붉은빛 홍채와 검은 눈동자가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00056",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The eye on the left side of the image has a reddish iris and a black pupil. The colors of two distinct anatomical components are separate facts."
+        }
+      },
+      {
+        "id": "pred-00057",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "화면 오른쪽에 있는 새의 눈은 크게 부풀어 보이며 밝은 크림색 부분이 두드러진다.",
+        "judgment": {
+          "prediction_id": "pred-00057",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The eye on the right appears enlarged/bulging, and its bright cream area is prominent. The shape/size observation and color observation are separate facts."
+        }
+      },
+      {
+        "id": "pred-00078",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "나무줄기와 둔덕의 왼쪽 면에는 밝은 빛이 비쳐 있다.",
+        "judgment": {
+          "prediction_id": "pred-00078",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": false,
+          "reason": "Bright light falls on the left-facing part of the trunk and on the left side of the mound. Illumination of two different objects is bundled in one prediction."
+        }
+      },
+      {
+        "id": "pred-00084",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "제목은 굵은 글자로 두 줄에 배치되어 있다.",
+        "judgment": {
+          "prediction_id": "pred-00084",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": false,
+          "reason": "The title has bold/heavy lettering and is arranged on two lines. Text weight and line layout are independently checkable typographic properties."
+        }
+      }
+    ],
+    "extra_confirmed_claims": [
+      {
+        "id": "pred-00001",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "장면은 입체 애니메이션 형태의 야외 풍경이다.",
+        "judgment": {
+          "prediction_id": "pred-00001",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": false,
+          "reason": "The stylized shading and modeled vegetation support a three-dimensional-animation appearance, and the scene is visibly an outdoor landscape. Rendering style and outdoor setting are two independently checkable scene-level classifications."
+        }
+      },
+      {
+        "id": "pred-00003",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "하늘의 오른쪽 위 부분은 밝은 크림색에 가깝다.",
+        "judgment": {
+          "prediction_id": "pred-00003",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "The open sky in the upper-right portion of frame-01 is visibly pale cream."
+        }
+      },
+      {
+        "id": "pred-00004",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "하늘의 왼쪽 위 모서리에는 옅은 푸른색 영역이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00004",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "A pale blue sky patch is visible in the upper-left corner above the pink cloud edge."
+        }
+      },
+      {
+        "id": "pred-00006",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "화면 왼쪽 아래 가장자리에 밝은 초록색 들판이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00006",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "A narrow bright green field strip is visible at the lower-left edge of frame-01."
+        }
+      },
+      {
+        "id": "pred-00007",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "먼 들판의 경계를 따라 작고 짙은 나무 실루엣이 이어져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00007",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "Small dark tree silhouettes form an uneven line along the far edge of the field."
+        }
+      },
+      {
+        "id": "pred-00009",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "화면 중앙 부근의 나뭇잎 뒤로 더 작은 침엽수의 꼭대기가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00009",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "The tip of a smaller conifer is visible near the center, behind the nearer rounded leafy canopy."
+        }
+      },
+      {
+        "id": "pred-00010",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "아래쪽 중앙부터 오른쪽까지 밝은 초록색의 둥근 수관이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00010",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "Bright green rounded leafy crowns occupy the lower middle and continue into the trees on the right."
+        }
+      },
+      {
+        "id": "pred-00011",
+        "time_ms": 5000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 가장자리는 작은 잎이 빽빽한 나무 수관으로 채워져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00011",
+          "status": "supported",
+          "frame_ids": [
+            "frame-01"
+          ],
+          "atomic": true,
+          "reason": "Dense small leaves in the nearer broadleaf canopy fill the right edge of the frame."
+        }
+      },
+      {
+        "id": "pred-00012",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "초록색의 완만한 풀밭이 화면 아래쪽에 넓게 펼쳐져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00012",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A broad green grassy slope occupies the lower portion of frame-02."
+        }
+      },
+      {
+        "id": "pred-00013",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "옅은 분홍색 구름이 하늘의 왼쪽 부분을 채운다.",
+        "judgment": {
+          "prediction_id": "pred-00013",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "Pale pink cloud masses occupy the visible sky on the left."
+        }
+      },
+      {
+        "id": "pred-00014",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 먼 배경에 푸른색 산등성이가 여러 겹으로 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00014",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "At least two distinguishable blue-toned ridge layers are visible in the distant left background."
+        }
+      },
+      {
+        "id": "pred-00015",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "먼 들판의 지평선 부근에 짙은 초록색 나무들이 줄지어 있다.",
+        "judgment": {
+          "prediction_id": "pred-00015",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A dark green line of tree silhouettes is visible near the distant field horizon."
+        }
+      },
+      {
+        "id": "pred-00016",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "화면 중앙보다 오른쪽에 키가 큰 원뿔 모양 침엽수가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00016",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "The tall conical conifer stands to the right of center."
+        }
+      },
+      {
+        "id": "pred-00017",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "큰 침엽수의 왼쪽 뒤편에 더 작은 침엽수 꼭대기가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00017",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A smaller conifer top is visible behind and to the left of the large conifer."
+        }
+      },
+      {
+        "id": "pred-00018",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 가장자리의 활엽수 아래로 갈색 줄기가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00018",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A brown trunk is exposed beneath the broadleaf canopy near the right edge."
+        }
+      },
+      {
+        "id": "pred-00019",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "중앙 배경에 둥근 형태의 빽빽한 초록색 수관이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00019",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A dense rounded green leafy crown is visible in the central background."
+        }
+      },
+      {
+        "id": "pred-00020",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "앞쪽 풀밭에 길고 가느다란 풀잎이 촘촘하게 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00020",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "Individual long narrow grass blades are densely visible in the foreground."
+        }
+      },
+      {
+        "id": "pred-00023",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 아래 가장자리 가까이에도 흰 꽃이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00023",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A small white flower is visible close to the lower-left edge."
+        }
+      },
+      {
+        "id": "pred-00026",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 중간 거리의 들판에 둥근 노란빛 초록색 수관을 가진 작은 나무가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00026",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A small tree with a rounded yellow-green crown is visible in the left middle distance."
+        }
+      },
+      {
+        "id": "pred-00027",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "그 작은 둥근 나무보다 왼쪽 먼 곳에는 가늘고 키가 작은 노란빛 나무가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00027",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A smaller slender yellowish tree is visible farther left and beyond the small rounded tree."
+        }
+      },
+      {
+        "id": "pred-00028",
+        "time_ms": 10000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 풀밭 일부에는 넓은 그늘이 드리워져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00028",
+          "status": "supported",
+          "frame_ids": [
+            "frame-02"
+          ],
+          "atomic": true,
+          "reason": "A broad darker shadow band covers part of the grassy area on the right."
+        }
+      },
+      {
+        "id": "pred-00030",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "개울의 물 표면은 분홍색과 연보라색을 띤다.",
+        "judgment": {
+          "prediction_id": "pred-00030",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "The stream surface visibly has pink and pale lavender tones."
+        }
+      },
+      {
+        "id": "pred-00031",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "물 표면 여러 곳에 밝은 흰색 반사 무늬가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00031",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Bright white reflection patches are visible at several positions on the water surface."
+        }
+      },
+      {
+        "id": "pred-00032",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "개울 위쪽 부분의 물 아래에 둥근 돌 형태들이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00032",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Rounded stone-like outlines are visible through the water in the upper portion of the stream."
+        }
+      },
+      {
+        "id": "pred-00033",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "개울 양쪽 둑은 촘촘한 초록색 풀로 덮여 있다.",
+        "judgment": {
+          "prediction_id": "pred-00033",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Dense grass covers the visible banks on both sides of the stream."
+        }
+      },
+      {
+        "id": "pred-00034",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "화면 중앙보다 오른쪽의 물속에 크고 둥근 연회색 바위가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00034",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "A large rounded pale gray rock protrudes from the stream to the right of center."
+        }
+      },
+      {
+        "id": "pred-00036",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "전경의 부들 모양 식물 아래로 길고 넓은 초록색 잎들이 뻗어 있다.",
+        "judgment": {
+          "prediction_id": "pred-00036",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Long broad green leaves extend beneath and around the foreground cattail-like seed heads."
+        }
+      },
+      {
+        "id": "pred-00039",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "화면 오른쪽 아래 가장자리에 연분홍색 또는 연보라색 꽃 일부가 잘려 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00039",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "A second pale pink-lavender flower is visibly cropped by the bottom edge near the lower right. The disjunctive pale-color description remains within the visible hue range."
+        }
+      },
+      {
+        "id": "pred-00040",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 둑에는 매끈한 청회색 돌들이 모여 있다.",
+        "judgment": {
+          "prediction_id": "pred-00040",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Several smooth blue-gray stones cluster along the right bank."
+        }
+      },
+      {
+        "id": "pred-00041",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 돌 옆에는 흰 점이 있는 작은 붉은 버섯 모양 물체가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00041",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "A small red cap-like object with pale speckles is visible beside the right-bank stones. Its mushroom-like appearance is supported without requiring a biological identification."
+        }
+      },
+      {
+        "id": "pred-00043",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 중앙의 풀밭에는 노란 중심을 가진 연보라색 꽃 한 송이가 두드러지게 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00043",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "One prominent pale lavender flower with a yellow center stands in the left central grassy area."
+        }
+      },
+      {
+        "id": "pred-00044",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 풀밭 여러 곳에 작은 보라색 꽃들이 모여 있다.",
+        "judgment": {
+          "prediction_id": "pred-00044",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Small purple flowers occur in multiple clusters in the grass on the left."
+        }
+      },
+      {
+        "id": "pred-00045",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 위 개울 가장자리 부근에 둥근 청보라색 바위가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00045",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "A rounded blue-purple rock sits beside the upper-left stream edge."
+        }
+      },
+      {
+        "id": "pred-00046",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "아래쪽 중앙의 긴 잎 사이에 노란 중심을 가진 흰 꽃이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00046",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "A white flower with a yellow center is visible among long green leaves below the center of the frame."
+        }
+      },
+      {
+        "id": "pred-00047",
+        "time_ms": 15000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 아래 전경에 가느다란 갈색 풀줄기들이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00047",
+          "status": "supported",
+          "frame_ids": [
+            "frame-03"
+          ],
+          "atomic": true,
+          "reason": "Thin brown grass stems are visible in the lower-left foreground."
+        }
+      },
+      {
+        "id": "pred-00050",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "화면 왼쪽 가장자리에 굵은 나무줄기가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00050",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "A thick tree trunk is visible along the left edge."
+        }
+      },
+      {
+        "id": "pred-00052",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새의 양쪽 날개 바깥쪽 윤곽 일부가 흐리게 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00052",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "Parts of the outer contours of both wings are visibly blurred. No cause of the blur is asserted or inferred."
+        }
+      },
+      {
+        "id": "pred-00055",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새의 두 눈은 서로 다른 크기와 모양으로 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00055",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The two eyes differ in apparent size and in contour. Size asymmetry and shape asymmetry are independently checkable comparisons bundled in one prediction."
+        }
+      },
+      {
+        "id": "pred-00056",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "화면 왼쪽에 있는 새의 눈에는 붉은빛 홍채와 검은 눈동자가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00056",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The eye on the left side of the image has a reddish iris and a black pupil. The colors of two distinct anatomical components are separate facts."
+        }
+      },
+      {
+        "id": "pred-00057",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "화면 오른쪽에 있는 새의 눈은 크게 부풀어 보이며 밝은 크림색 부분이 두드러진다.",
+        "judgment": {
+          "prediction_id": "pred-00057",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": false,
+          "reason": "The eye on the right appears enlarged/bulging, and its bright cream area is prominent. The shape/size observation and color observation are separate facts."
+        }
+      },
+      {
+        "id": "pred-00058",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새의 주황색 발 두 개가 가지 위에 놓여 있다.",
+        "judgment": {
+          "prediction_id": "pred-00058",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "Two orange feet are visibly placed on the branch."
+        }
+      },
+      {
+        "id": "pred-00059",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새 몸통의 왼쪽 뒤로 짧은 꼬리깃 일부가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00059",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "A short group of tail feathers peeks out behind the left side of the body."
+        }
+      },
+      {
+        "id": "pred-00060",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "새 뒤쪽의 가는 나뭇가지가 오른쪽 위 방향으로 길게 뻗어 있다.",
+        "judgment": {
+          "prediction_id": "pred-00060",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "A thinner branch behind the bird extends diagonally upward toward the right."
+        }
+      },
+      {
+        "id": "pred-00061",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "배경 하늘은 푸른색과 연보라색을 띤다.",
+        "judgment": {
+          "prediction_id": "pred-00061",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "The background sky is visibly blue to pale lavender."
+        }
+      },
+      {
+        "id": "pred-00062",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 아래 하늘에 밝은 복숭아색 구름이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00062",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "Bright peach-colored clouds are visible in the lower-right sky."
+        }
+      },
+      {
+        "id": "pred-00063",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "화면 아래쪽 배경에 초점이 흐린 초록색 나무들이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00063",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "Out-of-focus green trees are visible across the lower background."
+        }
+      },
+      {
+        "id": "pred-00064",
+        "time_ms": 20000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 위 전경에 초점이 흐린 밝은 초록색 잎들이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00064",
+          "status": "supported",
+          "frame_ids": [
+            "frame-04"
+          ],
+          "atomic": true,
+          "reason": "Blurred bright green leaves appear in the upper-left foreground."
+        }
+      },
+      {
+        "id": "pred-00066",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "큰 나무의 굵은 갈색 줄기는 비틀린 형태로 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00066",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "The thick brown trunk has a visibly curving, twisted-looking form. The claim describes appearance rather than asserting a growth history."
+        }
+      },
+      {
+        "id": "pred-00069",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "굴 안쪽에 어두운 회색의 둥근 형태가 일부 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00069",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "Part of a dark gray rounded form is visible inside the opening. The prediction does not assign an animal identity to that ambiguous form."
+        }
+      },
+      {
+        "id": "pred-00071",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "굴 입구의 왼쪽 옆에 회색 돌들이 모여 있다.",
+        "judgment": {
+          "prediction_id": "pred-00071",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "A small group of gray stones is visible immediately to the left of the opening."
+        }
+      },
+      {
+        "id": "pred-00072",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "둔덕 왼쪽 아래에 넓고 납작한 회갈색 바위가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00072",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "A broad flattened gray-brown boulder lies at the lower-left side of the mound."
+        }
+      },
+      {
+        "id": "pred-00073",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "화면 오른쪽 가장자리에 큰 회색의 각진 바위가 일부 잘려 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00073",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "A large angular gray rock is partially cut off by the right image edge."
+        }
+      },
+      {
+        "id": "pred-00074",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "풀밭 곳곳에 작은 분홍색과 보라색 꽃들이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00074",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "Small pink and purple flowers are scattered in the grass."
+        }
+      },
+      {
+        "id": "pred-00075",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "화면 오른쪽 아래 전경의 풀밭은 밝은 노란빛 초록색이다.",
+        "judgment": {
+          "prediction_id": "pred-00075",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "The lower-right foreground grass is brightly lit yellow-green."
+        }
+      },
+      {
+        "id": "pred-00076",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "왼쪽 전경 풀밭에는 짙은 그늘이 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00076",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "Darker shaded grass is visible in the left foreground, contrasting with the brightly lit lower-right area."
+        }
+      },
+      {
+        "id": "pred-00077",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "뒤쪽은 빽빽한 초록색 숲으로 둘러싸여 있다.",
+        "judgment": {
+          "prediction_id": "pred-00077",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "The visible background is densely filled with green woodland. This is limited to the shown backdrop, not an assertion of complete enclosure beyond the frame."
+        }
+      },
+      {
+        "id": "pred-00078",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "나무줄기와 둔덕의 왼쪽 면에는 밝은 빛이 비쳐 있다.",
+        "judgment": {
+          "prediction_id": "pred-00078",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": false,
+          "reason": "Bright light falls on the left-facing part of the trunk and on the left side of the mound. Illumination of two different objects is bundled in one prediction."
+        }
+      },
+      {
+        "id": "pred-00079",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "둔덕 오른쪽 뒤편에 푸른빛이 도는 낮은 식물 무리가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00079",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "A low cluster of blue-toned plants is visible behind the right side of the mound."
+        }
+      },
+      {
+        "id": "pred-00080",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "큰 나무의 잎이 무성한 수관이 화면 위쪽 중앙을 채운다.",
+        "judgment": {
+          "prediction_id": "pred-00080",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "The large tree leafy canopy fills the upper central part of the image."
+        }
+      },
+      {
+        "id": "pred-00081",
+        "time_ms": 25000,
+        "assertion_kind": "static_visual",
+        "content": "화면 중앙의 나무 앞에 매우 옅고 반투명한 큰 글자 형태가 겹쳐 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00081",
+          "status": "supported",
+          "frame_ids": [
+            "frame-05"
+          ],
+          "atomic": true,
+          "reason": "Very faint large translucent letter shapes are visible over the central tree. Their presence can be checked in this single frame; no temporal fade-in is claimed."
+        }
+      },
+      {
+        "id": "pred-00082",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "화면 중앙의 초록색 둔덕 위에 큰 나무가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00082",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A large tree stands on the central green mound in frame-06."
+        }
+      },
+      {
+        "id": "pred-00083",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "큰 흰색 제목이 화면 중앙에서 나무줄기 일부를 가린다.",
+        "judgment": {
+          "prediction_id": "pred-00083",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "The large white title occupies the center and partly obscures the tree trunk behind it."
+        }
+      },
+      {
+        "id": "pred-00084",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "제목은 굵은 글자로 두 줄에 배치되어 있다.",
+        "judgment": {
+          "prediction_id": "pred-00084",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": false,
+          "reason": "The title has bold/heavy lettering and is arranged on two lines. Text weight and line layout are independently checkable typographic properties."
+        }
+      },
+      {
+        "id": "pred-00088",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "제목 아래쪽의 둔덕 밑에 둥글고 검게 보이는 굴 입구가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00088",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A rounded very dark opening is visible beneath the title at the base of the mound."
+        }
+      },
+      {
+        "id": "pred-00089",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "굴 내부에 짙은 회색의 둥근 형태 일부가 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00089",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "Part of a dark gray rounded form remains visible inside the opening; no identity or action is inferred."
+        }
+      },
+      {
+        "id": "pred-00090",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "굴 입구에서 앞쪽으로 짧은 갈색 흙길이 이어져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00090",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A short brown dirt path extends from the opening toward the foreground."
+        }
+      },
+      {
+        "id": "pred-00091",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "나무의 드러난 뿌리가 굴 입구 위와 주변에 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00091",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "Exposed roots are visible above and around the opening."
+        }
+      },
+      {
+        "id": "pred-00092",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "굴 입구 왼쪽에 회색 돌들이 있다.",
+        "judgment": {
+          "prediction_id": "pred-00092",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "Gray stones are visible immediately to the left of the opening."
+        }
+      },
+      {
+        "id": "pred-00093",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "둔덕 왼쪽 아래에 크고 납작한 회갈색 바위가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00093",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A large flattened gray-brown rock lies at the lower-left side of the mound."
+        }
+      },
+      {
+        "id": "pred-00094",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 가장자리에 큰 각진 회색 바위가 일부 보인다.",
+        "judgment": {
+          "prediction_id": "pred-00094",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A large angular gray rock is partly visible at the right edge."
+        }
+      },
+      {
+        "id": "pred-00095",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "앞쪽 초록색 풀밭에 작은 분홍색과 보라색 꽃들이 흩어져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00095",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "Small pink and purple flowers are scattered across the foreground green grass."
+        }
+      },
+      {
+        "id": "pred-00096",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "둔덕 오른쪽 뒤편에 푸른빛을 띤 낮은 식물 무리가 있다.",
+        "judgment": {
+          "prediction_id": "pred-00096",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "A low blue-toned plant cluster is visible behind the right side of the mound."
+        }
+      },
+      {
+        "id": "pred-00097",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "배경은 초록색 잎이 빽빽한 나무들로 채워져 있다.",
+        "judgment": {
+          "prediction_id": "pred-00097",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "Dense green-leaved trees fill the visible background."
+        }
+      },
+      {
+        "id": "pred-00098",
+        "time_ms": 29000,
+        "assertion_kind": "static_visual",
+        "content": "오른쪽 아래 전경 풀밭은 밝은 노란빛 초록색을 띤다.",
+        "judgment": {
+          "prediction_id": "pred-00098",
+          "status": "supported",
+          "frame_ids": [
+            "frame-06"
+          ],
+          "atomic": true,
+          "reason": "The lower-right foreground grass is visibly bright yellow-green."
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Recall uses only the annotated information units at the sampled source points; it is not whole-video recall.",
+    "Frame samples do not establish motion, speech, sound or coverage between samples.",
+    "The evaluator validates and counts explicit judgments; it does not inspect media, infer semantic matches or certify reviewer independence.",
+    "References and this trial are AI-reviewed, not human-validated ground truth. A second reviewer can revise the retained judgments.",
+    "Extra confirmed claims are supported candidate claims outside the annotated set, not proof that all additional source information was extracted.",
+    "Candidate-claim precision includes compound claims only when all their assertions are supported; atomic-claim metrics exclude every atomic:false claim and are separately denominated.",
+    "A metric is null when its denominator is zero or any relevant judgment is unassessed; counts and assessment coverage remain visible."
+  ]
+}

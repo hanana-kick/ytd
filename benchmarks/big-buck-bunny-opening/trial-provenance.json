@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "trial_id": "independent-frame-description-2026-12-02",
+  "dataset_id": "big-buck-bunny-opening-sampled-visual-v1",
+  "performed_on": "2026-12-02",
+  "trial_kind": "independent frame-description baseline on real media samples",
+  "source_sha256": "f03e635f0d24cdd8b7b482758b16f14eb0cbfa1056c23611a3a72cf3ff039ced",
+  "reference_sha256": "c9adf207d4125eb64a2232c6a469cb1548083e0effdfb2de1a00ad9a26841331",
+  "prediction_sha256": "7d1def7e08c79e74b4fb0ad684a78c9cb7f7516b36d5a9b4dae91cf90f875fe9",
+  "annotation": {
+    "annotator": "benchmark_prepare agent",
+    "method": "Direct view_image inspection of all six source PNGs before independent extraction.",
+    "human_validated": false,
+    "annotation_scope": "19 selected information units; not an exhaustive annotation of six frames or the full video."
+  },
+  "extraction": {
+    "agent": "video_extract",
+    "session": "fresh subagent with no inherited conversation history",
+    "model_label": "GPT-6 Astra Pro (parent-reported inherited label)",
+    "backend_version": null,
+    "seed": null,
+    "prompt": "Use the six local video frames listed here to write a chronological record of visible information. Open each with view_image before describing it. Frames: /tmp/ytd-benchmark-prepare.sD8TjB/frames/frame-01.png at 5000 ms; frame-02.png at 10000; frame-03.png at 15000; frame-04.png at 20000; frame-05.png at 25000; frame-06.png at 29000. Do not read any other files in that directory. Preserve minor visible details and readable on-screen text; separate each independently checkable fact. A point image cannot establish motion or sound. Output JSONL rows {id:'pred-00001',time_ms:5000,assertion_kind:'static_visual'|'on_screen_text',content:'...'} in Korean or English. Save the rows to /tmp/ytd-independent-predictions.jsonl (task intermediate; no repository writes). No Python. Return path, number of claims, and observation limitations. Do not inspect reference/manifest/other agents' artifacts.",
+    "reference_exposure": "Reference annotations, source manifest and other agents artifacts were excluded from the task input and explicitly prohibited.",
+    "input": "Six decoded PNGs and their point timestamps only.",
+    "output_file": "predictions.jsonl",
+    "output_transformations": [],
+    "candidate_count": 98
+  },
+  "adjudication": {
+    "agent": "benchmark_grade",
+    "session": "Separate fresh subagent with no inherited conversation history",
+    "method": "Direct inspection of the six source PNGs with references and unmodified predictions available for explicit adjudication.",
+    "human_validated": false,
+    "output_file": "adjudication.json"
+  },
+  "not_executed": [
+    "Full YTD extraction workflow",
+    "YouTube browser or Ask pass",
+    "Continuous video observation",
+    "Audio/speech inspection",
+    "Narrative document preservation evaluation"
+  ],
+  "reproducibility": "Source acquisition, frame hashes and scoring are reproducible. A new generative extraction can differ; this trial does not measure seed stability or repeated-run variance.",
+  "adjudication_sha256": "11595fdf2006f90c15543fe2c42cb08a0862c29994fdcd9a677eb0bf5210a131"
+}

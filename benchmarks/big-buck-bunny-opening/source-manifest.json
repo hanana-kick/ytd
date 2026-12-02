@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "big-buck-bunny-opening-sampled-visual-v1",
+  "title": "Big Buck Bunny opening — six sampled frames",
+  "source": {
+    "project_url": "https://peach.blender.org/",
+    "download_url": "https://raw.githubusercontent.com/renesas-rz/media/fd3241d805004ed4ed1bb1a882adcf34989207de/Big_Buck_Bunny/big_buck_bunny_1080p_30fps_30s.mp4",
+    "mirror_repository": "https://github.com/renesas-rz/media",
+    "mirror_commit": "fd3241d805004ed4ed1bb1a882adcf34989207de",
+    "provenance_url": "https://github.com/renesas-rz/media/blob/fd3241d805004ed4ed1bb1a882adcf34989207de/Big_Buck_Bunny/README.md",
+    "file_name": "big_buck_bunny_1080p_30fps_30s.mp4",
+    "sha256": "f03e635f0d24cdd8b7b482758b16f14eb0cbfa1056c23611a3a72cf3ff039ced",
+    "bytes": 19068285,
+    "video_duration_ms": 30000,
+    "container_duration_ms": 30016,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "provenance": "Renesas documents converting the existing Blender film to H264, retaining audio, taking the first 30 seconds and setting 30 fps. This sample was not created as a test fixture for YTD."
+  },
+  "license": {
+    "id": "CC-BY-3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/",
+    "evidence_url": "https://peach.blender.org/about/",
+    "attribution": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+    "changes": "Renesas: 30-second H264/30 fps excerpt. This benchmark: six frames decoded at 5, 10, 15, 20, 25 and 29 seconds and scaled to 960 × 540 for observation.",
+    "exceptions": "Official project page excludes its logos/trademarks, DVD cover and disc artwork from the general license. This manifest does not grant trademark rights."
+  },
+  "scope": {
+    "included_modalities": [
+      "visual",
+      "on_screen_text"
+    ],
+    "sampling": "Six exact point samples; this is not continuous video observation.",
+    "not_observed": [
+      "audio contents",
+      "speech",
+      "motion between frames",
+      "events outside the six sample points"
+    ],
+    "coverage_claim": "Recall is only relative to the listed annotated units at these six points, not the complete video or all possible visual details.",
+    "reference_annotation": "AI agent directly viewed all six decoded PNGs; these references are not human-validated ground truth. Use independent review before stronger accuracy claims.",
+    "observed_on": "2026-12-02"
+  },
+  "frames": [
+    {
+      "id": "frame-01",
+      "path": "frames/frame-01.png",
+      "source_frame_index": 150,
+      "start_ms": 5000,
+      "end_ms": 5000,
+      "kind": "video_frame",
+      "width": 960,
+      "height": 540,
+      "sha256": "0cf024e0bce827412c0f36904c06734bfb4bb988f5c5e5a4076244ae26369ca8"
+    },
+    {
+      "id": "frame-02",
+      "path": "frames/frame-02.png",
+      "source_frame_index": 300,
+      "start_ms": 10000,
+      "end_ms": 10000,
+      "kind": "video_frame",
+      "width": 960,
+      "height": 540,
+      "sha256": "c3131db270d8907e1787f72f103dc1b93979b982d8460f8f7a55c9cc5455fc31"
+    },
+    {
+      "id": "frame-03",
+      "path": "frames/frame-03.png",
+      "source_frame_index": 450,
+      "start_ms": 15000,
+      "end_ms": 15000,
+      "kind": "video_frame",
+      "width": 960,
+      "height": 540,
+      "sha256": "56691e74891ae77e1b9bdc9db11b49d87add5bb7dac8f4045bd86368ac162db8"
+    },
+    {
+      "id": "frame-04",
+      "path": "frames/frame-04.png",
+      "source_frame_index": 600,
+      "start_ms": 20000,
+      "end_ms": 20000,
+      "kind": "video_frame",
+      "width": 960,
+      "height": 540,
+      "sha256": "deab3071a9f46b64f597857d63700b1a12c1aa74cb43b8f364b77250c6dcc9b4"
+    },
+    {
+      "id": "frame-05",
+      "path": "frames/frame-05.png",
+      "source_frame_index": 750,
+      "start_ms": 25000,
+      "end_ms": 25000,
+      "kind": "video_frame",
+      "width": 960,
+      "height": 540,
+      "sha256": "5bbdbe5eeadf81f05429e41375ddf93ad21e425a06406c725f580a80187a27b1"
+    },
+    {
+      "id": "frame-06",
+      "path": "frames/frame-06.png",
+      "source_frame_index": 870,
+      "start_ms": 29000,
+      "end_ms": 29000,
+      "kind": "video_frame",
+      "width": 960,
+      "height": 540,
+      "sha256": "3ab35bd1b0f1d45580ee4b98f8b41ab7110a96381b887b2c2a681e06b0508ece"
+    }
+  ]
+}

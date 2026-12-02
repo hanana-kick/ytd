@@ -1,0 +1,28 @@
+{
+  "purpose": "Hand-authored counting and failure-path fixtures derived from two annotated sample points. These are not independent extraction trials or measured video-quality results.",
+  "references": [
+    { "id": "ref-cloud", "frame_id": "frame-01", "start_ms": 5000, "end_ms": 5000, "modality": "visual", "assertion_kind": "static_visual", "claim": "Pink clouds occupy most of the sky." },
+    { "id": "ref-flowers", "frame_id": "frame-02", "start_ms": 10000, "end_ms": 10000, "modality": "visual", "assertion_kind": "static_visual", "claim": "Small pink flowers are scattered through the foreground grass." }
+  ],
+  "predictions": [
+    { "id": "pred-cloud", "time_ms": 5000, "assertion_kind": "static_visual", "content": "분홍색 구름이 하늘을 넓게 채운다." },
+    { "id": "pred-wrong", "time_ms": 10000, "assertion_kind": "static_visual", "content": "A purple moon is visible." },
+    { "id": "pred-extra", "time_ms": 10000, "assertion_kind": "static_visual", "content": "White flowers with yellow centers are visible on the right." }
+  ],
+  "cases": [
+    {
+      "name": "one-match-one-miss-and-one-wrong-claim",
+      "reference_statuses": ["matched", "missed"],
+      "prediction_statuses": ["supported", "unsupported", "supported"],
+      "expected_recall": 0.5,
+      "expected_precision": 0.6666666666666666
+    },
+    {
+      "name": "unassessed-judgments-do-not-become-perfect-scores",
+      "reference_statuses": ["matched", "unassessed"],
+      "prediction_statuses": ["supported", "unassessed", "supported"],
+      "expected_recall": null,
+      "expected_precision": null
+    }
+  ]
+}

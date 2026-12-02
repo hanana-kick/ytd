@@ -1,0 +1,98 @@
+{"id":"pred-00001","time_ms":5000,"assertion_kind":"static_visual","content":"장면은 입체 애니메이션 형태의 야외 풍경이다."}
+{"id":"pred-00002","time_ms":5000,"assertion_kind":"static_visual","content":"분홍색 구름이 화면 왼쪽과 위쪽의 넓은 영역을 차지한다."}
+{"id":"pred-00003","time_ms":5000,"assertion_kind":"static_visual","content":"하늘의 오른쪽 위 부분은 밝은 크림색에 가깝다."}
+{"id":"pred-00004","time_ms":5000,"assertion_kind":"static_visual","content":"하늘의 왼쪽 위 모서리에는 옅은 푸른색 영역이 있다."}
+{"id":"pred-00005","time_ms":5000,"assertion_kind":"static_visual","content":"멀리 있는 청록색 산등성이가 화면 아래쪽을 가로지른다."}
+{"id":"pred-00006","time_ms":5000,"assertion_kind":"static_visual","content":"화면 왼쪽 아래 가장자리에 밝은 초록색 들판이 보인다."}
+{"id":"pred-00007","time_ms":5000,"assertion_kind":"static_visual","content":"먼 들판의 경계를 따라 작고 짙은 나무 실루엣이 이어져 있다."}
+{"id":"pred-00008","time_ms":5000,"assertion_kind":"static_visual","content":"중앙보다 오른쪽에 크고 뾰족한 청록색 침엽수가 있다."}
+{"id":"pred-00009","time_ms":5000,"assertion_kind":"static_visual","content":"화면 중앙 부근의 나뭇잎 뒤로 더 작은 침엽수의 꼭대기가 보인다."}
+{"id":"pred-00010","time_ms":5000,"assertion_kind":"static_visual","content":"아래쪽 중앙부터 오른쪽까지 밝은 초록색의 둥근 수관이 보인다."}
+{"id":"pred-00011","time_ms":5000,"assertion_kind":"static_visual","content":"오른쪽 가장자리는 작은 잎이 빽빽한 나무 수관으로 채워져 있다."}
+{"id":"pred-00012","time_ms":10000,"assertion_kind":"static_visual","content":"초록색의 완만한 풀밭이 화면 아래쪽에 넓게 펼쳐져 있다."}
+{"id":"pred-00013","time_ms":10000,"assertion_kind":"static_visual","content":"옅은 분홍색 구름이 하늘의 왼쪽 부분을 채운다."}
+{"id":"pred-00014","time_ms":10000,"assertion_kind":"static_visual","content":"왼쪽 먼 배경에 푸른색 산등성이가 여러 겹으로 보인다."}
+{"id":"pred-00015","time_ms":10000,"assertion_kind":"static_visual","content":"먼 들판의 지평선 부근에 짙은 초록색 나무들이 줄지어 있다."}
+{"id":"pred-00016","time_ms":10000,"assertion_kind":"static_visual","content":"화면 중앙보다 오른쪽에 키가 큰 원뿔 모양 침엽수가 있다."}
+{"id":"pred-00017","time_ms":10000,"assertion_kind":"static_visual","content":"큰 침엽수의 왼쪽 뒤편에 더 작은 침엽수 꼭대기가 보인다."}
+{"id":"pred-00018","time_ms":10000,"assertion_kind":"static_visual","content":"오른쪽 가장자리의 활엽수 아래로 갈색 줄기가 보인다."}
+{"id":"pred-00019","time_ms":10000,"assertion_kind":"static_visual","content":"중앙 배경에 둥근 형태의 빽빽한 초록색 수관이 있다."}
+{"id":"pred-00020","time_ms":10000,"assertion_kind":"static_visual","content":"앞쪽 풀밭에 길고 가느다란 풀잎이 촘촘하게 보인다."}
+{"id":"pred-00021","time_ms":10000,"assertion_kind":"static_visual","content":"작은 분홍색 꽃들이 앞쪽 풀밭 곳곳에 흩어져 있다."}
+{"id":"pred-00022","time_ms":10000,"assertion_kind":"static_visual","content":"오른쪽 아래에는 노란 중심을 가진 흰 꽃들이 있다."}
+{"id":"pred-00023","time_ms":10000,"assertion_kind":"static_visual","content":"왼쪽 아래 가장자리 가까이에도 흰 꽃이 있다."}
+{"id":"pred-00024","time_ms":10000,"assertion_kind":"static_visual","content":"왼쪽 아래에는 옅은 황갈색의 큰 불규칙한 바위가 있다."}
+{"id":"pred-00025","time_ms":10000,"assertion_kind":"static_visual","content":"아래쪽 중앙에는 옅은 황갈색 바위 두 개가 나란히 보인다."}
+{"id":"pred-00026","time_ms":10000,"assertion_kind":"static_visual","content":"왼쪽 중간 거리의 들판에 둥근 노란빛 초록색 수관을 가진 작은 나무가 있다."}
+{"id":"pred-00027","time_ms":10000,"assertion_kind":"static_visual","content":"그 작은 둥근 나무보다 왼쪽 먼 곳에는 가늘고 키가 작은 노란빛 나무가 있다."}
+{"id":"pred-00028","time_ms":10000,"assertion_kind":"static_visual","content":"오른쪽 풀밭 일부에는 넓은 그늘이 드리워져 있다."}
+{"id":"pred-00029","time_ms":15000,"assertion_kind":"static_visual","content":"좁은 개울이 화면 위쪽 중앙에서 오른쪽 아래 방향으로 굽어 이어져 있다."}
+{"id":"pred-00030","time_ms":15000,"assertion_kind":"static_visual","content":"개울의 물 표면은 분홍색과 연보라색을 띤다."}
+{"id":"pred-00031","time_ms":15000,"assertion_kind":"static_visual","content":"물 표면 여러 곳에 밝은 흰색 반사 무늬가 보인다."}
+{"id":"pred-00032","time_ms":15000,"assertion_kind":"static_visual","content":"개울 위쪽 부분의 물 아래에 둥근 돌 형태들이 보인다."}
+{"id":"pred-00033","time_ms":15000,"assertion_kind":"static_visual","content":"개울 양쪽 둑은 촘촘한 초록색 풀로 덮여 있다."}
+{"id":"pred-00034","time_ms":15000,"assertion_kind":"static_visual","content":"화면 중앙보다 오른쪽의 물속에 크고 둥근 연회색 바위가 있다."}
+{"id":"pred-00035","time_ms":15000,"assertion_kind":"static_visual","content":"오른쪽 아래 전경에 갈색 원통형 꽃이삭을 가진 키 큰 부들 모양 식물들이 있다."}
+{"id":"pred-00036","time_ms":15000,"assertion_kind":"static_visual","content":"전경의 부들 모양 식물 아래로 길고 넓은 초록색 잎들이 뻗어 있다."}
+{"id":"pred-00037","time_ms":15000,"assertion_kind":"static_visual","content":"오른쪽 물 표면에 둥글고 넓은 수련 잎들이 있다."}
+{"id":"pred-00038","time_ms":15000,"assertion_kind":"static_visual","content":"오른쪽 중간 가장자리의 수련 잎 사이에 연보라색 꽃이 있다."}
+{"id":"pred-00039","time_ms":15000,"assertion_kind":"static_visual","content":"화면 오른쪽 아래 가장자리에 연분홍색 또는 연보라색 꽃 일부가 잘려 보인다."}
+{"id":"pred-00040","time_ms":15000,"assertion_kind":"static_visual","content":"오른쪽 둑에는 매끈한 청회색 돌들이 모여 있다."}
+{"id":"pred-00041","time_ms":15000,"assertion_kind":"static_visual","content":"오른쪽 돌 옆에는 흰 점이 있는 작은 붉은 버섯 모양 물체가 있다."}
+{"id":"pred-00042","time_ms":15000,"assertion_kind":"static_visual","content":"왼쪽 위 둑에는 노란 중심을 가진 흰색과 옅은 보라색 꽃들이 무리 지어 있다."}
+{"id":"pred-00043","time_ms":15000,"assertion_kind":"static_visual","content":"왼쪽 중앙의 풀밭에는 노란 중심을 가진 연보라색 꽃 한 송이가 두드러지게 보인다."}
+{"id":"pred-00044","time_ms":15000,"assertion_kind":"static_visual","content":"왼쪽 풀밭 여러 곳에 작은 보라색 꽃들이 모여 있다."}
+{"id":"pred-00045","time_ms":15000,"assertion_kind":"static_visual","content":"왼쪽 위 개울 가장자리 부근에 둥근 청보라색 바위가 있다."}
+{"id":"pred-00046","time_ms":15000,"assertion_kind":"static_visual","content":"아래쪽 중앙의 긴 잎 사이에 노란 중심을 가진 흰 꽃이 있다."}
+{"id":"pred-00047","time_ms":15000,"assertion_kind":"static_visual","content":"왼쪽 아래 전경에 가느다란 갈색 풀줄기들이 보인다."}
+{"id":"pred-00048","time_ms":20000,"assertion_kind":"static_visual","content":"통통한 보라색과 회색 계열의 새가 화면 중앙에 있다."}
+{"id":"pred-00049","time_ms":20000,"assertion_kind":"static_visual","content":"새는 화면 아래쪽을 가로지르는 회갈색 나뭇가지 위에 있다."}
+{"id":"pred-00050","time_ms":20000,"assertion_kind":"static_visual","content":"화면 왼쪽 가장자리에 굵은 나무줄기가 보인다."}
+{"id":"pred-00051","time_ms":20000,"assertion_kind":"static_visual","content":"새의 양쪽 날개가 몸의 좌우로 펼쳐져 있다."}
+{"id":"pred-00052","time_ms":20000,"assertion_kind":"static_visual","content":"새의 양쪽 날개 바깥쪽 윤곽 일부가 흐리게 보인다."}
+{"id":"pred-00053","time_ms":20000,"assertion_kind":"static_visual","content":"새의 부리는 노란색과 주황색을 띤다."}
+{"id":"pred-00054","time_ms":20000,"assertion_kind":"static_visual","content":"새의 부리는 크게 벌어져 있고 입 안은 어둡다."}
+{"id":"pred-00055","time_ms":20000,"assertion_kind":"static_visual","content":"새의 두 눈은 서로 다른 크기와 모양으로 보인다."}
+{"id":"pred-00056","time_ms":20000,"assertion_kind":"static_visual","content":"화면 왼쪽에 있는 새의 눈에는 붉은빛 홍채와 검은 눈동자가 보인다."}
+{"id":"pred-00057","time_ms":20000,"assertion_kind":"static_visual","content":"화면 오른쪽에 있는 새의 눈은 크게 부풀어 보이며 밝은 크림색 부분이 두드러진다."}
+{"id":"pred-00058","time_ms":20000,"assertion_kind":"static_visual","content":"새의 주황색 발 두 개가 가지 위에 놓여 있다."}
+{"id":"pred-00059","time_ms":20000,"assertion_kind":"static_visual","content":"새 몸통의 왼쪽 뒤로 짧은 꼬리깃 일부가 보인다."}
+{"id":"pred-00060","time_ms":20000,"assertion_kind":"static_visual","content":"새 뒤쪽의 가는 나뭇가지가 오른쪽 위 방향으로 길게 뻗어 있다."}
+{"id":"pred-00061","time_ms":20000,"assertion_kind":"static_visual","content":"배경 하늘은 푸른색과 연보라색을 띤다."}
+{"id":"pred-00062","time_ms":20000,"assertion_kind":"static_visual","content":"오른쪽 아래 하늘에 밝은 복숭아색 구름이 보인다."}
+{"id":"pred-00063","time_ms":20000,"assertion_kind":"static_visual","content":"화면 아래쪽 배경에 초점이 흐린 초록색 나무들이 있다."}
+{"id":"pred-00064","time_ms":20000,"assertion_kind":"static_visual","content":"왼쪽 위 전경에 초점이 흐린 밝은 초록색 잎들이 보인다."}
+{"id":"pred-00065","time_ms":25000,"assertion_kind":"static_visual","content":"화면 중앙의 풀로 덮인 둔덕 위에 큰 활엽수가 있다."}
+{"id":"pred-00066","time_ms":25000,"assertion_kind":"static_visual","content":"큰 나무의 굵은 갈색 줄기는 비틀린 형태로 보인다."}
+{"id":"pred-00067","time_ms":25000,"assertion_kind":"static_visual","content":"나무의 드러난 뿌리들이 둔덕 위로 길게 뻗어 있다."}
+{"id":"pred-00068","time_ms":25000,"assertion_kind":"static_visual","content":"둔덕 아래쪽 중앙에 둥글고 어두운 굴 입구가 있다."}
+{"id":"pred-00069","time_ms":25000,"assertion_kind":"static_visual","content":"굴 안쪽에 어두운 회색의 둥근 형태가 일부 보인다."}
+{"id":"pred-00070","time_ms":25000,"assertion_kind":"static_visual","content":"굴 입구에서 앞쪽 풀밭으로 짧은 갈색 흙길이 이어져 있다."}
+{"id":"pred-00071","time_ms":25000,"assertion_kind":"static_visual","content":"굴 입구의 왼쪽 옆에 회색 돌들이 모여 있다."}
+{"id":"pred-00072","time_ms":25000,"assertion_kind":"static_visual","content":"둔덕 왼쪽 아래에 넓고 납작한 회갈색 바위가 있다."}
+{"id":"pred-00073","time_ms":25000,"assertion_kind":"static_visual","content":"화면 오른쪽 가장자리에 큰 회색의 각진 바위가 일부 잘려 보인다."}
+{"id":"pred-00074","time_ms":25000,"assertion_kind":"static_visual","content":"풀밭 곳곳에 작은 분홍색과 보라색 꽃들이 있다."}
+{"id":"pred-00075","time_ms":25000,"assertion_kind":"static_visual","content":"화면 오른쪽 아래 전경의 풀밭은 밝은 노란빛 초록색이다."}
+{"id":"pred-00076","time_ms":25000,"assertion_kind":"static_visual","content":"왼쪽 전경 풀밭에는 짙은 그늘이 보인다."}
+{"id":"pred-00077","time_ms":25000,"assertion_kind":"static_visual","content":"뒤쪽은 빽빽한 초록색 숲으로 둘러싸여 있다."}
+{"id":"pred-00078","time_ms":25000,"assertion_kind":"static_visual","content":"나무줄기와 둔덕의 왼쪽 면에는 밝은 빛이 비쳐 있다."}
+{"id":"pred-00079","time_ms":25000,"assertion_kind":"static_visual","content":"둔덕 오른쪽 뒤편에 푸른빛이 도는 낮은 식물 무리가 있다."}
+{"id":"pred-00080","time_ms":25000,"assertion_kind":"static_visual","content":"큰 나무의 잎이 무성한 수관이 화면 위쪽 중앙을 채운다."}
+{"id":"pred-00081","time_ms":25000,"assertion_kind":"static_visual","content":"화면 중앙의 나무 앞에 매우 옅고 반투명한 큰 글자 형태가 겹쳐 보인다."}
+{"id":"pred-00082","time_ms":29000,"assertion_kind":"static_visual","content":"화면 중앙의 초록색 둔덕 위에 큰 나무가 있다."}
+{"id":"pred-00083","time_ms":29000,"assertion_kind":"static_visual","content":"큰 흰색 제목이 화면 중앙에서 나무줄기 일부를 가린다."}
+{"id":"pred-00084","time_ms":29000,"assertion_kind":"static_visual","content":"제목은 굵은 글자로 두 줄에 배치되어 있다."}
+{"id":"pred-00085","time_ms":29000,"assertion_kind":"on_screen_text","content":"제목의 윗줄에는 'Big Buck'이라고 적혀 있다."}
+{"id":"pred-00086","time_ms":29000,"assertion_kind":"on_screen_text","content":"제목의 아랫줄에는 대문자로 'BUNNY'라고 적혀 있다."}
+{"id":"pred-00087","time_ms":29000,"assertion_kind":"static_visual","content":"제목 오른쪽 부분에 날개를 펼친 나비 모양의 어두운 실루엣이 겹쳐 있다."}
+{"id":"pred-00088","time_ms":29000,"assertion_kind":"static_visual","content":"제목 아래쪽의 둔덕 밑에 둥글고 검게 보이는 굴 입구가 있다."}
+{"id":"pred-00089","time_ms":29000,"assertion_kind":"static_visual","content":"굴 내부에 짙은 회색의 둥근 형태 일부가 보인다."}
+{"id":"pred-00090","time_ms":29000,"assertion_kind":"static_visual","content":"굴 입구에서 앞쪽으로 짧은 갈색 흙길이 이어져 있다."}
+{"id":"pred-00091","time_ms":29000,"assertion_kind":"static_visual","content":"나무의 드러난 뿌리가 굴 입구 위와 주변에 보인다."}
+{"id":"pred-00092","time_ms":29000,"assertion_kind":"static_visual","content":"굴 입구 왼쪽에 회색 돌들이 있다."}
+{"id":"pred-00093","time_ms":29000,"assertion_kind":"static_visual","content":"둔덕 왼쪽 아래에 크고 납작한 회갈색 바위가 있다."}
+{"id":"pred-00094","time_ms":29000,"assertion_kind":"static_visual","content":"오른쪽 가장자리에 큰 각진 회색 바위가 일부 보인다."}
+{"id":"pred-00095","time_ms":29000,"assertion_kind":"static_visual","content":"앞쪽 초록색 풀밭에 작은 분홍색과 보라색 꽃들이 흩어져 있다."}
+{"id":"pred-00096","time_ms":29000,"assertion_kind":"static_visual","content":"둔덕 오른쪽 뒤편에 푸른빛을 띤 낮은 식물 무리가 있다."}
+{"id":"pred-00097","time_ms":29000,"assertion_kind":"static_visual","content":"배경은 초록색 잎이 빽빽한 나무들로 채워져 있다."}
+{"id":"pred-00098","time_ms":29000,"assertion_kind":"static_visual","content":"오른쪽 아래 전경 풀밭은 밝은 노란빛 초록색을 띤다."}

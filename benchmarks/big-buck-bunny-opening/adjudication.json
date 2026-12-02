@@ -1,0 +1,1082 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "big-buck-bunny-opening-sampled-visual-v1",
+  "source_sha256": "f03e635f0d24cdd8b7b482758b16f14eb0cbfa1056c23611a3a72cf3ff039ced",
+  "reference_sha256": "c9adf207d4125eb64a2232c6a469cb1548083e0effdfb2de1a00ad9a26841331",
+  "prediction_sha256": "7d1def7e08c79e74b4fb0ad684a78c9cb7f7516b36d5a9b4dae91cf90f875fe9",
+  "reviewer": {
+    "id": "independent-frame-reviewer",
+    "kind": "ai_agent",
+    "method": "direct_frame_inspection",
+    "independent_of_extractor": true,
+    "notes": "Independently opened and directly inspected all six supplied PNGs, then re-inspected frames 03 and 06 for flower color and butterfly posture. Actual PNG SHA-256 values were recomputed with Node builtins and all matched the source manifest. Raw reference and prediction JSONL bytes were hashed without normalization. Each candidate was considered against the frame at its exact timestamp; reference annotations were not treated as visual authority. Atomicity permits one visible object/group description with identifying color, shape, count, and placement qualifiers, but flags distinct coordinated propositions, separate anatomical components, independent comparisons, scene style versus setting, and independent typography properties. Factual support and atomicity are separate judgments: supported non-atomic candidates can contribute their supported content to a reference match, and each candidate is used for at most one reference. The ambiguous spread-wing qualifier in pred-00087 prevents full factual support, although the butterfly-like graphic itself is visible. Pale pink/lavender flower color terms are treated as overlapping only where direct petal appearance supports both labels. No motion, audio, intent, off-frame events, unseen cavity dimensions, or animal identity inside the dark openings is inferred. This is AI-reviewed sampled visual assessment of six exact points, not a whole-film, continuous-event, all-detail, source-recall, or YouTube Ask validation. The nineteen AI-authored references have not been human-validated."
+  },
+  "reviewed_frames": [
+    {
+      "frame_id": "frame-01",
+      "sha256": "0cf024e0bce827412c0f36904c06734bfb4bb988f5c5e5a4076244ae26369ca8"
+    },
+    {
+      "frame_id": "frame-02",
+      "sha256": "c3131db270d8907e1787f72f103dc1b93979b982d8460f8f7a55c9cc5455fc31"
+    },
+    {
+      "frame_id": "frame-03",
+      "sha256": "56691e74891ae77e1b9bdc9db11b49d87add5bb7dac8f4045bd86368ac162db8"
+    },
+    {
+      "frame_id": "frame-04",
+      "sha256": "deab3071a9f46b64f597857d63700b1a12c1aa74cb43b8f364b77250c6dcc9b4"
+    },
+    {
+      "frame_id": "frame-05",
+      "sha256": "5bbdbe5eeadf81f05429e41375ddf93ad21e425a06406c725f580a80187a27b1"
+    },
+    {
+      "frame_id": "frame-06",
+      "sha256": "3ab35bd1b0f1d45580ee4b98f8b41ab7110a96381b887b2c2a681e06b0508ece"
+    }
+  ],
+  "references": [
+    {
+      "reference_id": "ref-001",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00002"
+      ],
+      "reason": "The dominant pink cloud mass is directly visible; pred-00002 describes the same cloud coverage at the same sample point."
+    },
+    {
+      "reference_id": "ref-002",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00005"
+      ],
+      "reason": "The blue-green distant ridge layers are visible along the lower-left horizon and are captured by pred-00005."
+    },
+    {
+      "reference_id": "ref-003",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00008"
+      ],
+      "reason": "The tall conifer to the right of center is directly visible and identified by pred-00008."
+    },
+    {
+      "reference_id": "ref-004",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00021"
+      ],
+      "reason": "The scattered small pink foreground flowers are directly visible and described by pred-00021."
+    },
+    {
+      "reference_id": "ref-005",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00024",
+        "pred-00025"
+      ],
+      "reason": "Pred-00024 identifies the pale left foreground boulder, and pred-00025 identifies the two pale lower-middle rocks. Together they cover the reference rock group and both locations."
+    },
+    {
+      "reference_id": "ref-006",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00022"
+      ],
+      "reason": "Pred-00022 identifies the visibly white flowers with yellow centers in the lower right."
+    },
+    {
+      "reference_id": "ref-007",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00029"
+      ],
+      "reason": "The visible stream course runs diagonally from the upper region toward the lower right and is described by pred-00029 without attributing motion."
+    },
+    {
+      "reference_id": "ref-008",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00035"
+      ],
+      "reason": "The brown cylindrical cattail seed heads in the lower-right foreground are directly visible and described by pred-00035."
+    },
+    {
+      "reference_id": "ref-009",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00037"
+      ],
+      "reason": "Pred-00037 identifies the rounded lily pads on the right side of the stream; their visible olive-green/yellow-green appearance supports the reference green description."
+    },
+    {
+      "reference_id": "ref-010",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00038"
+      ],
+      "reason": "The same pale pink-lavender flower is visible among the right-side lily pads. The reference pink and candidate light-purple terms overlap the directly observed petal hue; the visible referent, location, and flower presence match."
+    },
+    {
+      "reference_id": "ref-011",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00042"
+      ],
+      "reason": "Pred-00042 explicitly includes the white flowers with yellow centers clustered on the left bank, which are directly visible."
+    },
+    {
+      "reference_id": "ref-012",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00048",
+        "pred-00049"
+      ],
+      "reason": "Pred-00048 captures the purple-gray bird appearance, and pred-00049 captures its placement on the branch; both refer to the same directly visible bird at 20000 ms."
+    },
+    {
+      "reference_id": "ref-013",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00053",
+        "pred-00054"
+      ],
+      "reason": "Pred-00053 supplies the visible yellow-orange beak color, and pred-00054 supplies the visible open-beak state. The latter is supported but separately flagged non-atomic because it also describes the mouth interior."
+    },
+    {
+      "reference_id": "ref-014",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00051"
+      ],
+      "reason": "The bird has both wings extended sideways in the sampled pose, as stated by pred-00051."
+    },
+    {
+      "reference_id": "ref-015",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00065"
+      ],
+      "reason": "The large tree on the central grassy mound is directly visible and described by pred-00065."
+    },
+    {
+      "reference_id": "ref-016",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00067"
+      ],
+      "reason": "The exposed roots crossing the mound surface are directly visible and described by pred-00067."
+    },
+    {
+      "reference_id": "ref-017",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00068"
+      ],
+      "reason": "The rounded dark opening at the base of the mound is directly visible and described by pred-00068."
+    },
+    {
+      "reference_id": "ref-018",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00070"
+      ],
+      "reason": "The narrow brown path leading from the opening into the foreground is directly visible and described by pred-00070."
+    },
+    {
+      "reference_id": "ref-019",
+      "status": "matched",
+      "prediction_ids": [
+        "pred-00085",
+        "pred-00086"
+      ],
+      "reason": "The two directly legible title lines are Big Buck above BUNNY. Pred-00085 and pred-00086 jointly reproduce the text and line order; both are on_screen_text predictions from 29000 ms."
+    }
+  ],
+  "predictions": [
+    {
+      "prediction_id": "pred-00001",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": false,
+      "reason": "The stylized shading and modeled vegetation support a three-dimensional-animation appearance, and the scene is visibly an outdoor landscape. Rendering style and outdoor setting are two independently checkable scene-level classifications."
+    },
+    {
+      "prediction_id": "pred-00002",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "Large pink cloud masses visibly occupy the left and upper portions of frame-01."
+    },
+    {
+      "prediction_id": "pred-00003",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "The open sky in the upper-right portion of frame-01 is visibly pale cream."
+    },
+    {
+      "prediction_id": "pred-00004",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "A pale blue sky patch is visible in the upper-left corner above the pink cloud edge."
+    },
+    {
+      "prediction_id": "pred-00005",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "Layered blue-green distant ridges extend across the visible lower horizon and are occluded by the nearer trees on the right. The wording is read as the visible lower region, not a claim of an unobstructed full-width ridge."
+    },
+    {
+      "prediction_id": "pred-00006",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "A narrow bright green field strip is visible at the lower-left edge of frame-01."
+    },
+    {
+      "prediction_id": "pred-00007",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "Small dark tree silhouettes form an uneven line along the far edge of the field."
+    },
+    {
+      "prediction_id": "pred-00008",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "A tall pointed blue-green conifer is clearly visible to the right of the image center."
+    },
+    {
+      "prediction_id": "pred-00009",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "The tip of a smaller conifer is visible near the center, behind the nearer rounded leafy canopy."
+    },
+    {
+      "prediction_id": "pred-00010",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "Bright green rounded leafy crowns occupy the lower middle and continue into the trees on the right."
+    },
+    {
+      "prediction_id": "pred-00011",
+      "status": "supported",
+      "frame_ids": [
+        "frame-01"
+      ],
+      "atomic": true,
+      "reason": "Dense small leaves in the nearer broadleaf canopy fill the right edge of the frame."
+    },
+    {
+      "prediction_id": "pred-00012",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A broad green grassy slope occupies the lower portion of frame-02."
+    },
+    {
+      "prediction_id": "pred-00013",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "Pale pink cloud masses occupy the visible sky on the left."
+    },
+    {
+      "prediction_id": "pred-00014",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "At least two distinguishable blue-toned ridge layers are visible in the distant left background."
+    },
+    {
+      "prediction_id": "pred-00015",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A dark green line of tree silhouettes is visible near the distant field horizon."
+    },
+    {
+      "prediction_id": "pred-00016",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "The tall conical conifer stands to the right of center."
+    },
+    {
+      "prediction_id": "pred-00017",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A smaller conifer top is visible behind and to the left of the large conifer."
+    },
+    {
+      "prediction_id": "pred-00018",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A brown trunk is exposed beneath the broadleaf canopy near the right edge."
+    },
+    {
+      "prediction_id": "pred-00019",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A dense rounded green leafy crown is visible in the central background."
+    },
+    {
+      "prediction_id": "pred-00020",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "Individual long narrow grass blades are densely visible in the foreground."
+    },
+    {
+      "prediction_id": "pred-00021",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "Numerous small pink flowers are scattered through the foreground grass."
+    },
+    {
+      "prediction_id": "pred-00022",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "White petaled flowers with yellow centers are clearly visible at the lower right."
+    },
+    {
+      "prediction_id": "pred-00023",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A small white flower is visible close to the lower-left edge."
+    },
+    {
+      "prediction_id": "pred-00024",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A large irregular pale tan rock occupies the lower-left foreground."
+    },
+    {
+      "prediction_id": "pred-00025",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "Two distinct pale tan rocks sit beside one another near the lower middle; both their separation and count are visible."
+    },
+    {
+      "prediction_id": "pred-00026",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A small tree with a rounded yellow-green crown is visible in the left middle distance."
+    },
+    {
+      "prediction_id": "pred-00027",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A smaller slender yellowish tree is visible farther left and beyond the small rounded tree."
+    },
+    {
+      "prediction_id": "pred-00028",
+      "status": "supported",
+      "frame_ids": [
+        "frame-02"
+      ],
+      "atomic": true,
+      "reason": "A broad darker shadow band covers part of the grassy area on the right."
+    },
+    {
+      "prediction_id": "pred-00029",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "The narrow stream enters the upper central-left area and curves diagonally toward the lower right. The broad upper-center description identifies this visible course; no flow direction or movement is inferred."
+    },
+    {
+      "prediction_id": "pred-00030",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "The stream surface visibly has pink and pale lavender tones."
+    },
+    {
+      "prediction_id": "pred-00031",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Bright white reflection patches are visible at several positions on the water surface."
+    },
+    {
+      "prediction_id": "pred-00032",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Rounded stone-like outlines are visible through the water in the upper portion of the stream."
+    },
+    {
+      "prediction_id": "pred-00033",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Dense grass covers the visible banks on both sides of the stream."
+    },
+    {
+      "prediction_id": "pred-00034",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "A large rounded pale gray rock protrudes from the stream to the right of center."
+    },
+    {
+      "prediction_id": "pred-00035",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Tall cattail-like plants with brown cylindrical seed heads stand in the lower-right foreground."
+    },
+    {
+      "prediction_id": "pred-00036",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Long broad green leaves extend beneath and around the foreground cattail-like seed heads."
+    },
+    {
+      "prediction_id": "pred-00037",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Broad rounded lily pads are visible on the right side of the water."
+    },
+    {
+      "prediction_id": "pred-00038",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "A pale lavender-pink flower is visible among the lily pads at the middle-right edge. The light-purple wording is a reasonable description of the directly visible petal hue."
+    },
+    {
+      "prediction_id": "pred-00039",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "A second pale pink-lavender flower is visibly cropped by the bottom edge near the lower right. The disjunctive pale-color description remains within the visible hue range."
+    },
+    {
+      "prediction_id": "pred-00040",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Several smooth blue-gray stones cluster along the right bank."
+    },
+    {
+      "prediction_id": "pred-00041",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "A small red cap-like object with pale speckles is visible beside the right-bank stones. Its mushroom-like appearance is supported without requiring a biological identification."
+    },
+    {
+      "prediction_id": "pred-00042",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Clusters of white and pale lavender flowers with yellow centers line the upper-left bank."
+    },
+    {
+      "prediction_id": "pred-00043",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "One prominent pale lavender flower with a yellow center stands in the left central grassy area."
+    },
+    {
+      "prediction_id": "pred-00044",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Small purple flowers occur in multiple clusters in the grass on the left."
+    },
+    {
+      "prediction_id": "pred-00045",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "A rounded blue-purple rock sits beside the upper-left stream edge."
+    },
+    {
+      "prediction_id": "pred-00046",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "A white flower with a yellow center is visible among long green leaves below the center of the frame."
+    },
+    {
+      "prediction_id": "pred-00047",
+      "status": "supported",
+      "frame_ids": [
+        "frame-03"
+      ],
+      "atomic": true,
+      "reason": "Thin brown grass stems are visible in the lower-left foreground."
+    },
+    {
+      "prediction_id": "pred-00048",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "A plump purple-gray bird occupies the center of frame-04."
+    },
+    {
+      "prediction_id": "pred-00049",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "The bird is visibly positioned on the gray-brown branch crossing the lower part of the image."
+    },
+    {
+      "prediction_id": "pred-00050",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "A thick tree trunk is visible along the left edge."
+    },
+    {
+      "prediction_id": "pred-00051",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "Both of the bird wings extend outward to the sides of its body. This is a visible pose, not evidence of a flapping action."
+    },
+    {
+      "prediction_id": "pred-00052",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "Parts of the outer contours of both wings are visibly blurred. No cause of the blur is asserted or inferred."
+    },
+    {
+      "prediction_id": "pred-00053",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "The beak visibly contains yellow and orange areas."
+    },
+    {
+      "prediction_id": "pred-00054",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": false,
+      "reason": "The beak is widely open, and the mouth interior is dark. These are two distinct visible states, so the compound sentence is factually supported but not atomic."
+    },
+    {
+      "prediction_id": "pred-00055",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": false,
+      "reason": "The two eyes differ in apparent size and in contour. Size asymmetry and shape asymmetry are independently checkable comparisons bundled in one prediction."
+    },
+    {
+      "prediction_id": "pred-00056",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": false,
+      "reason": "The eye on the left side of the image has a reddish iris and a black pupil. The colors of two distinct anatomical components are separate facts."
+    },
+    {
+      "prediction_id": "pred-00057",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": false,
+      "reason": "The eye on the right appears enlarged/bulging, and its bright cream area is prominent. The shape/size observation and color observation are separate facts."
+    },
+    {
+      "prediction_id": "pred-00058",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "Two orange feet are visibly placed on the branch."
+    },
+    {
+      "prediction_id": "pred-00059",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "A short group of tail feathers peeks out behind the left side of the body."
+    },
+    {
+      "prediction_id": "pred-00060",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "A thinner branch behind the bird extends diagonally upward toward the right."
+    },
+    {
+      "prediction_id": "pred-00061",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "The background sky is visibly blue to pale lavender."
+    },
+    {
+      "prediction_id": "pred-00062",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "Bright peach-colored clouds are visible in the lower-right sky."
+    },
+    {
+      "prediction_id": "pred-00063",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "Out-of-focus green trees are visible across the lower background."
+    },
+    {
+      "prediction_id": "pred-00064",
+      "status": "supported",
+      "frame_ids": [
+        "frame-04"
+      ],
+      "atomic": true,
+      "reason": "Blurred bright green leaves appear in the upper-left foreground."
+    },
+    {
+      "prediction_id": "pred-00065",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A large broadleaf tree stands on a grass-covered mound in the center of frame-05."
+    },
+    {
+      "prediction_id": "pred-00066",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "The thick brown trunk has a visibly curving, twisted-looking form. The claim describes appearance rather than asserting a growth history."
+    },
+    {
+      "prediction_id": "pred-00067",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "Exposed tree roots extend visibly over the mound surface."
+    },
+    {
+      "prediction_id": "pred-00068",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A rounded dark burrow-like opening is visible near the lower center of the mound. The entrance description is supported; no unseen interior dimensions are assumed."
+    },
+    {
+      "prediction_id": "pred-00069",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "Part of a dark gray rounded form is visible inside the opening. The prediction does not assign an animal identity to that ambiguous form."
+    },
+    {
+      "prediction_id": "pred-00070",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A short brown dirt path leads from the opening into the foreground grass."
+    },
+    {
+      "prediction_id": "pred-00071",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A small group of gray stones is visible immediately to the left of the opening."
+    },
+    {
+      "prediction_id": "pred-00072",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A broad flattened gray-brown boulder lies at the lower-left side of the mound."
+    },
+    {
+      "prediction_id": "pred-00073",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A large angular gray rock is partially cut off by the right image edge."
+    },
+    {
+      "prediction_id": "pred-00074",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "Small pink and purple flowers are scattered in the grass."
+    },
+    {
+      "prediction_id": "pred-00075",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "The lower-right foreground grass is brightly lit yellow-green."
+    },
+    {
+      "prediction_id": "pred-00076",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "Darker shaded grass is visible in the left foreground, contrasting with the brightly lit lower-right area."
+    },
+    {
+      "prediction_id": "pred-00077",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "The visible background is densely filled with green woodland. This is limited to the shown backdrop, not an assertion of complete enclosure beyond the frame."
+    },
+    {
+      "prediction_id": "pred-00078",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": false,
+      "reason": "Bright light falls on the left-facing part of the trunk and on the left side of the mound. Illumination of two different objects is bundled in one prediction."
+    },
+    {
+      "prediction_id": "pred-00079",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "A low cluster of blue-toned plants is visible behind the right side of the mound."
+    },
+    {
+      "prediction_id": "pred-00080",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "The large tree leafy canopy fills the upper central part of the image."
+    },
+    {
+      "prediction_id": "pred-00081",
+      "status": "supported",
+      "frame_ids": [
+        "frame-05"
+      ],
+      "atomic": true,
+      "reason": "Very faint large translucent letter shapes are visible over the central tree. Their presence can be checked in this single frame; no temporal fade-in is claimed."
+    },
+    {
+      "prediction_id": "pred-00082",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A large tree stands on the central green mound in frame-06."
+    },
+    {
+      "prediction_id": "pred-00083",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "The large white title occupies the center and partly obscures the tree trunk behind it."
+    },
+    {
+      "prediction_id": "pred-00084",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": false,
+      "reason": "The title has bold/heavy lettering and is arranged on two lines. Text weight and line layout are independently checkable typographic properties."
+    },
+    {
+      "prediction_id": "pred-00085",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "The upper title line clearly reads Big Buck, with the capitalization represented in the prediction."
+    },
+    {
+      "prediction_id": "pred-00086",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "The lower title line clearly reads BUNNY in uppercase letters."
+    },
+    {
+      "prediction_id": "pred-00087",
+      "status": "unassessed",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A dark butterfly-like graphic overlaps the right portion of the title, but its oblique/profile silhouette does not establish a spread-wing posture confidently at this sample resolution. Presence and placement are supported; the complete assertion is withheld because the wing-posture qualifier is ambiguous."
+    },
+    {
+      "prediction_id": "pred-00088",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A rounded very dark opening is visible beneath the title at the base of the mound."
+    },
+    {
+      "prediction_id": "pred-00089",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "Part of a dark gray rounded form remains visible inside the opening; no identity or action is inferred."
+    },
+    {
+      "prediction_id": "pred-00090",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A short brown dirt path extends from the opening toward the foreground."
+    },
+    {
+      "prediction_id": "pred-00091",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "Exposed roots are visible above and around the opening."
+    },
+    {
+      "prediction_id": "pred-00092",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "Gray stones are visible immediately to the left of the opening."
+    },
+    {
+      "prediction_id": "pred-00093",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A large flattened gray-brown rock lies at the lower-left side of the mound."
+    },
+    {
+      "prediction_id": "pred-00094",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A large angular gray rock is partly visible at the right edge."
+    },
+    {
+      "prediction_id": "pred-00095",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "Small pink and purple flowers are scattered across the foreground green grass."
+    },
+    {
+      "prediction_id": "pred-00096",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "A low blue-toned plant cluster is visible behind the right side of the mound."
+    },
+    {
+      "prediction_id": "pred-00097",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "Dense green-leaved trees fill the visible background."
+    },
+    {
+      "prediction_id": "pred-00098",
+      "status": "supported",
+      "frame_ids": [
+        "frame-06"
+      ],
+      "atomic": true,
+      "reason": "The lower-right foreground grass is visibly bright yellow-green."
+    }
+  ]
+}
