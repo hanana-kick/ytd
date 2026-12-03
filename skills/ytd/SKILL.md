@@ -1,15 +1,23 @@
 ---
 name: ytd
-description: Turn authorized YouTube videos into comprehensive chronological documents without summarizing. Preserve dialogue, events, actions, visuals, on-screen text, non-speech audio, original evidence and explicit gaps. Use for full video-to-text conversion, scene-enriched transcripts, video timelines, 영상 전체를 글로 옮기기, 유튜브 문서화. Use YouTube Ask once per primary chunk, stop on quota limits, and assemble the fixed Korean archive format only after source accounting and independent semantic review.
+description: Turn authorized YouTube videos into comprehensive chronological documents without summarizing or imposing a fixed narrative length. Write in resumable batches until every supported information unit is represented. Preserve dialogue, events, actions, visuals, on-screen text, non-speech audio, original evidence and explicit gaps. Use for full video-to-text conversion, scene-enriched transcripts, video timelines, 영상 전체를 글로 옮기기, 유튜브 문서화. Use YouTube Ask once per primary chunk, stop on quota limits, and assemble the fixed Korean archive format only after source accounting and independent semantic review.
 license: MIT
 compatibility: Requires Node.js 18+ and file access for run management, document assembly and mandatory validation; scripts use built-in modules only. Collection requires tools for the relevant source modalities. YouTube Ask requires supported browser interaction and feature access. No particular agent, browser vendor, MCP server or Python installation is required.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # YTD — YouTube to Document
 
 Preserve every recoverable information unit in chronological prose, including qualifications, numbers, examples, genuine repetitions and simultaneous events. Keep unsupported claims as unresolved evidence. A written record does not reproduce every sensory property of watching a video.
+
+## Non-negotiable length and completeness policy
+
+- **MUST NOT summarize a video to meet a character, word, token, page, paragraph, scene or response-length budget.** Never set a target such as 1,000 or 2,000 characters for the full narrative or allocate an arbitrary fixed number of words per video/chunk. Do not impose a minimum character quota or pad prose. Duration and actual information density determine the written record's natural length; a 20-minute, one-hour and five-hour video are not interchangeable writing jobs.
+- Treat concision as eliminating invented or redundant wording, never deleting source information. Preserve every supported detail, dialogue turn and distinct repeated event, including minor material, qualifications, examples, technical steps, and discussion or activity near the end. An appendix, a caption dump, a list of major events or a short overview is not a substitute for the full written record. Do not make the canonical timeline shorter merely to make writing easier.
+- A real per-request model/tool output cap or context limit is a limit on one work unit, not a limit on the final document. Obey applicable system/tool limits: reduce the input work set, write a complete local portion, save it, and resume from the next uncovered source record. Never ask the model to generate the entire document as one answer, rewrite the accumulated narrative at every step, or use a summary as replacement source context. A compact continuity note may help transitions but never replaces the source records.
+- **Completion is evidence-driven, not length-driven.** Use the incremental commands in [writing](references/writing.md) and [run workflow](references/run-workflow.md) for every meaningful run. Keep working until all eligible records and local gaps are represented and their details independently reviewed. A short text linked to many IDs is not evidence of preservation. Record actual prose length only as a diagnostic; do not compare against a target or use it to grant completion.
+- If an unavoidable overall execution limit prevents further work, save completed portions and the exact remaining record IDs/ranges in the temporary run. Identify the result as an unfinished draft, not a finalized source-partial record or a successful summary. Report the concrete limit and the absolute run path for resumption. Never silently shorten the rest or fabricate review decisions.
 
 ## Prepare
 
@@ -32,9 +40,9 @@ Preserve every recoverable information unit in chronological prose, including qu
 5. **Merge without information loss.**
    Follow [merging](references/merging.md). Preserve all `chunks/**/*.jsonl` inputs, canonical `timeline.jsonl` records and one `merge-map.jsonl` disposition per input. Merge only the same occurrence; preserve genuine repetitions, provenance, conflicts and corrections.
 6. **Write the narrative input.**
-   Follow [writing](references/writing.md). Write `narrative.json` with stable scene/paragraph IDs, exact paragraph text and linked `timeline_ids`. Save long sections incrementally. The renderer assembles the evidence appendix from saved artifacts; do not regenerate or rewrite original evidence.
+   Follow [writing](references/writing.md). Use `writing.mjs next RUN` to select the next unwritten canonical records, write their full information as scene/paragraph text with stable IDs and actual `timeline_ids`, and atomically save just the new work with `writing.mjs append RUN BATCH.json`. Repeat with smaller work sets if needed. Run `writing.mjs check RUN` until no pending eligible records/gaps remain; this proves mapping only, not semantic fidelity. The renderer assembles the evidence appendix from saved artifacts; do not regenerate or rewrite original evidence.
 7. **Obtain independent semantic review.**
-   Follow [semantic review](references/semantic-review.md): prepare tasks, compare every input/record/whole paragraph and its sources, record actual reviewer decisions, then apply them. Missing, failed, unavailable or stale decisions block finalization. Never generate automatic passing judgments from IDs or mappings.
+   Follow [semantic review](references/semantic-review.md): prepare tasks, compare every input/record/whole paragraph and its sources in manageable batches, record actual reviewer decisions, then apply the complete decision set. Reject compression that omits any supported unit, even if all its IDs are linked. Missing, failed, unavailable or stale decisions block finalization. Never generate automatic passing judgments from IDs or mappings.
 8. **Finalize and validate.**
    Follow [validation](references/validation.md). Run `finalize-run.mjs RUN`, then `validate-run.mjs RUN`; both must return `ok: true` for delivery. Fix recorded defects and repeat affected review. Standalone rendering or a successful format-only audit does not complete a run.
 
@@ -74,7 +82,7 @@ The mandatory integrated gate checks run identity, Ask accounting, merge provena
 | `partial` | The reviewed document preserves collected information, but requested source ranges/categories remain incomplete, sampled or unresolved. Caption-only work remains partial for a full-video request. |
 | `blocked` | Meaningful source collection was prevented; preserve the actual blocker and completed work. An empty run has no semantic claims to approve. |
 
-Return `document.md` only after the integrated gate passes, together with `validation.md` and needed evidence links. Partial/blocked source coverage still requires a valid document. On a failed gate, report an unfinished draft and its errors; a previous document may be stale.
+Return the actual full `document.md` only after the integrated gate passes, together with `validation.md` and needed evidence links. The chat completion message can be brief; never substitute that message or an excerpt for the file. Do not truncate or summarize the artifact to fit chat or publication limits; use supported incremental file/page delivery, or report the actual blocker. Partial/blocked source coverage still requires a valid document. On a failed gate, report an unfinished draft and its errors; a previous document may be stale.
 
 Keep `source_recall: unknown` without an independent reference denominator. Do not silently narrow the full-conversion request to captions, sampled frames or an accessible excerpt. For an authorized Notion destination, validate Markdown before publishing and verify the resulting block hierarchy afterward.
 

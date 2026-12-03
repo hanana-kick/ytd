@@ -4,7 +4,7 @@ Use the integrated finalization gate for every deliverable. Structural consisten
 
 ## Required finalization
 
-Complete the [run workflow](run-workflow.md), including an independent [semantic review](semantic-review.md) of current inputs. From the skill directory, run:
+Complete the [run workflow](run-workflow.md), including the incremental writing check (`node scripts/writing.mjs check /absolute/run`) and an independent [semantic review](semantic-review.md) of current inputs. Writing check success establishes mapping coverage only. From the skill directory, run:
 
 ```sh
 node scripts/finalize-run.mjs /absolute/run
@@ -29,6 +29,14 @@ On failure, read `validation.json`/`validation.md` and the command errors, repai
 The finalizer preserves original caption strings/counts, descriptions, actual prompts/replies and textual observation logs. Compare necessary source-media contents with the original as part of collection/review; no bundled command watches or hears the artifacts. A hash proves which bytes a declaration refers to, not whether the declaration is true.
 
 `document_format`, `semantic_review`, `source_review`, overall `ok` and source-completion `status` have different meanings. `document_format: passed` may coexist with an integrated failure, such as a missing semantic decision. Missing/failed/unavailable/stale review prevents delivery even when source coverage is already declared partial. A run with no review subjects reports `semantic_review: not_applicable`; do not synthesize a passing review for empty data.
+
+## Length-independent narrative completion
+
+The final artifact has no fixed character, word, token, scene or page target. The integrated report includes actual narrative character/paragraph counts and counts of required, linked and pending canonical records; these are diagnostic metrics, not length quotas or evidence of semantic retention. Pending eligible records or local gap notices prevent finalization. Linking all IDs to a short overview does not satisfy the independent comparison.
+
+Compare all supported source information with canonical records and actual prose, not with the evidence appendix or a high-level summary. Inspect each scene's beginning, middle and end through all of its records, including dense and seemingly incidental material. Reject any loss imposed to fit a model's context/output budget, and repair by writing additional paragraphs from smaller source work sets. No minimum word count, padding, fixed source-to-output ratio, or universal length threshold. If a five-hour record is as short as a 20-minute record, investigate actual missing information rather than declaring failure merely on length.
+
+An overall execution limit that leaves collected records unwritten or semantic tasks unreviewed is a writing/review blocker, not a source-coverage exception. Preserve the completed portions and pending IDs/ranges and report an unfinished draft with its resumable path. A valid source-`partial` result is permitted for unavailable source modalities/ranges only after all collected information has passed the mandatory gates.
 
 ## Source coverage and measurements
 

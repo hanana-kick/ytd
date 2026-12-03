@@ -20,6 +20,12 @@ node scripts/review.mjs prepare /absolute/run
 
 Use the generated IDs, such as `merge:input-00001`, `record:r-00001` and `paragraph:p-00001`. Do not create substitute IDs or drop difficult tasks. A whole-paragraph review must inspect all wording, including connective phrases that add chronology, causality, identity or motivation beyond mapped facts.
 
+## Review every unit without a length budget
+
+For long sources, partition the queue into manageable groups of actual task IDs/contexts. Save decisions incrementally, retain earlier valid decisions, and apply the full current decision set. Do not omit or automatically pass tasks because the queue is large, or replace original context with a synopsis to fit a single review call. If the entire queue cannot fit one context or output, reduce the review working set and continue. Genuine hard limits that prevent further comparison leave pending/unavailable decisions and an unfinished draft.
+
+A short paragraph can link every ID yet still be a summary. Mark `details_preserved: false` (and any other failing key) whenever a supported detail was generalized away, a dialogue turn or genuine repetition disappeared, or a concrete example/step/value/qualification was omitted. In merge tasks, fail `all_information_accounted_for` when the canonical records are already a compressed synopsis. State the exact missing information and have the writer expand the affected record/prose. Never use a target length, a minimum length or the existence of a raw appendix as proof of completeness.
+
 ## Perform the independent comparison
 
 Have a human or AI agent independent of the narrative writer compare the supplied contexts and the referenced originals. A writer's self-check can find defects, but cannot be recorded as an independent passing decision. Reviewers must be able to inspect the relevant text/media; use `unavailable` when the comparison cannot be completed.

@@ -9,6 +9,7 @@ import { checkDocument } from './check-document.mjs';
 import { renderDocument } from './render-document.mjs';
 import { runIdentity, identityHash, settingsHash, withRunLock } from './run.mjs';
 import { checkSemanticReview } from './review.mjs';
+import { inspectNarrative } from './writing.mjs';
 import { loadArtifacts, readArtifact, normalizeEol, hashObject, sha256, stableStringify } from './lib/artifacts.mjs';
 
 const nonempty = value => typeof value === 'string' && !!value.trim();
@@ -231,7 +232,11 @@ function checkOriginals(data, receipts, errors, directory) {
 
 export function validateData(data, { directory, compareDocument = true } = {}) {
   const errors = [];
-  let raw, assembled, formatOkay = false, sourceIntegrity = false;
+  let raw, assembled, writing, formatOkay = false, sourceIntegrity = false;
+  try {
+    writing = inspectNarrative(data.timeline, data.narrative).summary;
+    if (writing.pending_records > 0) errors.push(`Narrative has ${writing.pending_records} pending supported or gap records (first: ${writing.first_pending_id})`);
+  } catch (error) { errors.push('Narrative progress: ' + error.message); }
   checkPlan(data, errors);
   if (Array.isArray(data.plan?.windows)) checkMerge(data, errors);
   try { raw = loadArtifacts(directory, data.evidence); checkOriginals(data, raw.receipts, errors, directory); }
@@ -272,7 +277,10 @@ export function validateData(data, { directory, compareDocument = true } = {}) {
     document_format: formatOkay ? 'passed' : 'failed', source_review: sourceComplete ? 'complete' : 'partial',
     semantic_review: semanticReview, semantic_counts: semantic.counts, errors,
     counts: { primary_windows: data.plan?.windows?.length ?? 0, ask_submitted: data.attempts.filter(a => a.submitted === true).length,
-      input_records: data.inputRecords.length, canonical_records: data.timeline.length, captions: data.captions.length, artifacts: raw?.receipts.size ?? 0 },
+      input_records: data.inputRecords.length, canonical_records: data.timeline.length, captions: data.captions.length, artifacts: raw?.receipts.size ?? 0,
+      narrative_required_records: writing?.required_records ?? null, narrative_linked_records: writing?.linked_records ?? null,
+      narrative_pending_records: writing?.pending_records ?? null, narrative_paragraphs: writing?.paragraphs ?? null,
+      narrative_characters: writing?.narrative_characters ?? null },
     fingerprints: { metadata: hashObject(data.metadata), plan: hashObject(data.plan), timeline: hashObject(data.timeline),
       captions: hashObject(data.captions), evidence: hashObject(data.evidence), coverage: hashObject(data.coverage),
       inputs: hashObject(data.inputRecords), merge_map: hashObject(data.mergeMap),

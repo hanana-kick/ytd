@@ -4,6 +4,10 @@ Preserve raw evidence and per-window inputs. Write a separate canonical timeline
 
 Use the executable [input and mapping shapes](run-workflow.md#record-source-observations-and-merge-inputs). Keep original JSONL inputs under `chunks/` with globally unique IDs; every canonical target must be reachable from at least one input mapping. Do not replace those inputs with the merged output.
 
+## Lossless accounting, not compression
+
+Never merge distinct information units into a generic synopsis to fit a model's output limit or to reduce final prose length. Preserve dialogue, specific details, examples, qualifications, amounts and genuine repetitions across all source intervals. If the merger cannot express all details of a dense source set in one operation, split the merge work into chronological sets and save each result with the original inputs and complete mappings. Split oversized compound canonical records into traceable atomic records; retain every information unit and source/caption ID across their targets. A shorter list of canonical IDs alone is not successful merging.
+
 ## Identity, time and chronology
 
 1. Normalize time units and entity labels without altering source text. Keep unknown speaker identity unknown. Reuse stable caption segment IDs across windows.

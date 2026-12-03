@@ -30,6 +30,10 @@ For every disjoint coverage cell, independently inspect the relevant original so
 
 Apply [claim verification](verification.md) to each atomic candidate. Confirm the intended source has loaded and the actual clock matches before capturing. Blank, stale, covered or unreadable captures are not confirmation. Preserve the original candidate, corrections, unresolved claims and explicit missing ranges.
 
+## Preserve information before writing
+
+Process every acquired caption cue and supported information unit; do not create a fixed-length summary of a chunk or retain only a prescribed number of events. Split dense source input into manageable chronological sub-work sets when model/context/output limits require it, preserving original source IDs, actual timing, minor exchanges, examples and genuine repetitions. Store each completed set before continuing; the per-window normalized records must not become a shorter substitute for the original material merely to ease downstream writing. The unchanged Ask call budgets are collection limits, not permission to discard acquired evidence.
+
 ## Normalize and checkpoint
 
 Use the current timeline/evidence schemas from `SKILL.md`, keeping `origin`, `verification_status` and `temporal_basis` separate. An Ask-origin observation stays Ask-origin after original-source confirmation. Record an unconfirmed Ask locator as `ask_link` with approximate precision. If only the requested window is known, use `scope_only` with null event times. Ask evidence bounds are request scope, not inspected coverage.

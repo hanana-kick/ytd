@@ -160,7 +160,16 @@ Supported corrections must retain original provenance. Gaps use explicit timelin
 
 ## Write narrative input
 
-Create `narrative.json` explicitly; `init` does not invent it. Follow [writing](writing.md). Use stable ASCII scene/paragraph IDs and chronological scene order:
+Use the incremental writer for the full record; `init` does not invent narrative. Follow [writing](writing.md), including the mandatory no-length-target policy. After canonical records are ready, inspect the current work and select the earliest unlinked records:
+
+```sh
+node scripts/writing.mjs status "$YTD_RUN"
+node scripts/writing.mjs next "$YTD_RUN" 32
+```
+
+The output contains `mapping_only: true`, pending/linked/required counts, next records in canonical order and diagnostic prose length. The optional positive integer limits the input work set only; it is not an output-length or total-batch limit. Choose a smaller work set when the current model, context, tool call or answer budget cannot faithfully express the entire set. Read full applicable evidence, not just a synopsis.
+
+Write a temporary `batch.json` with the new completed scene/paragraph objects. Use stable ASCII scene/paragraph IDs and chronological scene order. The first batch starts the narrative if it does not exist; the following is a one-record shape example, not a target for the actual prose length:
 
 ```json
 {
@@ -176,7 +185,22 @@ Create `narrative.json` explicitly; `init` does not invent it. Follow [writing](
 }
 ```
 
-Map all supported records and material local gap notices to actual paragraphs. Do not link unsupported Ask/inference claims as rendered facts. For a blocked run with no recoverable content, use `{"schema_version":"0.5.0","scenes":[]}` and preserve the actual blocker in metadata/coverage; the renderer supplies the `기록 불가` section.
+Save the completed batch, then append it atomically under the existing run lock:
+
+```sh
+node scripts/writing.mjs append "$YTD_RUN" /absolute/temporary/batch.json
+node scripts/writing.mjs next "$YTD_RUN" 32
+```
+
+Repeat these operations until every required record/gap is represented in the actual prose. Keep the last scene's ID and exact title when appending further paragraphs to that same scene; create a new scene only for a real change of topic/event. The append command preserves old paragraphs and validates unique IDs/references; it does not write prose automatically or verify its meaning. Never regenerate the whole accumulated `narrative.json` through a model response. A split within an oversized record must be completed and checked before treating it as written; retain incomplete local work and the record ID as a temporary checkpoint. For corrective insertion into earlier scenes, edit the relevant paragraphs in place and re-review. No fixed number of passes: continue for the actual material in the 20-minute, hour-long or five-hour source.
+
+```sh
+node scripts/writing.mjs check "$YTD_RUN"
+```
+
+Require `ok: true` before semantic review, but it means all eligible records/gaps have links, not that the prose contains all their details. An old summary with all IDs attached must still be expanded and independently reviewed. Map all supported records and local gap notices to actual paragraphs. Do not link unsupported Ask/inference claims as rendered facts. For a blocked run with no recoverable content, explicitly create `narrative.json` with `{"schema_version":"0.5.0","scenes":[]}` and preserve the actual blocker in metadata/coverage; the renderer supplies `기록 불가`.
+
+If a hard overall execution limit interrupts writing, preserve all completed portions and the exact pending records/ranges with the run path. On resumption, use the status/next commands plus the incomplete-record checkpoint. An incomplete writing run is an unfinished draft; it is not a valid source-partial final record.
 
 The renderer surrounds exact paragraph text with paired `ytd:paragraph` markers and derives `document-map.jsonl`, including paragraph IDs, anchors, dispositions and text hashes. Do not hand-edit generated mappings or hide extra claims in headings. Source/text/order changes require renewed affected semantic decisions.
 
@@ -188,7 +212,7 @@ Follow [semantic review](semantic-review.md) before finalization. The prepared q
 node scripts/review.mjs prepare "$YTD_RUN"
 ```
 
-An independent reviewer compares the queue contexts and referenced originals, then writes actual decisions to a temporary JSONL file. Apply and check those decisions:
+An independent reviewer compares the queue contexts and referenced originals in as many manageable batches as necessary, then saves actual decisions to a temporary JSONL file. Read only the current task group rather than passing the whole queue to a context-limited reviewer. Preserve the results of every task and apply the complete decision set, never a sample or a summary of the judgments. Apply and check those decisions:
 
 ```sh
 node scripts/review.mjs apply "$YTD_RUN" /absolute/temporary/review-decisions.jsonl

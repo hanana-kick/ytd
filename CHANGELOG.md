@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1
+
+- Prohibit self-imposed narrative length caps and quotas throughout extraction, merging, writing, review and delivery. Real per-request model/tool budgets require smaller work sets, not shorter records. Completion is evidence-driven, never character-count-driven.
+- Add `writing.mjs status/next/append/check` for incremental, resumable narrative writing from the canonical timeline. Select pending eligible records/gaps, append new paragraphs atomically without regenerating previous prose, and diagnose missing mappings. The default 32-record work set is tunable and does not limit total output or batch count.
+- Keep all original information, repetitions and detailed independent semantic checks. Review large queues in batches; a short overview linked to all IDs is not preservation. Separate unfinished writing/review from valid source-partial completion.
+- Report actual narrative characters, paragraphs, required/linked/pending records in integrated validation as diagnostics, not length thresholds.
+- Add synthetic tests for draining 20-, 60- and 300-minute work sets, preserving previous prose, repeated records and large paragraphs, and rejecting malformed or unsupported mappings. Retain the 0.5.0 run/narrative/review contracts, 0.3.0 source schemas, fixed archive format, temp directories and Ask quota behavior.
+
 ## 0.5.0
 
 1. Add deterministic document assembly from saved narrative and original evidence, including exact caption bins/counts, complete Ask interactions, observation logs with retained media links, safe artifact paths and generated paragraph mappings.
